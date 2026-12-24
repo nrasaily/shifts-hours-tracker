@@ -42,56 +42,33 @@ struct ShiftEditor: View {
 
     var body: some View {
         NavigationStack {
-            Form {
-                Section {
-                    DatePicker("Start", selection: $start, displayedComponents: [.date, .hourAndMinute])
-                    DatePicker("End", selection: $end, displayedComponents: [.date, .hourAndMinute])
-                    LabeledContent("Unpaid break (minutes)") {
-                        TextField("Minutes", text: $breakText)
-                            .multilineTextAlignment(.trailing)
-                            .keyboardType(.numberPad)
-                            .focused($enteringBreak)
-                            .accessibilityLabel("Unpaid break in minutes")
-                    }
-                } header: {
-                    Text("Shift details")
-                } footer: {
-                    Text("For an overnight shift, select the next calendar date for End.")
-                }
-
-                Section("Preview") {
-                    switch preview {
-                    case .success(let minutes):
-                        LabeledContent("Paid time", value: ShiftCalculator.hoursLabel(minutes))
-                        if let rate = ShiftCalculator.hourlyRate(from: rateText) {
-                            LabeledContent {
-                                Text(ShiftCalculator.estimatedPay(minutes: minutes, hourlyRate: rate), format: .currency(code: "USD"))
-                            } label: {
-                                Text("Straight-time pay before taxes")
-                            }
-                        }
-                    case .failure(let error):
-                        Text(error.localizedDescription)
-                            .foregroundStyle(.red)
-                    }
-                }
-
-                #if DEBUG
-                if shift == nil {
-                    Section("Try an example") {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 22) {
+                    previewCard
+                    detailsCard
+                    #if DEBUG
+                    if shift == nil {
                         Button("Load overnight example", action: loadExample)
+                            .font(.footnote.weight(.semibold))
                     }
+                    #endif
                 }
-                #endif
+                .padding(20)
+                .frame(maxWidth: 680)
+                .frame(maxWidth: .infinity)
             }
-            .navigationTitle(shift == nil ? "Add Shift" : "Edit Shift")
+            .background(TrackerTheme.background)
+            .scrollDismissesKeyboard(.interactively)
+            .navigationTitle(shift == nil ? "Add shift" : "Edit shift")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save", action: save).disabled(!canSave)
+                    Button("Save", action: save)
+                        .fontWeight(.semibold)
+                        .disabled(!canSave)
                 }
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
@@ -103,6 +80,72 @@ struct ShiftEditor: View {
             } message: {
                 Text("Your entries are still here. Please try saving again.")
             }
+        }
+        .tint(TrackerTheme.accent)
+    }
+
+    private var previewCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label("Shift preview", systemImage: "clock")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(TrackerTheme.mint)
+            switch preview {
+            case .success(let minutes):
+                Text("\(minutes / 60)h \(minutes % 60)m")
+                    .font(.system(.largeTitle, design: .rounded).weight(.bold))
+                    .monospacedDigit()
+                    .foregroundStyle(.white)
+                Text("Paid time")
+                    .font(.subheadline)
+                    .foregroundStyle(.white.opacity(0.8))
+                if let rate = ShiftCalculator.hourlyRate(from: rateText) {
+                    Divider().overlay(.white.opacity(0.2))
+                    Text(ShiftCalculator.estimatedPay(minutes: minutes, hourlyRate: rate), format: .currency(code: "USD"))
+                        .font(.title2.bold().monospacedDigit())
+                        .foregroundStyle(.white)
+                    Text("Estimated straight-time pay")
+                        .font(.caption)
+                        .foregroundStyle(.white.opacity(0.8))
+                }
+            case .failure(let error):
+                Text(error.localizedDescription)
+                    .font(.subheadline)
+                    .foregroundStyle(.white)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(22)
+        .background(TrackerTheme.card, in: RoundedRectangle(cornerRadius: 26))
+    }
+
+    private var detailsCard: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Label("Shift details", systemImage: "calendar")
+                .font(.title3.bold())
+                .accessibilityAddTraits(.isHeader)
+            VStack(spacing: 16) {
+                DatePicker("Start", selection: $start, displayedComponents: [.date, .hourAndMinute])
+                Divider()
+                DatePicker("End", selection: $end, displayedComponents: [.date, .hourAndMinute])
+                Divider()
+                HStack {
+                    Text("Unpaid break")
+                    Spacer()
+                    TextField("Minutes", text: $breakText)
+                        .multilineTextAlignment(.trailing)
+                        .keyboardType(.numberPad)
+                        .focused($enteringBreak)
+                        .frame(maxWidth: 65)
+                        .accessibilityLabel("Unpaid break in minutes")
+                    Text("min").foregroundStyle(.secondary)
+                }
+            }
+            .font(.subheadline)
+            .padding(18)
+            .background(TrackerTheme.surface, in: RoundedRectangle(cornerRadius: 22))
+            Text("For overnight shifts, select the next calendar date for End.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
         }
     }
 

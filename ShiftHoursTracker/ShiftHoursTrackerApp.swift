@@ -1,0 +1,30 @@
+import SwiftData
+import SwiftUI
+
+@main
+struct ShiftHoursTrackerApp: App {
+    private let container: ModelContainer?
+
+    init() {
+        do {
+            let config = ModelConfiguration(cloudKitDatabase: .none)
+            container = try ModelContainer(for: Shift.self, configurations: config)
+        } catch {
+            container = nil
+        }
+    }
+
+    var body: some Scene {
+        WindowGroup {
+            if let container {
+                ContentView().modelContainer(container)
+            } else {
+                ContentUnavailableView(
+                    "Couldn’t Open Shift Log",
+                    systemImage: "externaldrive.badge.exclamationmark",
+                    description: Text("Close and reopen the app to try again. No shifts were erased.")
+                )
+            }
+        }
+    }
+}

@@ -1,0 +1,245 @@
+// !$*UTF8*$!
+{
+	"archiveVersion" = 1;
+	"classes" = {
+	};
+	"objectVersion" = 56;
+	"objects" = {
+		"5A1700000000000000000001" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "ContentView.swift";
+			"sourceTree" = "<group>";
+		};
+		"5A1700000000000000000002" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "5A1700000000000000000001";
+		};
+		"5A1700000000000000000003" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Shift.swift";
+			"sourceTree" = "<group>";
+		};
+		"5A1700000000000000000004" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "5A1700000000000000000003";
+		};
+		"5A1700000000000000000005" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "ShiftCalculator.swift";
+			"sourceTree" = "<group>";
+		};
+		"5A1700000000000000000006" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "5A1700000000000000000005";
+		};
+		"5A1700000000000000000007" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "ShiftEditor.swift";
+			"sourceTree" = "<group>";
+		};
+		"5A1700000000000000000008" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "5A1700000000000000000007";
+		};
+		"5A1700000000000000000009" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "ShiftHoursTrackerApp.swift";
+			"sourceTree" = "<group>";
+		};
+		"5A170000000000000000000A" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "5A1700000000000000000009";
+		};
+		"5A170000000000000000000B" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.application";
+			"includeInIndex" = 0;
+			"path" = "ShiftHoursTracker.app";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"5A170000000000000000000C" = {
+			"isa" = "PBXGroup";
+			"children" = (
+				"5A1700000000000000000001",
+				"5A1700000000000000000003",
+				"5A1700000000000000000005",
+				"5A1700000000000000000007",
+				"5A1700000000000000000009",
+			);
+			"path" = "ShiftHoursTracker";
+			"sourceTree" = "<group>";
+		};
+		"5A170000000000000000000D" = {
+			"isa" = "PBXGroup";
+			"children" = (
+				"5A170000000000000000000B",
+			);
+			"name" = "Products";
+			"sourceTree" = "<group>";
+		};
+		"5A170000000000000000000E" = {
+			"isa" = "PBXGroup";
+			"children" = (
+				"5A170000000000000000000C",
+				"5A170000000000000000000D",
+			);
+			"sourceTree" = "<group>";
+		};
+		"5A170000000000000000000F" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"5A1700000000000000000002",
+				"5A1700000000000000000004",
+				"5A1700000000000000000006",
+				"5A1700000000000000000008",
+				"5A170000000000000000000A",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"5A1700000000000000000010" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"5A1700000000000000000011" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"5A1700000000000000000012" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"SDKROOT" = "iphoneos";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"SWIFT_VERSION" = "5.0";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG $(inherited)";
+				"ENABLE_TESTABILITY" = "YES";
+			};
+			"name" = "Debug";
+		};
+		"5A1700000000000000000013" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"SDKROOT" = "iphoneos";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"SWIFT_VERSION" = "5.0";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+			};
+			"name" = "Release";
+		};
+		"5A1700000000000000000014" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"5A1700000000000000000012",
+				"5A1700000000000000000013",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"5A1700000000000000000015" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"CODE_SIGN_STYLE" = "Automatic";
+				"CURRENT_PROJECT_VERSION" = 1;
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "Shift & Hours";
+				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"MARKETING_VERSION" = "1.0";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.shiftandhours.tracker";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"SUPPORTS_MACCATALYST" = "NO";
+			};
+			"name" = "Debug";
+		};
+		"5A1700000000000000000016" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"CODE_SIGN_STYLE" = "Automatic";
+				"CURRENT_PROJECT_VERSION" = 1;
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "Shift & Hours";
+				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"MARKETING_VERSION" = "1.0";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.shiftandhours.tracker";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"SUPPORTS_MACCATALYST" = "NO";
+			};
+			"name" = "Release";
+		};
+		"5A1700000000000000000017" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"5A1700000000000000000015",
+				"5A1700000000000000000016",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"5A1700000000000000000018" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "5A1700000000000000000017";
+			"buildPhases" = (
+				"5A170000000000000000000F",
+				"5A1700000000000000000010",
+				"5A1700000000000000000011",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+			);
+			"name" = "ShiftHoursTracker";
+			"productName" = "ShiftHoursTracker";
+			"productReference" = "5A170000000000000000000B";
+			"productType" = "com.apple.product-type.application";
+		};
+		"5A1700000000000000000019" = {
+			"isa" = "PBXProject";
+			"attributes" = {
+				"LastUpgradeCheck" = 1600;
+			};
+			"buildConfigurationList" = "5A1700000000000000000014";
+			"compatibilityVersion" = "Xcode 14.0";
+			"developmentRegion" = "en";
+			"hasScannedForEncodings" = 0;
+			"knownRegions" = (
+				"en",
+				"Base",
+			);
+			"mainGroup" = "5A170000000000000000000E";
+			"productRefGroup" = "5A170000000000000000000D";
+			"projectDirPath" = "";
+			"projectRoot" = "";
+			"targets" = (
+				"5A1700000000000000000018",
+			);
+		};
+	};
+	"rootObject" = "5A1700000000000000000019";
+}

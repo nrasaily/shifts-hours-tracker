@@ -33,35 +33,34 @@ struct ContentView: View {
         }
     }
 
-    private var shiftsInPeriod: [Shift] {
+    private var visibleShifts: [Shift] {
         guard let selectedPeriod else { return [] }
         return shifts.filter { selectedPeriod.contains($0.start) }
     }
 
+    private var minutes: Int { visibleShifts.reduce(0) { $0 + $1.paidMinutes } }
+
     var body: some View {
         NavigationStack {
-            List {
-                periodSection
-                totalsSection
-                shiftsSection
-            }
-            .navigationTitle("Shift & Hours")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        editingRate = false
-                        editor = EditorRoute(shift: nil)
-                    } label: {
-                        Label("Add Shift", systemImage: "plus")
-                    }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 24) {
+                    heading
+                    summary
+                    periodControls
+                    shiftHistory
                 }
-                ToolbarItemGroup(placement: .keyboard) {
-                    Spacer()
-                    Button("Done") { editingRate = false }
-                }
+                .padding(.horizontal, 20)
+                .padding(.top, 16)
+                .padding(.bottom, 32)
+                .frame(maxWidth: 680)
+                .frame(maxWidth: .infinity)
             }
+            .background(Color(uiColor: .systemGroupedBackground))
+            .scrollDismissesKeyboard(.interactively)
+            .toolbar(.hidden, for: .navigationBar)
             .sheet(item: $editor) { route in
                 ShiftEditor(shift: route.shift, rateText: rateText)
+                    .tint(.teal)
             }
             .confirmationDialog("Delete this shift?", isPresented: $confirmingDeletion, titleVisibility: .visible) {
                 Button("Delete Shift", role: .destructive, action: deleteShift)
@@ -75,93 +74,241 @@ struct ContentView: View {
         }
     }
 
-    private var periodSection: some View {
-        Section {
-            Picker("Pay period", selection: $mode) {
-                ForEach(PeriodMode.allCases) { choice in Text(choice.rawValue).tag(choice) }
+    private var heading: some View {
+        HStack(alignment: .center, spacing: 12) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("WORK JOURNAL")
+                    .font(.caption.weight(.semibold))
+                    .tracking(2)
+                    .foregroundStyle(.secondary)
+                Text("Shift & Hours")
+                    .font(.largeTitle.bold())
+                    .accessibilityAddTraits(.isHeader)
             }
-            .pickerStyle(.segmented)
-
-            if mode == .custom {
-                DatePicker("From", selection: $firstDay, displayedComponents: .date)
-                DatePicker("Through", selection: $lastDay, displayedComponents: .date)
-            } else if let period = selectedPeriod,
-                      let last = calendar.date(byAdding: .day, value: -1, to: period.upperBound) {
-                LabeledContent("Dates") {
-                    Text("\(period.lowerBound.formatted(.dateTime.month(.abbreviated).day())) to \(last.formatted(.dateTime.month(.abbreviated).day()))")
-                }
+            Spacer(minLength: 4)
+            Button {
+                editingRate = false
+                editor = EditorRoute(shift: nil)
+            } label: {
+                Image(systemName: "plus")
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 48, height: 48)
+                    .background(Color(red: 0.02, green: 0.43, blue: 0.43), in: Circle())
             }
-        } header: {
-            Text("Pay period")
-        } footer: {
-            Text("Shifts count on the date they started, including shifts that end after midnight.")
+            .accessibilityLabel("Add shift")
         }
     }
 
-    private var totalsSection: some View {
-        Section {
-            TextField("Hourly rate (USD)", text: $rateText)
-                .keyboardType(.decimalPad)
-                .focused($editingRate)
-                .accessibilityLabel("Hourly rate in U.S. dollars")
+    private var summary: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            HStack {
+                Label("Pay overview", systemImage: "chart.bar.xaxis")
+                    .font(.subheadline.weight(.semibold))
+                Spacer()
+                Text(mode.rawValue)
+                    .font(.caption.weight(.semibold))
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(.white.opacity(0.15), in: Capsule())
+            }
+            .foregroundStyle(.white.opacity(0.9))
 
-            if selectedPeriod != nil {
-                let minutes = shiftsInPeriod.reduce(0) { $0 + $1.paidMinutes }
-                LabeledContent("Paid time", value: ShiftCalculator.hoursLabel(minutes))
-                if let rate = ShiftCalculator.hourlyRate(from: rateText) {
-                    LabeledContent {
-                        Text(ShiftCalculator.estimatedPay(minutes: minutes, hourlyRate: rate), format: .currency(code: "USD"))
-                            .monospacedDigit()
-                    } label: {
-                        Text("Straight-time pay before taxes")
-                    }
+            VStack(alignment: .leading, spacing: 4) {
+                if selectedPeriod != nil, let rate = ShiftCalculator.hourlyRate(from: rateText) {
+                    Text(ShiftCalculator.estimatedPay(minutes: minutes, hourlyRate: rate), format: .currency(code: "USD"))
+                        .font(.system(size: 38, weight: .bold, design: .rounded))
+                        .monospacedDigit()
+                        .minimumScaleFactor(0.6)
+                    Text("Estimated straight-time pay")
+                        .font(.subheadline)
+                        .foregroundStyle(.white.opacity(0.8))
                 } else {
-                    Text("Enter an hourly rate such as 20.50 to see estimated pay.")
-                        .foregroundStyle(.secondary)
+                    Text("—")
+                        .font(.system(size: 38, weight: .bold, design: .rounded))
+                    Text("Enter your hourly rate below")
+                        .font(.subheadline)
+                        .foregroundStyle(.white.opacity(0.8))
                 }
-            } else {
-                Text("Choose a Through date on or after the From date.")
+            }
+            .foregroundStyle(.white)
+
+            Rectangle().fill(.white.opacity(0.22)).frame(height: 1)
+            HStack(alignment: .top, spacing: 18) {
+                summaryMetric(ShiftCalculator.hoursLabel(minutes), label: "Paid time")
+                Spacer(minLength: 0)
+                summaryMetric(String(visibleShifts.count), label: "Shifts")
+            }
+        }
+        .padding(22)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background {
+            RoundedRectangle(cornerRadius: 26)
+                .fill(LinearGradient(
+                    colors: [Color(red: 0.06, green: 0.20, blue: 0.27),
+                             Color(red: 0.02, green: 0.39, blue: 0.39)],
+                    startPoint: .topLeading, endPoint: .bottomTrailing
+                ))
+        }
+    }
+
+    private func summaryMetric(_ value: String, label: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(value)
+                .font(.headline.weight(.semibold))
+                .foregroundStyle(.white)
+            Text(label)
+                .font(.caption)
+                .foregroundStyle(.white.opacity(0.8))
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private var periodControls: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Pay settings")
+                .font(.title3.bold())
+                .accessibilityAddTraits(.isHeader)
+            VStack(alignment: .leading, spacing: 14) {
+                Picker("Pay period", selection: $mode) {
+                    ForEach(PeriodMode.allCases) { Text($0.rawValue).tag($0) }
+                }
+                .pickerStyle(.segmented)
+
+                if mode == .custom {
+                    DatePicker("From", selection: $firstDay, displayedComponents: .date)
+                    DatePicker("Through", selection: $lastDay, displayedComponents: .date)
+                } else if let period = selectedPeriod,
+                          let last = calendar.date(byAdding: .day, value: -1, to: period.upperBound) {
+                    Label {
+                        Text("\(period.lowerBound.formatted(.dateTime.month(.abbreviated).day())) – \(last.formatted(.dateTime.month(.abbreviated).day()))")
+                    } icon: {
+                        Image(systemName: "calendar")
+                    }
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                }
+                if selectedPeriod == nil {
+                    Text("Through must be on or after From.")
+                        .font(.footnote).foregroundStyle(.red)
+                }
+                Divider()
+                HStack {
+                    Text("Hourly rate")
+                        .font(.subheadline.weight(.semibold))
+                    Spacer()
+                    Text("$").foregroundStyle(.secondary)
+                    TextField("0.00", text: $rateText)
+                        .keyboardType(.decimalPad)
+                        .focused($editingRate)
+                        .multilineTextAlignment(.trailing)
+                        .font(.body.monospacedDigit())
+                        .frame(maxWidth: 90)
+                        .accessibilityLabel("Hourly rate in U.S. dollars")
+                    if editingRate {
+                        Button("Done") { editingRate = false }
+                            .font(.subheadline.weight(.semibold))
+                    }
+                }
+                if !rateText.isEmpty && ShiftCalculator.hourlyRate(from: rateText) == nil {
+                    Text("Enter a valid rate with up to two decimal places.")
+                        .font(.footnote).foregroundStyle(.red)
+                }
+            }
+            .tint(.teal)
+            .padding(18)
+            .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22))
+        }
+    }
+
+    private var shiftHistory: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text("Shift history")
+                    .font(.title3.bold())
+                    .accessibilityAddTraits(.isHeader)
+                Spacer()
+                Text("\(visibleShifts.count) shifts")
+                    .font(.caption.weight(.medium))
                     .foregroundStyle(.secondary)
             }
-        } header: {
-            Text("Totals")
-        } footer: {
-            Text("One hourly rate applies to the selected hours. This estimate does not include overtime, taxes, or deductions.")
-        }
-    }
-
-    private var shiftsSection: some View {
-        Section("Shifts in this period") {
-            if !shiftsInPeriod.isEmpty {
-                ForEach(shiftsInPeriod) { shift in
+            if visibleShifts.isEmpty {
+                VStack(spacing: 12) {
+                    Image(systemName: "calendar.badge.plus")
+                        .font(.title)
+                        .foregroundStyle(.teal)
+                        .frame(width: 60, height: 60)
+                        .background(Color.teal.opacity(0.12), in: Circle())
+                    Text("No shifts in this period")
+                        .font(.headline)
+                    Text("Add a shift to start tracking your paid hours.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                    Button("Add shift") {
+                        editingRate = false
+                        editor = EditorRoute(shift: nil)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.teal)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(24)
+                .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22))
+            } else {
+                ForEach(visibleShifts) { shift in
                     Button {
                         editingRate = false
                         editor = EditorRoute(shift: shift)
                     } label: {
-                        VStack(alignment: .leading, spacing: 5) {
-                            Text(shift.start, format: .dateTime.weekday(.abbreviated).month(.abbreviated).day())
-                                .font(.headline)
-                            Text("\(shift.start.formatted(.dateTime.hour().minute())) to \(shift.end.formatted(.dateTime.month(.abbreviated).day().hour().minute()))")
-                            Text("\(ShiftCalculator.hoursLabel(shift.paidMinutes)) paid · \(shift.unpaidBreak) min unpaid")
-                                .font(.footnote)
-                                .foregroundStyle(.secondary)
+                        HStack(spacing: 14) {
+                            VStack(spacing: 2) {
+                                Text(shift.start.formatted(.dateTime.month(.abbreviated)))
+                                    .font(.caption.weight(.semibold))
+                                Text(shift.start.formatted(.dateTime.day()))
+                                    .font(.title2.bold())
+                            }
+                            .foregroundStyle(.teal)
+                            .frame(width: 52, height: 58)
+                            .background(Color.teal.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
+                            VStack(alignment: .leading, spacing: 5) {
+                                Text(ShiftCalculator.hoursLabel(shift.paidMinutes))
+                                    .font(.headline)
+                                    .foregroundStyle(.primary)
+                                Text("\(shift.start.formatted(.dateTime.hour().minute())) – \(shift.end.formatted(.dateTime.hour().minute()))")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                                if !calendar.isDate(shift.start, inSameDayAs: shift.end) {
+                                    Text("Ends \(shift.end.formatted(.dateTime.month(.abbreviated).day()))")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                                Text("\(shift.unpaidBreak) min unpaid break")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                            Spacer(minLength: 0)
+                            Image(systemName: "chevron.right")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.tertiary)
                         }
-                        .foregroundStyle(.primary)
-                        .padding(.vertical, 3)
+                        .padding(16)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20))
                     }
-                    .swipeActions(allowsFullSwipe: false) {
-                        Button(role: .destructive) {
+                    .buttonStyle(.plain)
+                    .contextMenu {
+                        Button("Edit", systemImage: "pencil") { editor = EditorRoute(shift: shift) }
+                        Button("Delete", systemImage: "trash", role: .destructive) {
                             pendingDeletion = shift
                             confirmingDeletion = true
-                        } label: {
-                            Label("Delete", systemImage: "trash")
                         }
                     }
                 }
-            } else if selectedPeriod != nil {
-                Text("No shifts in these dates. Tap + to add one.")
-                    .foregroundStyle(.secondary)
             }
+            Text("Shifts count on their start date. Pay excludes overtime premiums, taxes and deductions.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
         }
     }
 

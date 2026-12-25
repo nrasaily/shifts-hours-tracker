@@ -85,8 +85,7 @@ struct ActivityChart: View {
                     Capsule().fill(TrackerTheme.muted.opacity(0.1))
                     if minutes > 0 {
                         Capsule()
-                            .fill(LinearGradient(colors: [Color(red: 0.24, green: 0.81, blue: 0.69), TrackerTheme.teal],
-                                                 startPoint: .top, endPoint: .bottom))
+                            .fill(TrackerTheme.teal)
                             .frame(height: max(4, 78 * CGFloat(minutes) / CGFloat(peak)))
                     }
                 }

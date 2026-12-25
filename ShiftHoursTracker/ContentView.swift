@@ -77,18 +77,19 @@ struct ContentView: View {
         NavigationStack {
             List {
                 heading.dashboardRow()
-                if typeSize.isAccessibilitySize { actions.dashboardRow() }
                 if let period {
                     let entries = visible.map { (start: $0.start, paid: $0.paidMinutes) }
                     EarningsCard(minutes: entries.reduce(0) { $0 + $1.paid }, count: visible.count, rate: rate) {
                         showRate = true
                     }
                     .dashboardRow()
+                    actions.dashboardRow()
                     ActivityChart(activity: DailyActivity(entries: entries, period: period, calendar: calendar))
                         .id(period)
                         .dashboardRow()
                     history(visible, rate: rate)
                 } else {
+                    actions.dashboardRow()
                     Button { showPeriod = true } label: {
                         Label("Choose a Through date on or after From.", systemImage: "calendar.badge.exclamationmark")
                             .panel()
@@ -102,9 +103,6 @@ struct ContentView: View {
             .background(TrackerTheme.background)
             .foregroundStyle(TrackerTheme.ink)
             .toolbar(.hidden, for: .navigationBar)
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                if !typeSize.isAccessibilitySize { actions }
-            }
             .onChange(of: mode, initial: true) {
                 if mode == .recurring && anchorData.isEmpty { setAnchor(.now) }
                 browsingDate = nil
@@ -154,9 +152,14 @@ struct ContentView: View {
     private var heading: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack {
-                Text("Shift & Hours")
-                    .font(.system(.largeTitle, design: .rounded).bold())
-                    .accessibilityAddTraits(.isHeader)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("SHIFT & HOURS")
+                        .font(.caption.weight(.semibold)).tracking(1.5)
+                        .foregroundStyle(TrackerTheme.accent)
+                    Text("Overview")
+                        .font(.largeTitle.weight(.bold))
+                        .accessibilityAddTraits(.isHeader)
+                }
                 Spacer(minLength: 6)
                 Button { showShiftReminderSettings = true } label: {
                     Image(systemName: shiftRemindersEnabled ? "bell.badge.fill" : "bell")
@@ -177,6 +180,8 @@ struct ContentView: View {
                 }
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(TrackerTheme.accent)
+                .padding(.horizontal, 12)
+                .background(TrackerTheme.wash, in: Capsule())
                 .frame(minHeight: 44).contentShape(Rectangle())
             }
             .buttonStyle(PressStyle())
@@ -215,17 +220,15 @@ struct ContentView: View {
     private var actions: some View {
         let layout = typeSize >= .xxLarge ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
         return layout {
-            Button { showQuickPay = true } label: {
-                ActionLabel(title: "Quick Pay", icon: "bolt.fill")
-            }
             Button { editor = EditorRoute(shift: nil) } label: {
-                ActionLabel(title: "Add Shift", icon: "plus", primary: true)
+                ActionLabel(title: "Add shift", icon: "plus", primary: true)
+            }
+            Button { showQuickPay = true } label: {
+                ActionLabel(title: "Quick Pay", icon: "bolt")
             }
         }
         .buttonStyle(PressStyle())
-        .padding(.horizontal, typeSize.isAccessibilitySize ? 0 : TrackerTheme.inset)
-        .padding(.vertical, 10)
-        .background { if !typeSize.isAccessibilitySize { Rectangle().fill(.regularMaterial).ignoresSafeArea() } }
+
     }
 
     @ViewBuilder private func history(_ visible: [Shift], rate: Decimal?) -> some View {

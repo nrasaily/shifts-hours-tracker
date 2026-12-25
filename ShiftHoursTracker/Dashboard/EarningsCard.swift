@@ -10,8 +10,9 @@ struct EarningsCard: View {
     var body: some View {
         SummaryCard {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Estimated earnings")
-                    .font(.subheadline.weight(.semibold)).foregroundStyle(TrackerTheme.mint)
+                Text("ESTIMATED EARNINGS")
+                    .font(.caption.weight(.semibold)).tracking(1.3)
+                    .foregroundStyle(TrackerTheme.muted)
                 if let rate {
                     Money(amount: ShiftCalculator.estimatedPay(minutes: minutes, hourlyRate: rate))
                 } else {
@@ -31,13 +32,15 @@ struct EarningsCard: View {
                 }
                 .font(.subheadline.weight(.semibold))
                 .padding(.vertical, 8).padding(.horizontal, 13)
-                .background(.white.opacity(0.14), in: Capsule())
+                .foregroundStyle(TrackerTheme.accent)
+                .background(TrackerTheme.wash, in: Capsule())
                 .frame(minHeight: 44).contentShape(Rectangle())
             }
             .buttonStyle(PressStyle())
             .accessibilityHint("Edit hourly rate for all shifts")
 
-            Rectangle().fill(.white.opacity(0.2)).frame(height: 1)
+            Rectangle().fill(TrackerTheme.muted.opacity(0.18)).frame(height: 1)
+                .padding(.vertical, 2)
             let layout = typeSize >= .xxLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 14))
                 : AnyLayout(HStackLayout(alignment: .top, spacing: 10))
             layout {
@@ -50,8 +53,8 @@ struct EarningsCard: View {
 
     private func metric(_ title: String, icon: String, value: String, spoken: String) -> some View {
         VStack(alignment: .leading, spacing: 5) {
-            Label(title, systemImage: icon).font(.subheadline).foregroundStyle(TrackerTheme.mint)
-            Text(value).font(.system(.title2, design: .rounded).bold()).monospacedDigit()
+            Text(value).font(.title2.weight(.semibold)).monospacedDigit()
+            Text(title).font(.subheadline).foregroundStyle(TrackerTheme.muted)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .ignore)

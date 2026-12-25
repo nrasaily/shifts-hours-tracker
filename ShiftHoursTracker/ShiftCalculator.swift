@@ -168,17 +168,44 @@ enum ShiftRateRules {
         return String(format: "%d.%02d", whole, fraction)
     }
 
-    static func normalizedName(_ name: String?) -> String? {
+    static func cleanName(_ name: String?) -> String? {
         guard let name else { return nil }
         let clean = name.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
-        return clean.isEmpty ? nil : String(clean.prefix(40)).lowercased()
+        return clean.isEmpty ? nil : clean
     }
 
-    // The caller supplies shifts newest first.
-    static func suggestedCents(name: String?, previous: [(name: String?, cents: Int?)],
-                               fallback: Int?) -> Int? {
-        guard let key = normalizedName(name) else { return fallback }
-        return previous.first(where: { normalizedName($0.name) == key })?.cents ?? fallback
+    static func normalizedName(_ name: String?) -> String? {
+        cleanName(name)?.lowercased()
+    }
+
+    // Index once per editor, not once per keystroke. Legacy rows without a saved
+    // rate cannot replace a known rate. Older saved rates use the shift start.
+    struct History {
+        private var latest: [String: (cents: Int, date: Date)] = [:]
+        private(set) var names: [String] = []
+
+        init(presets: [String] = [], entries: [(name: String?, cents: Int?, date: Date)]) {
+            var seen = Set<String>()
+            for name in presets {
+                if let key = normalizedName(name), seen.insert(key).inserted { names.append(name) }
+            }
+            for entry in entries {
+                guard let name = cleanName(entry.name) else { continue }
+                let key = name.lowercased()
+                if seen.insert(key).inserted { names.append(name) }
+                guard let cents = entry.cents else { continue }
+                if let current = latest[key], current.date >= entry.date { continue }
+                latest[key] = (cents, entry.date)
+            }
+        }
+
+        func savedRate(for name: String?) -> Int? {
+            normalizedName(name).flatMap { latest[$0]?.cents }
+        }
+
+        func suggestedCents(for name: String?, fallback: Int?) -> Int? {
+            savedRate(for: name) ?? fallback
+        }
     }
 
     static func effectiveCents(stored: Int?, fallback: Int?) -> Int? {
@@ -189,10 +216,10 @@ enum ShiftRateRules {
         ShiftCalculator.estimatedPay(minutes: minutes, hourlyRate: Decimal(cents) / 100)
     }
 
-    // Return nil when any shift lacks a rate. Sum rounded shift amounts to match the CSV.
+    // Return nil when paid time lacks a rate. Sum rounded shift amounts to match the CSV.
     static func total(_ entries: [(minutes: Int, cents: Int?)], fallback: Int?) -> Decimal? {
         var total: Decimal = 0
-        for entry in entries {
+        for entry in entries where entry.minutes > 0 {
             guard let cents = effectiveCents(stored: entry.cents, fallback: fallback) else { return nil }
             total += pay(minutes: entry.minutes, cents: cents)
         }

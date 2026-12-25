@@ -3,13 +3,15 @@ import SwiftData
 
 @Model
 final class Shift {
-    var start: Date = .now
-    var end: Date = .now
+    var start: Date = Date.now
+    var end: Date = Date.now
     var unpaidBreak: Int = 0
     // SHIFT_NAMES_V1
     var shiftName: String? = nil
     // Optional for existing records and CloudKit compatibility. Store cents to avoid floating-point rates.
     var hourlyRateCents: Int? = nil
+    // A backdated entry can contain the newest rate for a name.
+    var rateUpdatedAt: Date? = nil
 
     init(start: Date, end: Date, unpaidBreak: Int) {
         self.start = start

@@ -95,13 +95,25 @@ precondition(ShiftRateRules.cents(from: "25,25") == 2525)
 precondition(ShiftRateRules.cents(from: "-1") == nil)
 precondition(ShiftRateRules.cents(from: "20.123") == nil)
 precondition(ShiftRateRules.text(from: 2050) == "20.50")
-let rates: [(name: String?, cents: Int?)] = [
-    ("Warehouse", 2100), ("Clinic", 2500), (" warehouse ", 2000), ("Night", nil)
-]
-precondition(ShiftRateRules.suggestedCents(name: " WAREHOUSE ", previous: rates, fallback: 2300) == 2100)
-precondition(ShiftRateRules.suggestedCents(name: "Clinic", previous: rates, fallback: 2300) == 2500)
-precondition(ShiftRateRules.suggestedCents(name: "Night", previous: rates, fallback: 2300) == 2300)
-precondition(ShiftRateRules.suggestedCents(name: "New name", previous: rates, fallback: nil) == nil)
+let longName = String(repeating: "a", count: 40)
+let history = ShiftRateRules.History(presets: ["A", "B", "C"], entries: [
+    ("Warehouse", 2100, date(12)), ("Clinic", 2500, date(10)), (" warehouse ", 2000, date(11)),
+    ("Night", nil, date(9)), ("warehouse", nil, date(13)), ("  High   Street  ", 2200, date(12)),
+    ("High street", 0, date(13)), (longName + "1", 3000, date(12)), (longName + "2", 3100, date(13)),
+    ("__shift_name_custom__", 1500, date(10)), ("夜勤", 3250, date(11))
+])
+precondition(history.suggestedCents(for: " WAREHOUSE ", fallback: 2300) == 2100)
+precondition(history.suggestedCents(for: "Clinic", fallback: 2300) == 2500)
+precondition(history.suggestedCents(for: "Night", fallback: 2300) == 2300)
+precondition(history.suggestedCents(for: "New name", fallback: nil) == nil)
+precondition(history.suggestedCents(for: "High  STREET", fallback: 2300) == 0)
+precondition(history.suggestedCents(for: nil, fallback: 2300) == 2300)
+precondition(history.savedRate(for: longName + "1") == 3000)
+precondition(history.savedRate(for: longName + "2") == 3100)
+precondition(history.savedRate(for: "__shift_name_custom__") == 1500)
+precondition(history.savedRate(for: "夜勤") == 3250)
+precondition(history.names.filter { $0.lowercased() == "warehouse" }.count == 1)
+precondition(ShiftRateRules.total([(0, nil), (60, 2200)], fallback: nil) == 22)
 precondition(ShiftRateRules.total([(480, 2000), (480, 2500)], fallback: 2300) == 360)
 precondition(ShiftRateRules.total([(480, 2000), (60, nil)], fallback: 2300) == 183)
 precondition(ShiftRateRules.total([(60, nil)], fallback: nil) == nil)

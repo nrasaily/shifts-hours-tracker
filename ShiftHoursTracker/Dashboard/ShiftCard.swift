@@ -39,8 +39,13 @@ struct ShiftCard: View {
                         .font(.footnote).foregroundStyle(TrackerTheme.accent)
                 }
                 if let cents = ShiftRateRules.effectiveCents(stored: shift.hourlyRateCents, fallback: defaultCents) {
-                    Text("\(ShiftRateRules.text(from: cents)) USD/hr")
-                        .font(.footnote.weight(.medium)).foregroundStyle(TrackerTheme.accent)
+                    let amount = ShiftRateRules.pay(minutes: shift.paidMinutes, cents: cents)
+                    let rate = Decimal(cents) / 100
+                    Text("\(rate, format: .currency(code: "USD"))/hr · \(amount, format: .currency(code: "USD")) est.")
+                        .font(.footnote.weight(.semibold)).monospacedDigit()
+                        .foregroundStyle(TrackerTheme.accent)
+                } else if shift.paidMinutes > 0 {
+                    Text("Rate not set").font(.footnote).foregroundStyle(TrackerTheme.muted)
                 }
                 HStack(spacing: 6) {
                     Image(systemName: "cup.and.saucer").accessibilityHidden(true)

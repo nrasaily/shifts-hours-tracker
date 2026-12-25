@@ -28,7 +28,8 @@ struct PeriodCSV: FileDocument {
     }
 
     private static func money(_ amount: Decimal) -> String {
-        NSDecimalNumber(decimal: amount).stringValue
+        amount.formatted(.number.locale(Locale(identifier: "en_US_POSIX"))
+            .grouping(.never).precision(.fractionLength(2)))
     }
 
     // Prevent names from being interpreted as spreadsheet formulas.

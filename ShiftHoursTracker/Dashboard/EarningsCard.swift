@@ -26,6 +26,10 @@ struct EarningsCard: View {
                     .font(.system(.largeTitle, design: .rounded, weight: .bold))
                     .monospacedDigit()
                     .accessibilityLabel(ShiftCalculator.hoursLabel(minutes))
+                if minutes > 0 {
+                    Text("Set a default rate to include shifts missing a rate.")
+                        .font(.subheadline)
+                }
             }
             Divider().overlay(.white.opacity(0.32))
             let layout = typeSize >= .xxLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
@@ -53,7 +57,7 @@ struct EarningsCard: View {
             HStack(spacing: 5) {
                 Image(systemName: "pencil").accessibilityHidden(true)
                 if let defaultCents {
-                    Text("Default \(ShiftRateRules.text(from: defaultCents)) / hr")
+                    Text("Default $\(ShiftRateRules.text(from: defaultCents))/hr")
                 } else {
                     Text("Default rate")
                 }
@@ -65,6 +69,7 @@ struct EarningsCard: View {
             .frame(minHeight: 44).contentShape(Rectangle())
         }
         .buttonStyle(PressStyle())
+        .accessibilityIdentifier("defaultRateButton")
         .accessibilityHint("Edit the fallback hourly rate in US dollars")
     }
 

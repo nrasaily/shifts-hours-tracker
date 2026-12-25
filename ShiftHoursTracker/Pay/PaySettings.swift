@@ -127,7 +127,7 @@ struct RateSettings: View {
                     if invalid {
                         Text("Enter a rate such as 23.50 with up to two decimal places.").foregroundStyle(.red)
                     }
-                    Note(text: "This rate is used for shifts without their own rate. Saved shift rates stay unchanged. Estimates exclude overtime, taxes and deductions.")
+                    Note(text: "New names start at this rate. Shifts without a saved rate use it too. Changing it won’t change rates already saved.")
                 }
                 .panel()
                 if let value = ShiftCalculator.hourlyRate(from: draft) {

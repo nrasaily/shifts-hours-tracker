@@ -9,10 +9,11 @@ Open **ShiftHoursTracker.xcodeproj**, choose the **ShiftHoursTracker** scheme an
 ## Using the app
 
 - Tap the date below **Shift & Hours** to select this week, custom dates or a recurring schedule. For weekly or two-week schedules, set a known period start, then use the arrows to move between periods.
-- The overview shows paid hours, unpaid breaks and shift count until you tap **Set hourly rate**. With a rate set, the card shows estimated earnings, paid hours and shift count. Tap the rate to edit it or clear it. One USD rate applies to all displayed hours, including past shifts. Estimates use straight time before taxes and deductions.
+- In **Add Shift** or **Edit Shift**, select any shift name or choose **Custom…**. Enter its hourly rate directly below the selector. A new shift with the same name suggests the rate from the most recent shift with that name. You can override it for any individual shift.
+- Saved shift rates are retained on each record. Leave the rate blank to use the dashboard default. The dashboard's **Default rate** setting also applies to older records without a saved rate. Estimates sum each shift's straight-time pay before taxes and deductions.
 - **Add Shift** supports presets, custom names, yesterday, copying the last shift and optional break shortcuts. For overnight shifts, set End to the following date. Only Save writes the draft.
 - Tap a chart bar for the day's paid hours. Longer ranges show up to seven days at a time. The chart uses the same scale throughout a period. Short ranges and large text use labeled rows.
-- Tap a shift to edit it. Swipe left or long-press to delete with confirmation. **Export CSV** saves the selected period's timestamps, breaks, paid minutes and totals. Estimates are included when a valid rate is set.
+- Tap a shift to edit it. Swipe left or long-press to delete with confirmation. **Export CSV** saves the selected period's timestamps, breaks, paid minutes and totals. Each row includes its effective rate and estimate. The total matches the dashboard when all shifts have a rate.
 - **Pro** is a one-time purchase for recurring pay periods, Quick Pay and CSV export. Shift logging, this week, custom dates, basic totals and reminders remain free. Use **Pro & purchases** to restore a previous purchase.
 - **Quick Pay** calculates a separate estimate without changing saved shifts or the dashboard rate. Optional weekly overtime applies 1.5× after 40 hours for one workweek.
 - The bell opens local reminders. Only selected days without a saved shift starting that day receive a reminder. Reopen the app at least every four weeks and after changing time zones to refresh scheduling.
@@ -43,7 +44,7 @@ These checks cover duration and rate validation, rounding, daylight saving, recu
 - **ContentView.swift** coordinates the query, selected period, sheets and shift actions.
 - **Design/** provides adaptive colors, typography, panels and button styles.
 - **Dashboard/** contains the earnings card, activity chart and history cards.
-- **ShiftEditor.swift** handles new and existing shift drafts.
+- **ShiftEditor.swift** handles new and existing shift drafts, including the rate for each shift.
 - **Pay/** contains period settings, rate editing and Quick Pay.
 - **Reminders/** handles notification settings and scheduling. **Export/** creates CSV documents.
 - **Shift.swift**, **ShiftCalculator.swift** and **ShiftHoursTrackerApp.swift** define persistence, calculations and startup recovery.
@@ -65,7 +66,7 @@ The StoreKit code verifies transactions and listens for updates. No purchase is 
 
 The person button on the overview opens **Account & iCloud**. Email/password, Apple and Google sign-in use Firebase Authentication. Users can link providers, reset a password, verify email, sign out and request account deletion in the app. Account deletion removes the Firebase identity and revokes Apple tokens when applicable. Shift records remain separate on the device and in the user's private iCloud database.
 
-Sign-in is optional. Firebase does not store or sync shifts. iCloud sync is an independent opt-in using the device's Apple Account. It syncs only the SwiftData Shift model. Rates, preferences, reminders and purchases retain their existing storage behavior. Signing out of the app does not remove local shifts. Turn sync off and reopen the app before changing iCloud accounts on a shared device.
+Sign-in is optional. Firebase does not store or sync shifts. iCloud sync is an independent opt-in using the device's Apple Account. It syncs only the SwiftData Shift model, including saved per-shift rates. Rates, preferences, reminders and purchases retain their existing storage behavior. Signing out of the app does not remove local shifts. Turn sync off and reopen the app before changing iCloud accounts on a shared device.
 
 ### Configure Firebase and providers
 
@@ -99,3 +100,12 @@ Official setup references
 - https://firebase.google.com/docs/auth/ios/google-signin
 - https://developer.apple.com/documentation/swiftdata/syncing-model-data-across-a-persons-devices
 - https://firebase.google.com/docs/ios/app-store-data-collection
+
+## Per-shift rate verification
+
+Run the Foundation checks on a Mac using the command in **Verification**. In Xcode, also verify the following with sample shifts.
+
+1. Set the dashboard default to $23. Add a custom shift named “Warehouse” at $20/hour for 8 paid hours, then “Clinic” at $25/hour for 8 paid hours. Expect $360 total.
+2. Add another “Warehouse” shift. Its rate should prefill to $20. Override it to $21 and save. The first Warehouse shift should remain at $20.
+3. Edit a rate, relaunch, and compare the dashboard total with the CSV. Verify names containing commas and quotes export correctly.
+4. Open an older shift without a saved rate. It should use the dashboard default until you save a specific rate. Back up important data before testing a SwiftData or iCloud migration.

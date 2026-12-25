@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ShiftCard: View {
     let shift: Shift
+    let defaultCents: Int?
     @Environment(\.calendar) private var calendar
     @Environment(\.dynamicTypeSize) private var size
 
@@ -36,6 +37,10 @@ struct ShiftCard: View {
                     Label("Ends \(shift.end, format: .dateTime.month(.abbreviated).day().year())",
                           systemImage: "moon.stars")
                         .font(.footnote).foregroundStyle(TrackerTheme.accent)
+                }
+                if let cents = ShiftRateRules.effectiveCents(stored: shift.hourlyRateCents, fallback: defaultCents) {
+                    Text("\(ShiftRateRules.text(from: cents)) USD/hr")
+                        .font(.footnote.weight(.medium)).foregroundStyle(TrackerTheme.accent)
                 }
                 HStack(spacing: 6) {
                     Image(systemName: "cup.and.saucer").accessibilityHidden(true)

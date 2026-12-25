@@ -154,3 +154,48 @@ struct DailyActivity {
         }
     }
 }
+
+// Rates are stored in cents on each shift. Legacy shifts use the dashboard default.
+enum ShiftRateRules {
+    static func cents(from text: String) -> Int? {
+        guard let rate = ShiftCalculator.hourlyRate(from: text) else { return nil }
+        return NSDecimalNumber(decimal: rate * 100).intValue
+    }
+
+    static func text(from cents: Int) -> String {
+        let whole = cents / 100
+        let fraction = cents % 100
+        return String(format: "%d.%02d", whole, fraction)
+    }
+
+    static func normalizedName(_ name: String?) -> String? {
+        guard let name else { return nil }
+        let clean = name.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
+        return clean.isEmpty ? nil : String(clean.prefix(40)).lowercased()
+    }
+
+    // The caller supplies shifts newest first.
+    static func suggestedCents(name: String?, previous: [(name: String?, cents: Int?)],
+                               fallback: Int?) -> Int? {
+        guard let key = normalizedName(name) else { return fallback }
+        return previous.first(where: { normalizedName($0.name) == key })?.cents ?? fallback
+    }
+
+    static func effectiveCents(stored: Int?, fallback: Int?) -> Int? {
+        stored ?? fallback
+    }
+
+    static func pay(minutes: Int, cents: Int) -> Decimal {
+        ShiftCalculator.estimatedPay(minutes: minutes, hourlyRate: Decimal(cents) / 100)
+    }
+
+    // Return nil when any shift lacks a rate. Sum rounded shift amounts to match the CSV.
+    static func total(_ entries: [(minutes: Int, cents: Int?)], fallback: Int?) -> Decimal? {
+        var total: Decimal = 0
+        for entry in entries {
+            guard let cents = effectiveCents(stored: entry.cents, fallback: fallback) else { return nil }
+            total += pay(minutes: entry.minutes, cents: cents)
+        }
+        return entries.isEmpty && fallback == nil ? nil : total
+    }
+}

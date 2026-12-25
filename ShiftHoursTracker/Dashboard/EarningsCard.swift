@@ -4,7 +4,8 @@ struct EarningsCard: View {
     let minutes: Int
     let breakMinutes: Int
     let count: Int
-    let rate: Decimal?
+    let earnings: Decimal?
+    let defaultCents: Int?
     let editRate: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -18,8 +19,8 @@ struct EarningsCard: View {
                 }
                 VStack(alignment: .leading, spacing: 4) { title; rateButton }
             }
-            if let rate {
-                Money(amount: ShiftCalculator.estimatedPay(minutes: minutes, hourlyRate: rate))
+            if let earnings {
+                Money(amount: earnings)
             } else {
                 Text(ShiftCalculator.compactTime(minutes))
                     .font(.system(.largeTitle, design: .rounded, weight: .bold))
@@ -30,7 +31,7 @@ struct EarningsCard: View {
             let layout = typeSize >= .xxLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
                 : AnyLayout(HStackLayout(alignment: .top, spacing: 12))
             layout {
-                if rate != nil {
+                if earnings != nil {
                     metric("Paid hours", icon: "clock", value: ShiftCalculator.compactTime(minutes),
                            spoken: ShiftCalculator.hoursLabel(minutes))
                 } else {
@@ -43,7 +44,7 @@ struct EarningsCard: View {
     }
 
     private var title: some View {
-        Text(rate == nil ? "Paid hours" : "Estimated earnings")
+        Text(earnings == nil ? "Paid hours" : "Estimated earnings")
             .font(.subheadline.weight(.semibold))
     }
 
@@ -51,10 +52,10 @@ struct EarningsCard: View {
         Button(action: editRate) {
             HStack(spacing: 5) {
                 Image(systemName: "pencil").accessibilityHidden(true)
-                if let rate {
-                    Text("\(rate, format: .currency(code: "USD")) / hr")
+                if let defaultCents {
+                    Text("Default \(ShiftRateRules.text(from: defaultCents)) / hr")
                 } else {
-                    Text("Set hourly rate")
+                    Text("Default rate")
                 }
             }
             .font(.footnote.weight(.semibold))
@@ -64,7 +65,7 @@ struct EarningsCard: View {
             .frame(minHeight: 44).contentShape(Rectangle())
         }
         .buttonStyle(PressStyle())
-        .accessibilityHint("Edit hourly rate in US dollars for all shifts")
+        .accessibilityHint("Edit the fallback hourly rate in US dollars")
     }
 
     private func metric(_ title: String, icon: String, value: String, spoken: String) -> some View {

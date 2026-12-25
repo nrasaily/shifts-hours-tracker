@@ -116,9 +116,9 @@ struct RateSettings: View {
 
     var body: some View {
         NavigationStack {
-            SheetPage(title: "Hourly rate") {
+            SheetPage(title: "Default hourly rate") {
                 VStack(alignment: .leading, spacing: 12) {
-                    SectionTitle(title: "Hourly rate (USD)", icon: "dollarsign")
+                    SectionTitle(title: "Default hourly rate (USD)", icon: "dollarsign")
                     TextField("e.g. 23.50", text: $draft)
                         .keyboardType(.decimalPad).focused($editing)
                         .font(.title2.weight(.semibold).monospacedDigit())
@@ -127,7 +127,7 @@ struct RateSettings: View {
                     if invalid {
                         Text("Enter a rate such as 23.50 with up to two decimal places.").foregroundStyle(.red)
                     }
-                    Note(text: "This rate applies to all shifts, including past shifts. Estimates exclude overtime, taxes and deductions.")
+                    Note(text: "This rate is used for shifts without their own rate. Saved shift rates stay unchanged. Estimates exclude overtime, taxes and deductions.")
                 }
                 .panel()
                 if let value = ShiftCalculator.hourlyRate(from: draft) {

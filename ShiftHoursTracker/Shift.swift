@@ -8,6 +8,8 @@ final class Shift {
     var unpaidBreak: Int = 0
     // SHIFT_NAMES_V1
     var shiftName: String? = nil
+    // Optional for existing records and CloudKit compatibility. Store cents to avoid floating-point rates.
+    var hourlyRateCents: Int? = nil
 
     init(start: Date, end: Date, unpaidBreak: Int) {
         self.start = start

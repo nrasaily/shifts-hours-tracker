@@ -77,15 +77,18 @@ struct ContentView: View {
     var body: some View {
         let period = selectedPeriod
         let visible = period.map { range in shifts.filter { range.contains($0.start) } } ?? []
-        let rate = ShiftCalculator.hourlyRate(from: rateText)
+        let defaultCents = ShiftRateRules.cents(from: rateText)
         NavigationStack {
             List {
                 heading.dashboardRow()
                 if let period {
                     let entries = visible.map { (start: $0.start, paid: $0.paidMinutes) }
+                    let earnings = ShiftRateRules.total(visible.map { (minutes: $0.paidMinutes, cents: $0.hourlyRateCents) },
+                                                        fallback: defaultCents)
                     EarningsCard(minutes: entries.reduce(0) { $0 + $1.paid },
                                  breakMinutes: visible.reduce(0) { $0 + $1.unpaidBreak },
-                                 count: visible.count, rate: rate) {
+                                 count: visible.count, earnings: earnings,
+                                 defaultCents: defaultCents) {
                         showRate = true
                     }
                     .dashboardRow()
@@ -93,7 +96,7 @@ struct ContentView: View {
                     ActivityChart(activity: DailyActivity(entries: entries, period: period, calendar: calendar))
                         .id(period)
                         .dashboardRow()
-                    history(visible, rate: rate)
+                    history(visible, defaultCents: defaultCents)
                 } else {
                     actions.dashboardRow()
                     Button { showPeriod = true } label: {
@@ -150,7 +153,8 @@ struct ContentView: View {
                 ShiftEditor(
                     shift: route.shift,
                     rateText: rateText,
-                    lastShift: shifts.first(where: { $0.start <= Date.now })
+                    lastShift: shifts.first(where: { $0.start <= Date.now }),
+                    previousShifts: shifts
                 )
             }
             .confirmationDialog("Delete this shift?", isPresented: $confirmingDeletion, titleVisibility: .visible) {
@@ -273,7 +277,7 @@ struct ContentView: View {
         .buttonStyle(PressStyle())
     }
 
-    @ViewBuilder private func history(_ visible: [Shift], rate: Decimal?) -> some View {
+    @ViewBuilder private func history(_ visible: [Shift], defaultCents: Int?) -> some View {
         let layout = typeSize >= .xxLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
             : AnyLayout(HStackLayout(spacing: 8))
         layout {
@@ -282,7 +286,7 @@ struct ContentView: View {
             if !visible.isEmpty {
                 Button {
                     guard proStore.isPro else { showPro = true; return }
-                    csvDocument = PeriodCSV(shifts: visible, timeZone: calendar.timeZone, rate: rate)
+                    csvDocument = PeriodCSV(shifts: visible, timeZone: calendar.timeZone, defaultCents: defaultCents)
                     exporting = true
                 } label: {
                     Label(proStore.isPro ? "Export CSV" : "Export CSV · Pro", systemImage: "square.and.arrow.up")
@@ -305,7 +309,7 @@ struct ContentView: View {
         }
         ForEach(visible) { shift in
             Button { editor = EditorRoute(shift: shift) } label: {
-                ShiftCard(shift: shift)
+                ShiftCard(shift: shift, defaultCents: defaultCents)
             }
             .buttonStyle(PressStyle())
             .contextMenu {

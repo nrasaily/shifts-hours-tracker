@@ -7,6 +7,8 @@ struct ShiftEditor: View {
     private static let customChoice = "__shift_name_custom__"
     @State private var selectedName = ""
     @State private var customName = ""
+    @State private var shiftRateText: String
+    @State private var rateEdited = false
 
     private var savedShiftName: String? {
         let raw = selectedName == Self.customChoice ? customName : selectedName
@@ -18,16 +20,19 @@ struct ShiftEditor: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.calendar) private var calendar
     @FocusState private var enteringBreak: Bool
+    @FocusState private var enteringRate: Bool
+    @FocusState private var enteringName: Bool
     @State private var start: Date
     @State private var end: Date
     @State private var breakText: String
     @State private var showSaveError = false
 
     private let shift: Shift?
-    private let rateText: String
+    private let defaultRateText: String
     private let lastShift: Shift?
+    private let previousShifts: [Shift]
 
-    init(shift: Shift?, rateText: String, lastShift: Shift? = nil) {
+    init(shift: Shift?, rateText: String, lastShift: Shift? = nil, previousShifts: [Shift] = []) {
         self.shift = shift
         let previousName = shift?.shiftName ?? ""
         if Self.namePresets.contains(previousName) {
@@ -36,8 +41,11 @@ struct ShiftEditor: View {
             _selectedName = State(initialValue: Self.customChoice)
             _customName = State(initialValue: previousName)
         }
-        self.rateText = rateText
+        self.defaultRateText = rateText
         self.lastShift = lastShift
+        self.previousShifts = previousShifts
+        let storedRate = shift.flatMap { $0.hourlyRateCents }
+        _shiftRateText = State(initialValue: storedRate.map { ShiftRateRules.text(from: $0) } ?? rateText)
         let now = Date.now
         let minute = Calendar.current.dateInterval(of: .minute, for: now)?.start ?? now
         _start = State(initialValue: shift?.start ?? minute)
@@ -56,7 +64,39 @@ struct ShiftEditor: View {
         }
     }
 
+    private var rateIsValid: Bool {
+        shiftRateText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || ShiftRateRules.cents(from: shiftRateText) != nil
+    }
+
+    private var effectiveRate: Int? {
+        ShiftRateRules.effectiveCents(stored: ShiftRateRules.cents(from: shiftRateText),
+                                      fallback: ShiftRateRules.cents(from: defaultRateText))
+    }
+
+    private var availableNames: [String] {
+        var names = Self.namePresets
+        var seen = Set(names.compactMap { ShiftRateRules.normalizedName($0) })
+        for shift in previousShifts {
+            if let name = shift.shiftName, name != Self.customChoice,
+               let key = ShiftRateRules.normalizedName(name), seen.insert(key).inserted {
+                names.append(name)
+            }
+        }
+        return names
+    }
+
+    private func applySuggestedRate() {
+        let previous = previousShifts.filter { candidate in
+            if let shift { return candidate !== shift }
+            return true
+        }.map { (name: $0.shiftName, cents: $0.hourlyRateCents) }
+        let cents = ShiftRateRules.suggestedCents(name: savedShiftName, previous: previous,
+                                                 fallback: ShiftRateRules.cents(from: defaultRateText))
+        shiftRateText = cents.map(ShiftRateRules.text(from:)) ?? ""
+    }
+
     private var canSave: Bool {
+        guard rateIsValid else { return false }
         if case .success = preview { return true }
         return false
     }
@@ -84,7 +124,7 @@ struct ShiftEditor: View {
                             }
                             .buttonStyle(PressStyle())
                             .foregroundStyle(TrackerTheme.accent)
-                            .accessibilityHint("Copy the previous name, times and break to the selected day")
+                            .accessibilityHint("Copy the previous name, rate, times and break to the selected day")
                         }
                     }
                     if shift == nil {
@@ -94,9 +134,12 @@ struct ShiftEditor: View {
                         }
                     }
                     LabeledContent("Shift name") {
-                        Picker("", selection: $selectedName) {
+                        Picker("Shift name", selection: Binding(
+                            get: { selectedName },
+                            set: { selectedName = $0; rateEdited = false }
+                        )) {
                             Text("None").tag("")
-                            ForEach(Self.namePresets, id: \.self) { Text($0).tag($0) }
+                            ForEach(availableNames, id: \.self) { Text($0).tag($0) }
                             Text("Custom…").tag(Self.customChoice)
                         }
                         .labelsHidden().pickerStyle(.menu)
@@ -104,8 +147,27 @@ struct ShiftEditor: View {
                     if selectedName == Self.customChoice {
                         TextField("Custom shift name", text: $customName)
                             .textInputAutocapitalization(.words)
+                            .focused($enteringName)
                             .submitLabel(.done)
                             .inputSurface()
+                    }
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Hourly rate (USD)").font(.subheadline.weight(.semibold))
+                        TextField("Use dashboard default", text: Binding(
+                            get: { shiftRateText },
+                            set: { shiftRateText = $0; rateEdited = true }
+                        ))
+                        .keyboardType(.decimalPad)
+                        .focused($enteringRate)
+                        .monospacedDigit()
+                        .inputSurface(focused: enteringRate)
+                        .accessibilityLabel("Hourly rate in US dollars for this shift")
+                        if !rateIsValid {
+                            Text("Enter a valid rate with up to two decimal places.")
+                                .font(.footnote).foregroundStyle(.red)
+                        } else {
+                            Note(text: "This rate is saved with the shift. New shifts with the same name use the most recent shift’s rate. Leave blank to use the dashboard default.")
+                        }
                     }
                     Divider()
                     dateTimePicker("Start", selection: $start)
@@ -154,6 +216,9 @@ struct ShiftEditor: View {
                 }
                 #endif
             }
+            .onChange(of: savedShiftName) {
+                if !rateEdited { applySuggestedRate() }
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
@@ -163,7 +228,7 @@ struct ShiftEditor: View {
                 }
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
-                    Button("Done") { enteringBreak = false }
+                    Button("Done") { enteringBreak = false; enteringRate = false; enteringName = false }
                 }
             }
             .alert("Couldn’t save the shift", isPresented: $showSaveError) {
@@ -182,8 +247,8 @@ struct ShiftEditor: View {
                 Text("\(ShiftCalculator.compactTime(minutes)) paid")
                     .font(.system(.title, design: .rounded).bold()).monospacedDigit()
                     .accessibilityLabel("\(ShiftCalculator.hoursLabel(minutes)) paid")
-                if let rate = ShiftCalculator.hourlyRate(from: rateText) {
-                    let pay = ShiftCalculator.estimatedPay(minutes: minutes, hourlyRate: rate)
+                if rateIsValid, let cents = effectiveRate {
+                    let pay = ShiftRateRules.pay(minutes: minutes, cents: cents)
                     Text("\(pay, format: .currency(code: "USD")) estimated before taxes")
                         .font(.subheadline.weight(.medium))
                 }
@@ -235,8 +300,10 @@ struct ShiftEditor: View {
         enteringBreak = false
         guard setDates(from: source.start, to: source.end, on: start) else { return }
         breakText = String(source.unpaidBreak)
+        rateEdited = true
+        shiftRateText = source.hourlyRateCents.map(ShiftRateRules.text(from:)) ?? defaultRateText
         let previousName = source.shiftName ?? ""
-        if previousName.isEmpty || Self.namePresets.contains(previousName) {
+        if previousName.isEmpty || availableNames.contains(previousName) {
             selectedName = previousName
             customName = ""
         } else {
@@ -282,9 +349,11 @@ struct ShiftEditor: View {
             shift.end = end
             shift.unpaidBreak = unpaidBreak
             shift.shiftName = savedShiftName
+            shift.hourlyRateCents = ShiftRateRules.cents(from: shiftRateText)
         } else {
             let newShift = Shift(start: start, end: end, unpaidBreak: unpaidBreak)
             newShift.shiftName = savedShiftName
+            newShift.hourlyRateCents = ShiftRateRules.cents(from: shiftRateText)
             context.insert(newShift)
         }
 

@@ -1,91 +1,143 @@
 import SwiftData
 import SwiftUI
-
-// Shared visual styles for the dashboard and shift editor.
-enum TrackerTheme {
-    static let accent = Color(red: 0.02, green: 0.43, blue: 0.41)
-    static let mint = Color(red: 0.55, green: 0.94, blue: 0.82)
-    static let navy = Color(red: 0.06, green: 0.15, blue: 0.23)
-    static let background = Color(uiColor: .systemGroupedBackground)
-    static let surface = Color(uiColor: .secondarySystemGroupedBackground)
-    static let card = LinearGradient(
-        colors: [navy, Color(red: 0.05, green: 0.29, blue: 0.32)],
-        startPoint: .topLeading, endPoint: .bottomTrailing
-    )
-}
+import UniformTypeIdentifiers
 
 struct ContentView: View {
+    @State private var showQuickPay = false
+    @Environment(\.scenePhase) private var reminderScenePhase
+    @Environment(\.timeZone) private var reminderTimeZone
+    @AppStorage(ShiftReminderDefaults.enabled) private var shiftRemindersEnabled = false
+    @AppStorage(ShiftReminderDefaults.weekdayMask) private var shiftReminderWeekdays = ShiftReminderDefaults.weekdays
+    @AppStorage(ShiftReminderDefaults.minuteOfDay) private var shiftReminderTime = ShiftReminderDefaults.eightPM
+    @State private var showShiftReminderSettings = false
+
+    private var shiftReminderSnapshot: ShiftReminderSnapshot {
+        ShiftReminderSnapshot(
+            active: reminderScenePhase == .active,
+            enabled: shiftRemindersEnabled,
+            weekdayMask: shiftReminderWeekdays,
+            minuteOfDay: shiftReminderTime,
+            shiftStarts: Set(shifts.map(\.start)),
+            timeZone: reminderTimeZone,
+            calendar: calendar
+        )
+    }
+
     @Environment(\.modelContext) private var context
     @Environment(\.calendar) private var calendar
     @Query(sort: \Shift.start, order: .reverse) private var shifts: [Shift]
     @AppStorage("hourlyRateUSD") private var rateText = ""
-    @State private var mode: PeriodMode = .week
+    @AppStorage("recurringDays") private var recurringDays = 7
+    @AppStorage("recurringAnchorDay") private var anchorData = Data()
+    @State private var browsingDate: Date?
+    @AppStorage("payPeriodMode") private var mode: PeriodMode = .week
     @State private var firstDay = Date.now
     @State private var lastDay = Date.now
     @State private var editor: EditorRoute?
     @State private var pendingDeletion: Shift?
     @State private var confirmingDeletion = false
     @State private var showDeleteError = false
-    @FocusState private var editingRate: Bool
-
-    private enum PeriodMode: String, CaseIterable, Identifiable {
-        case week = "This week"
-        case custom = "Custom dates"
-        var id: Self { self }
-    }
+    @State private var csvDocument: PeriodCSV?
+    @State private var exporting = false
+    @State private var exportFailed = false
+    @State private var showPeriod = false
+    @State private var showRate = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private struct EditorRoute: Identifiable {
         let id = UUID()
         var shift: Shift?
     }
 
+    private var anchorDay: Date {
+        guard let components = try? JSONDecoder().decode(DateComponents.self, from: anchorData),
+              let date = calendar.date(from: components) else { return calendar.startOfDay(for: .now) }
+        return date
+    }
+
+    private func setAnchor(_ date: Date) {
+        let components = calendar.dateComponents([.era, .year, .month, .day], from: date)
+        if let data = try? JSONEncoder().encode(components) { anchorData = data }
+        browsingDate = nil
+    }
+
     private var selectedPeriod: Range<Date>? {
         switch mode {
         case .week: PayPeriod.currentWeek(containing: .now, calendar: calendar)
+        case .recurring: PayPeriod.recurring(containing: browsingDate ?? .now, anchor: anchorDay,
+                                             days: recurringDays, calendar: calendar)
         case .custom: PayPeriod.custom(from: firstDay, through: lastDay, calendar: calendar)
         }
     }
 
-    private var visibleShifts: [Shift] {
-        guard let selectedPeriod else { return [] }
-        return shifts.filter { selectedPeriod.contains($0.start) }
-    }
-
-    private var minutes: Int { visibleShifts.reduce(0) { $0 + $1.paidMinutes } }
-
-    private var periodLabel: String {
-        guard let period = selectedPeriod,
-              let last = calendar.date(byAdding: .day, value: -1, to: period.upperBound)
-        else { return "Choose a date range" }
-        return "\(period.lowerBound.formatted(.dateTime.month(.abbreviated).day())) – \(last.formatted(.dateTime.month(.abbreviated).day().year()))"
-    }
-
-    private func addShift() {
-        editingRate = false
-        editor = EditorRoute(shift: nil)
-    }
-
     var body: some View {
+        let period = selectedPeriod
+        let visible = period.map { range in shifts.filter { range.contains($0.start) } } ?? []
+        let rate = ShiftCalculator.hourlyRate(from: rateText)
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 26) {
-                    heading
-                    payCard
-                    periodControls
-                    shiftHistory
+            List {
+                heading.dashboardRow()
+                if typeSize.isAccessibilitySize { actions.dashboardRow() }
+                if let period {
+                    let entries = visible.map { (start: $0.start, paid: $0.paidMinutes) }
+                    EarningsCard(minutes: entries.reduce(0) { $0 + $1.paid }, count: visible.count, rate: rate) {
+                        showRate = true
+                    }
+                    .dashboardRow()
+                    ActivityChart(activity: DailyActivity(entries: entries, period: period, calendar: calendar))
+                        .id(period)
+                        .dashboardRow()
+                    history(visible, rate: rate)
+                } else {
+                    Button { showPeriod = true } label: {
+                        Label("Choose a Through date on or after From.", systemImage: "calendar.badge.exclamationmark")
+                            .panel()
+                    }
+                    .buttonStyle(PressStyle())
+                    .dashboardRow()
                 }
-                .padding(.horizontal, 20)
-                .padding(.top, 14)
-                .padding(.bottom, 36)
-                .frame(maxWidth: 680)
-                .frame(maxWidth: .infinity)
             }
+            .listStyle(.plain)
+            .scrollContentBackground(.hidden)
             .background(TrackerTheme.background)
-            .scrollDismissesKeyboard(.interactively)
+            .foregroundStyle(TrackerTheme.ink)
             .toolbar(.hidden, for: .navigationBar)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if !typeSize.isAccessibilitySize { actions }
+            }
+            .onChange(of: mode, initial: true) {
+                if mode == .recurring && anchorData.isEmpty { setAnchor(.now) }
+                browsingDate = nil
+            }
+            .onChange(of: recurringDays) { browsingDate = nil }
+            .sheet(isPresented: $showPeriod) {
+                PeriodSettings(mode: $mode, days: $recurringDays, anchor: Binding(get: { anchorDay }, set: setAnchor),
+                               first: $firstDay, last: $lastDay)
+            }
+            .sheet(isPresented: $showRate) { RateSettings(rate: $rateText) }
+            .fileExporter(isPresented: $exporting, document: csvDocument,
+                          contentType: .commaSeparatedText, defaultFilename: "Shift Hours") { result in
+                if case .failure(let error) = result,
+                   (error as NSError).code != NSUserCancelledError { exportFailed = true }
+            }
+            .alert("Couldn’t export the CSV", isPresented: $exportFailed) {
+                Button("OK", role: .cancel) {}
+            }
+            .sheet(isPresented: $showShiftReminderSettings) {
+                ShiftReminderSettings()
+            }
+            .task(id: shiftReminderSnapshot) { [snapshot = shiftReminderSnapshot] in
+                await LocalShiftReminder.sync(snapshot)
+            }
+            .sheet(isPresented: $showQuickPay) {
+                QuickPayView(defaultRate: rateText)
+            }
             .sheet(item: $editor) { route in
-                ShiftEditor(shift: route.shift, rateText: rateText)
-                    .tint(TrackerTheme.accent)
+                ShiftEditor(
+                    shift: route.shift,
+                    rateText: rateText,
+                    lastShift: shifts.first(where: { $0.start <= Date.now })
+                )
             }
             .confirmationDialog("Delete this shift?", isPresented: $confirmingDeletion, titleVisibility: .visible) {
                 Button("Delete Shift", role: .destructive, action: deleteShift)
@@ -97,286 +149,138 @@ struct ContentView: View {
                 Text("The shift was kept. Please try again.")
             }
         }
-        .tint(TrackerTheme.accent)
     }
 
     private var heading: some View {
-        HStack(alignment: .center, spacing: 12) {
-            VStack(alignment: .leading, spacing: 5) {
-                Text("WORK JOURNAL")
-                    .font(.caption2.weight(.bold))
-                    .tracking(2)
-                    .foregroundStyle(TrackerTheme.accent)
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
                 Text("Shift & Hours")
-                    .font(.largeTitle.bold())
+                    .font(.system(.largeTitle, design: .rounded).bold())
                     .accessibilityAddTraits(.isHeader)
-            }
-            Spacer(minLength: 0)
-            Button(action: addShift) {
-                Label("Add shift", systemImage: "plus")
-                    .font(.subheadline.weight(.semibold))
-                    .padding(.horizontal, 16)
-                    .frame(minHeight: 46)
-                    .foregroundStyle(.white)
-                    .background(TrackerTheme.accent, in: Capsule())
-            }
-            .buttonStyle(.plain)
-        }
-    }
-
-    private var payCard: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            HStack {
-                Label("Pay overview", systemImage: "chart.bar.xaxis")
-                    .font(.subheadline.weight(.semibold))
-                Spacer()
-                Text(mode.rawValue)
-                    .font(.caption.weight(.semibold))
-                    .padding(.horizontal, 11)
-                    .padding(.vertical, 7)
-                    .background(.white.opacity(0.13), in: Capsule())
-            }
-            .foregroundStyle(TrackerTheme.mint)
-
-            VStack(alignment: .leading, spacing: 4) {
-                if selectedPeriod != nil, let rate = ShiftCalculator.hourlyRate(from: rateText) {
-                    Text(ShiftCalculator.estimatedPay(minutes: minutes, hourlyRate: rate), format: .currency(code: "USD"))
-                        .font(.system(.largeTitle, design: .rounded).weight(.bold))
-                        .monospacedDigit()
-                        .minimumScaleFactor(0.65)
-                        .foregroundStyle(.white)
-                    Text("Estimated straight-time pay")
-                        .font(.subheadline)
-                        .foregroundStyle(.white.opacity(0.8))
-                } else {
-                    Text("Set your rate")
-                        .font(.title.bold())
-                        .foregroundStyle(.white)
-                    Text("Enter an hourly rate in Pay settings to estimate earnings.")
-                        .font(.subheadline)
-                        .foregroundStyle(.white.opacity(0.8))
-                }
-            }
-            Rectangle().fill(.white.opacity(0.18)).frame(height: 1)
-            HStack(alignment: .top, spacing: 16) {
-                payMetric("Paid time", value: compactHours(minutes), icon: "clock")
-                Spacer(minLength: 4)
-                payMetric("Shifts", value: String(visibleShifts.count), icon: "calendar")
-                Spacer(minLength: 0)
-            }
-            if mode == .week, let period = selectedPeriod {
-                weeklyActivity(start: period.lowerBound)
-            }
-        }
-        .padding(22)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background {
-            RoundedRectangle(cornerRadius: 28).fill(TrackerTheme.card)
-                .overlay(alignment: .topTrailing) {
-                    // Subtle rings give the card depth without competing with the figures.
-                    ZStack {
-                        Circle().stroke(.white.opacity(0.06), lineWidth: 1)
-                        Circle().stroke(.white.opacity(0.06), lineWidth: 1).padding(22)
-                        Circle().stroke(.white.opacity(0.06), lineWidth: 1).padding(44)
-                    }
-                    .frame(width: 180, height: 180)
-                    .offset(x: 70, y: -65)
-                    .accessibilityHidden(true)
-                }
-                .clipShape(RoundedRectangle(cornerRadius: 28))
-        }
-    }
-
-    private func weeklyActivity(start: Date) -> some View {
-        let days = (0..<7).compactMap { calendar.date(byAdding: .day, value: $0, to: start) }
-        let totals = days.map { day in
-            visibleShifts.filter { calendar.isDate($0.start, inSameDayAs: day) }
-                .reduce(0) { $0 + $1.paidMinutes }
-        }
-        let maximum = max(totals.max() ?? 0, 1)
-        return VStack(alignment: .leading, spacing: 8) {
-            Text("Daily activity")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.white.opacity(0.8))
-            HStack(alignment: .bottom, spacing: 8) {
-                ForEach(Array(days.enumerated()), id: \.offset) { index, day in
-                    VStack(spacing: 5) {
-                        ZStack(alignment: .bottom) {
-                            Capsule().fill(.white.opacity(0.12))
-                            Capsule()
-                                .fill(TrackerTheme.mint)
-                                .frame(height: totals[index] == 0 ? 0 : max(4, 30 * CGFloat(totals[index]) / CGFloat(maximum)))
-                        }
-                        .frame(height: 30)
-                        Text(day.formatted(.dateTime.weekday(.abbreviated)))
-                            .font(.caption2.weight(.medium))
-                            .foregroundStyle(.white.opacity(0.85))
-                    }
-                    .frame(maxWidth: .infinity)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(day.formatted(date: .complete, time: .omitted))
-                    .accessibilityValue(ShiftCalculator.hoursLabel(totals[index]))
-                }
-            }
-        }
-    }
-
-    private func compactHours(_ value: Int) -> String {
-        "\(value / 60)h \(value % 60)m"
-    }
-
-    private func payMetric(_ title: String, value: String, icon: String) -> some View {
-        HStack(alignment: .center, spacing: 9) {
-            Image(systemName: icon)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(TrackerTheme.mint)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(value).font(.headline.monospacedDigit()).foregroundStyle(.white)
-                Text(title).font(.caption).foregroundStyle(.white.opacity(0.8))
-            }
-        }
-        .accessibilityElement(children: .combine)
-    }
-
-    private var periodControls: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            sectionHeading("Pay settings", icon: "slider.horizontal.3")
-            VStack(alignment: .leading, spacing: 15) {
-                Picker("Pay period", selection: $mode) {
-                    ForEach(PeriodMode.allCases) { Text($0.rawValue).tag($0) }
-                }
-                .pickerStyle(.segmented)
-                if mode == .custom {
-                    DatePicker("From", selection: $firstDay, displayedComponents: .date)
-                    DatePicker("Through", selection: $lastDay, displayedComponents: .date)
-                } else {
-                    Label(periodLabel, systemImage: "calendar")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-                if selectedPeriod == nil {
-                    Text("Through must be on or after From.")
-                        .font(.footnote).foregroundStyle(.red)
-                }
-                Divider()
-                HStack {
-                    Text("Hourly rate")
-                        .font(.subheadline.weight(.semibold))
-                    Spacer()
-                    Text("USD").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-                    TextField("0.00", text: $rateText)
-                        .keyboardType(.decimalPad)
-                        .focused($editingRate)
-                        .multilineTextAlignment(.trailing)
-                        .font(.body.weight(.semibold).monospacedDigit())
-                        .frame(maxWidth: 85)
-                        .padding(10)
-                        .background(TrackerTheme.background, in: RoundedRectangle(cornerRadius: 12))
-                        .accessibilityLabel("Hourly rate in U.S. dollars")
-                    if editingRate {
-                        Button("Done") { editingRate = false }.font(.subheadline.weight(.semibold))
-                    }
-                }
-                if !rateText.isEmpty && ShiftCalculator.hourlyRate(from: rateText) == nil {
-                    Text("Enter a valid rate with up to two decimal places.")
-                        .font(.footnote).foregroundStyle(.red)
-                }
-            }
-            .padding(18)
-            .background(TrackerTheme.surface, in: RoundedRectangle(cornerRadius: 22))
-        }
-    }
-
-    private func sectionHeading(_ title: String, icon: String) -> some View {
-        HStack(spacing: 9) {
-            Image(systemName: icon).font(.subheadline.weight(.semibold)).foregroundStyle(TrackerTheme.accent)
-            Text(title).font(.title3.bold()).accessibilityAddTraits(.isHeader)
-        }
-    }
-
-    private var shiftHistory: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                sectionHeading("Shift history", icon: "list.bullet.rectangle")
-                Spacer()
-                Text("\(visibleShifts.count) shifts")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
-            }
-            if visibleShifts.isEmpty {
-                VStack(spacing: 12) {
-                    Image(systemName: "calendar.badge.plus")
-                        .font(.title2)
+                Spacer(minLength: 6)
+                Button { showShiftReminderSettings = true } label: {
+                    Image(systemName: shiftRemindersEnabled ? "bell.badge.fill" : "bell")
+                        .font(.title3.weight(.medium))
                         .foregroundStyle(TrackerTheme.accent)
-                        .frame(width: 58, height: 58)
-                        .background(TrackerTheme.accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 18))
-                    Text("No shifts yet")
-                        .font(.headline)
-                    Text("Add a shift to track paid hours in this period.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
-                    Button("Add shift", action: addShift)
-                        .buttonStyle(.borderedProminent)
-                        .tint(TrackerTheme.accent)
+                        .frame(width: 46, height: 46)
+                        .background(TrackerTheme.surface, in: Circle())
                 }
-                .frame(maxWidth: .infinity)
-                .padding(24)
-                .background(TrackerTheme.surface, in: RoundedRectangle(cornerRadius: 22))
-            } else {
-                ForEach(visibleShifts) { shift in
-                    shiftRow(shift)
-                }
+                .buttonStyle(PressStyle())
+                .accessibilityLabel("Shift reminders")
+                .accessibilityValue(shiftRemindersEnabled ? "On" : "Off")
             }
-            Text("Shifts count on their start date. Pay excludes overtime premiums, taxes and deductions.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+            Button { showPeriod = true } label: {
+                HStack(spacing: 7) {
+                    Image(systemName: "calendar")
+                    Text(periodLabel)
+                    Image(systemName: "chevron.down").font(.caption.bold())
+                }
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(TrackerTheme.accent)
+                .frame(minHeight: 44).contentShape(Rectangle())
+            }
+            .buttonStyle(PressStyle())
+            .accessibilityHint("Choose a pay period")
+            if mode == .recurring, let period = selectedPeriod {
+                HStack {
+                    Button { browsingDate = period.lowerBound.addingTimeInterval(-1) } label: {
+                        Image(systemName: "chevron.left").frame(width: 44, height: 44)
+                    }
+                    .accessibilityLabel("Previous period")
+                    Spacer()
+                    Button("Current period") { browsingDate = nil }
+                        .disabled(period.contains(.now)).frame(minHeight: 44)
+                    Spacer()
+                    Button { browsingDate = period.upperBound } label: {
+                        Image(systemName: "chevron.right").frame(width: 44, height: 44)
+                    }
+                    .accessibilityLabel("Next period")
+                }
+                .font(.subheadline.bold())
+                .foregroundStyle(TrackerTheme.accent)
+                .buttonStyle(PressStyle())
+                .background(TrackerTheme.wash, in: RoundedRectangle(cornerRadius: 14))
+            }
         }
+        .padding(.top, 8)
     }
 
-    private func shiftRow(_ shift: Shift) -> some View {
-        Button {
-            editingRate = false
-            editor = EditorRoute(shift: shift)
-        } label: {
-            HStack(spacing: 14) {
-                VStack(spacing: 2) {
-                    Text(shift.start.formatted(.dateTime.month(.abbreviated)))
-                        .font(.caption.weight(.semibold))
-                    Text(shift.start.formatted(.dateTime.day()))
-                        .font(.title2.bold().monospacedDigit())
-                }
-                .foregroundStyle(TrackerTheme.accent)
-                .frame(width: 54, height: 60)
-                .background(TrackerTheme.accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 15))
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(compactHours(shift.paidMinutes))
-                        .font(.headline.monospacedDigit()).foregroundStyle(.primary)
-                    Text("\(shift.start.formatted(.dateTime.hour().minute())) – \(shift.end.formatted(.dateTime.hour().minute()))")
-                        .font(.subheadline).foregroundStyle(.secondary)
-                    if !calendar.isDate(shift.start, inSameDayAs: shift.end) {
-                        Text("Ends \(shift.end.formatted(.dateTime.month(.abbreviated).day()))")
-                            .font(.caption).foregroundStyle(.secondary)
-                    }
-                    Text("\(shift.unpaidBreak) min unpaid break")
-                        .font(.caption).foregroundStyle(.secondary)
-                }
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.right")
-                    .font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
+    private var periodLabel: String {
+        guard let period = selectedPeriod else { return "Choose dates" }
+        let last = period.upperBound.addingTimeInterval(-1)
+        let title = mode == .recurring ? (recurringDays == 7 ? "Weekly" : "Two weeks") : mode.rawValue
+        return title + " · " + (period.lowerBound..<last).formatted(.interval.month(.abbreviated).day().year())
+    }
+
+    private var actions: some View {
+        let layout = typeSize >= .xxLarge ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
+        return layout {
+            Button { showQuickPay = true } label: {
+                ActionLabel(title: "Quick Pay", icon: "bolt.fill")
             }
-            .padding(16)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(TrackerTheme.surface, in: RoundedRectangle(cornerRadius: 20))
-            .contentShape(Rectangle())
+            Button { editor = EditorRoute(shift: nil) } label: {
+                ActionLabel(title: "Add Shift", icon: "plus", primary: true)
+            }
         }
-        .buttonStyle(.plain)
-        .contextMenu {
-            Button("Edit", systemImage: "pencil") { editor = EditorRoute(shift: shift) }
-            Button("Delete", systemImage: "trash", role: .destructive) {
-                pendingDeletion = shift
-                confirmingDeletion = true
+        .buttonStyle(PressStyle())
+        .padding(.horizontal, typeSize.isAccessibilitySize ? 0 : TrackerTheme.inset)
+        .padding(.vertical, 10)
+        .background { if !typeSize.isAccessibilitySize { Rectangle().fill(.regularMaterial).ignoresSafeArea() } }
+    }
+
+    @ViewBuilder private func history(_ visible: [Shift], rate: Decimal?) -> some View {
+        let layout = typeSize >= .xxLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+            : AnyLayout(HStackLayout(spacing: 8))
+        layout {
+            Text("Shift history").font(.title3.bold()).accessibilityAddTraits(.isHeader)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            if !visible.isEmpty {
+                Button {
+                    csvDocument = PeriodCSV(shifts: visible, timeZone: calendar.timeZone, rate: rate)
+                    exporting = true
+                } label: {
+                    Label("Export CSV", systemImage: "square.and.arrow.up")
+                        .font(.subheadline.weight(.semibold)).foregroundStyle(TrackerTheme.accent)
+                        .frame(minHeight: 44).contentShape(Rectangle())
+                }
+                .buttonStyle(PressStyle())
+                .accessibilityHint("Save shifts and totals for the selected period")
             }
+        }
+        .padding(.top, 6)
+        .dashboardRow()
+
+        if visible.isEmpty {
+            VStack(spacing: 8) {
+                Image(systemName: "calendar.badge.plus").font(.title).foregroundStyle(TrackerTheme.accent)
+                Text("No shifts this period").font(.headline)
+                Note(text: "Tap Add Shift to log your hours or choose another date range.")
+            }
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity).panel().dashboardRow()
+        }
+        ForEach(visible) { shift in
+            Button { editor = EditorRoute(shift: shift) } label: {
+                ShiftCard(shift: shift)
+            }
+            .buttonStyle(PressStyle())
+            .contextMenu {
+                Button("Edit", systemImage: "pencil") { editor = EditorRoute(shift: shift) }
+                deleteButton(for: shift)
+            }
+            .swipeActions(allowsFullSwipe: false) { deleteButton(for: shift) }
+            .dashboardRow()
+        }
+        Note(text: "Shifts count on their start date. Straight-time estimates exclude overtime, taxes and deductions.")
+            .padding(.bottom, 12).dashboardRow()
+    }
+
+    private func deleteButton(for shift: Shift) -> some View {
+        Button(role: .destructive) {
+            pendingDeletion = shift
+            confirmingDeletion = true
+        } label: {
+            Label("Delete", systemImage: "trash")
         }
     }
 

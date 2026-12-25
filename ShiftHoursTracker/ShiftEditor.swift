@@ -2,6 +2,18 @@ import SwiftData
 import SwiftUI
 
 struct ShiftEditor: View {
+    // SHIFT_NAMES_V1
+    private static let namePresets = ["A", "B", "C", "D", "Weekday", "Weekend", "Morning", "Evening", "Night"]
+    private static let customChoice = "__shift_name_custom__"
+    @State private var selectedName = ""
+    @State private var customName = ""
+
+    private var savedShiftName: String? {
+        let raw = selectedName == Self.customChoice ? customName : selectedName
+        let cleaned = String(raw.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ").prefix(40))
+        return cleaned.isEmpty ? nil : cleaned
+    }
+
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @Environment(\.calendar) private var calendar
@@ -13,14 +25,23 @@ struct ShiftEditor: View {
 
     private let shift: Shift?
     private let rateText: String
+    private let lastShift: Shift?
 
-    init(shift: Shift?, rateText: String) {
+    init(shift: Shift?, rateText: String, lastShift: Shift? = nil) {
         self.shift = shift
+        let previousName = shift?.shiftName ?? ""
+        if Self.namePresets.contains(previousName) {
+            _selectedName = State(initialValue: previousName)
+        } else if !previousName.isEmpty {
+            _selectedName = State(initialValue: Self.customChoice)
+            _customName = State(initialValue: previousName)
+        }
         self.rateText = rateText
+        self.lastShift = lastShift
         let now = Date.now
         let minute = Calendar.current.dateInterval(of: .minute, for: now)?.start ?? now
         _start = State(initialValue: shift?.start ?? minute)
-        _end = State(initialValue: shift?.end ?? minute.addingTimeInterval(8 * 3600))
+        _end = State(initialValue: shift?.end ?? minute)
         _breakText = State(initialValue: shift.map { String($0.unpaidBreak) } ?? "0")
     }
 
@@ -40,35 +61,101 @@ struct ShiftEditor: View {
         return false
     }
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var adaptiveLayout: AnyLayout {
+        typeSize >= .xxLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout(spacing: 10))
+    }
+
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 22) {
-                    previewCard
-                    detailsCard
-                    #if DEBUG
-                    if shift == nil {
-                        Button("Load overnight example", action: loadExample)
-                            .font(.footnote.weight(.semibold))
+            SheetPage(title: shift == nil ? "Add Shift" : "Edit Shift") {
+                previewCard
+                if shift == nil {
+                    adaptiveLayout {
+                        dayShortcut("Today", day: .now)
+                        dayShortcut("Yesterday", day: calendar.date(byAdding: .day, value: -1, to: .now) ?? .now)
                     }
-                    #endif
+                    if let lastShift {
+                        Button { copyTimes(from: lastShift) } label: {
+                            Label("Use last shift", systemImage: "arrow.uturn.backward")
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                        }
+                        .buttonStyle(PressStyle())
+                        .foregroundStyle(TrackerTheme.accent)
+                        .accessibilityHint("Copy the previous name, times and break to the selected day")
+                    }
                 }
-                .padding(20)
-                .frame(maxWidth: 680)
-                .frame(maxWidth: .infinity)
+                VStack(alignment: .leading, spacing: 12) {
+                    SectionTitle(title: "Shift details", icon: "calendar")
+                    LabeledContent("Shift name") {
+                        Picker("", selection: $selectedName) {
+                            Text("None").tag("")
+                            ForEach(Self.namePresets, id: \.self) { Text($0).tag($0) }
+                            Text("Custom…").tag(Self.customChoice)
+                        }
+                        .labelsHidden().pickerStyle(.menu)
+                    }
+                    if selectedName == Self.customChoice {
+                        TextField("Custom shift name", text: $customName)
+                            .textInputAutocapitalization(.words)
+                            .submitLabel(.done)
+                            .inputSurface()
+                    }
+                    Divider()
+                    dateTimePicker("Start", selection: $start)
+                    dateTimePicker("End", selection: $end)
+                    if shift == nil {
+                        Button {
+                            end = start.addingTimeInterval(8 * 3600)
+                        } label: {
+                            Label("Set end 8 hours after start", systemImage: "clock.arrow.circlepath")
+                                .font(.subheadline.weight(.semibold)).frame(minHeight: 44)
+                        }
+                    }
+                    Note(text: "For overnight shifts, set End to the following date.")
+                }
+                .panel()
+
+                VStack(alignment: .leading, spacing: 12) {
+                    adaptiveLayout {
+                        SectionTitle(title: "Unpaid break", icon: "cup.and.saucer")
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        HStack(spacing: 6) {
+                            TextField("0", text: $breakText)
+                                .keyboardType(.numberPad).focused($enteringBreak)
+                                .monospacedDigit().multilineTextAlignment(.trailing)
+                                .accessibilityLabel("Unpaid break in minutes")
+                                .frame(minWidth: 50)
+                            Text("min").foregroundStyle(TrackerTheme.muted).accessibilityHidden(true)
+                        }
+                        .inputSurface().frame(maxWidth: typeSize >= .xxLarge ? .infinity : 120)
+                    }
+                    adaptiveLayout {
+                        ForEach([0, 15, 30, 60], id: \.self) { minutes in
+                            choice(minutes == 0 ? "None" : "\(minutes)", selected: unpaidBreak == minutes) {
+                                enteringBreak = false
+                                breakText = String(minutes)
+                            }
+                            .accessibilityLabel("\(minutes) minutes")
+                        }
+                    }
+                }
+                .panel()
+                #if DEBUG
+                if shift == nil {
+                    Button("Load overnight example", action: loadExample)
+                        .font(.footnote.weight(.semibold)).frame(minHeight: 44)
+                }
+                #endif
             }
-            .background(TrackerTheme.background)
-            .scrollDismissesKeyboard(.interactively)
-            .navigationTitle(shift == nil ? "Add shift" : "Edit shift")
-            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save", action: save)
-                        .fontWeight(.semibold)
-                        .disabled(!canSave)
+                    Button("Save", action: save).disabled(!canSave)
                 }
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
@@ -81,72 +168,104 @@ struct ShiftEditor: View {
                 Text("Your entries are still here. Please try saving again.")
             }
         }
-        .tint(TrackerTheme.accent)
     }
 
     private var previewCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Label("Shift preview", systemImage: "clock")
-                .font(.subheadline.weight(.semibold))
+        SummaryCard {
+            Label("Shift preview", systemImage: "clock").font(.subheadline.bold())
                 .foregroundStyle(TrackerTheme.mint)
             switch preview {
             case .success(let minutes):
-                Text("\(minutes / 60)h \(minutes % 60)m")
-                    .font(.system(.largeTitle, design: .rounded).weight(.bold))
-                    .monospacedDigit()
-                    .foregroundStyle(.white)
-                Text("Paid time")
-                    .font(.subheadline)
-                    .foregroundStyle(.white.opacity(0.8))
+                Text("\(ShiftCalculator.compactTime(minutes)) paid")
+                    .font(.system(.title, design: .rounded).bold()).monospacedDigit()
+                    .accessibilityLabel("\(ShiftCalculator.hoursLabel(minutes)) paid")
                 if let rate = ShiftCalculator.hourlyRate(from: rateText) {
-                    Divider().overlay(.white.opacity(0.2))
-                    Text(ShiftCalculator.estimatedPay(minutes: minutes, hourlyRate: rate), format: .currency(code: "USD"))
-                        .font(.title2.bold().monospacedDigit())
-                        .foregroundStyle(.white)
-                    Text("Estimated straight-time pay")
-                        .font(.caption)
-                        .foregroundStyle(.white.opacity(0.8))
+                    let pay = ShiftCalculator.estimatedPay(minutes: minutes, hourlyRate: rate)
+                    Text("\(pay, format: .currency(code: "USD")) estimated before taxes")
+                        .font(.subheadline.weight(.medium))
                 }
             case .failure(let error):
-                Text(error.localizedDescription)
-                    .font(.subheadline)
-                    .foregroundStyle(.white)
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(22)
-        .background(TrackerTheme.card, in: RoundedRectangle(cornerRadius: 26))
-    }
-
-    private var detailsCard: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Label("Shift details", systemImage: "calendar")
-                .font(.title3.bold())
-                .accessibilityAddTraits(.isHeader)
-            VStack(spacing: 16) {
-                DatePicker("Start", selection: $start, displayedComponents: [.date, .hourAndMinute])
-                Divider()
-                DatePicker("End", selection: $end, displayedComponents: [.date, .hourAndMinute])
-                Divider()
-                HStack {
-                    Text("Unpaid break")
-                    Spacer()
-                    TextField("Minutes", text: $breakText)
-                        .multilineTextAlignment(.trailing)
-                        .keyboardType(.numberPad)
-                        .focused($enteringBreak)
-                        .frame(maxWidth: 65)
-                        .accessibilityLabel("Unpaid break in minutes")
-                    Text("min").foregroundStyle(.secondary)
+                if shift == nil && start == end {
+                    Text("Set an end time to see paid hours and estimated earnings.")
+                } else {
+                    Label(error.localizedDescription, systemImage: "exclamationmark.circle")
                 }
             }
-            .font(.subheadline)
-            .padding(18)
-            .background(TrackerTheme.surface, in: RoundedRectangle(cornerRadius: 22))
-            Text("For overnight shifts, select the next calendar date for End.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
         }
+        .accessibilityElement(children: .combine)
+    }
+
+    private func dayShortcut(_ title: String, day: Date) -> some View {
+        choice(title, selected: calendar.isDate(start, inSameDayAs: day)) { moveDraft(to: day) }
+    }
+
+    private func choice(_ title: String, selected: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title).font(.subheadline.bold()).padding(.vertical, 8)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .foregroundStyle(selected ? .white : TrackerTheme.accent)
+                .background(selected ? TrackerTheme.teal : TrackerTheme.wash, in: RoundedRectangle(cornerRadius: 13))
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+
+    private func dateTimePicker(_ title: String, selection: Binding<Date>) -> some View {
+        adaptiveLayout {
+            Text(title).font(.subheadline.weight(.semibold))
+                .frame(maxWidth: .infinity, alignment: .leading).accessibilityHidden(true)
+            DatePicker("\(title) date", selection: selection, displayedComponents: .date).labelsHidden()
+            DatePicker("\(title) time", selection: selection, displayedComponents: .hourAndMinute).labelsHidden()
+        }
+    }
+
+    private func moveDraft(to day: Date) {
+        enteringBreak = false
+        _ = setDates(from: start, to: end, on: day)
+    }
+
+    private func copyTimes(from source: Shift) {
+        enteringBreak = false
+        guard setDates(from: source.start, to: source.end, on: start) else { return }
+        breakText = String(source.unpaidBreak)
+        let previousName = source.shiftName ?? ""
+        if previousName.isEmpty || Self.namePresets.contains(previousName) {
+            selectedName = previousName
+            customName = ""
+        } else {
+            selectedName = Self.customChoice
+            customName = previousName
+        }
+    }
+
+    @discardableResult
+    private func setDates(from originalStart: Date, to originalEnd: Date, on target: Date) -> Bool {
+        let oldStartDay = calendar.startOfDay(for: originalStart)
+        let oldEndDay = calendar.startOfDay(for: originalEnd)
+        guard let offset = calendar.dateComponents([.day], from: oldStartDay, to: oldEndDay).day else {
+            return false
+        }
+
+        let newStartDay = calendar.startOfDay(for: target)
+        guard let newEndDay = calendar.date(byAdding: .day, value: offset, to: newStartDay),
+              let newStart = clockTime(originalStart, on: newStartDay),
+              let newEnd = clockTime(originalEnd, on: newEndDay) else { return false }
+
+        start = newStart
+        end = newEnd
+        return true
+    }
+
+    private func clockTime(_ source: Date, on day: Date) -> Date? {
+        let sourceTime = calendar.dateComponents([.hour, .minute], from: source)
+        var targetTime = sourceTime
+        targetTime.second = 0
+        guard let match = calendar.nextDate(
+            after: calendar.startOfDay(for: day).addingTimeInterval(-1),
+            matching: targetTime, matchingPolicy: .nextTime,
+            repeatedTimePolicy: .first, direction: .forward
+        ), calendar.isDate(match, inSameDayAs: day) else { return nil }
+        return match
     }
 
     private func save() {
@@ -155,8 +274,11 @@ struct ShiftEditor: View {
             shift.start = start
             shift.end = end
             shift.unpaidBreak = unpaidBreak
+            shift.shiftName = savedShiftName
         } else {
-            context.insert(Shift(start: start, end: end, unpaidBreak: unpaidBreak))
+            let newShift = Shift(start: start, end: end, unpaidBreak: unpaidBreak)
+            newShift.shiftName = savedShiftName
+            context.insert(newShift)
         }
 
         do {

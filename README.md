@@ -1,34 +1,48 @@
-# Shift & Hours Tracker v1
+# Shift & Hours Tracker
 
-A local iPhone app for recording shifts and comparing paid time with a pay stub. No login, cloud sync, ads, or purchases.
+An iPhone shift log with a pay-period dashboard, daily activity and CSV export. Shifts live in a local SwiftData store. The app uses no account, cloud sync, ads or analytics.
 
-## Run it on your Mac
+## Run in Xcode
 
-1. Unzip the download, then double-click **ShiftHoursTracker.xcodeproj**.
-2. Select the **ShiftHoursTracker** scheme and an **iPhone simulator** running iOS 17 or later in the toolbar.
-3. Press **Command-R**. Simulator builds do not require configuring a signing team. Running on a physical iPhone may require selecting your Apple developer team in Signing & Capabilities and using a bundle identifier unique to you.
+Open **ShiftHoursTracker.xcodeproj**, choose the **ShiftHoursTracker** scheme and select an iPhone simulator with iOS 17 or later. Press **Command-R**. To run on a physical device, select your development team in Signing & Capabilities. Keep the existing bundle identifier when testing an upgrade with saved shifts.
 
-## Test it in the simulator
+## Using the app
 
-- **Overnight:** Enter an hourly rate of **20**. Tap **+** and **Load overnight example**. Expect **7 hours 30 minutes** and **$150.00**. The Debug example uses Dec. 10 at 10 p.m. through Dec. 11 at 6 a.m. in the simulator's local time zone; it does not save anything until you tap Save.
-- **Save and reopen:** Tap **Save**. Use **Custom dates** and select Dec. 10–11, 2026 if the sample isn't in This week. Close and relaunch the app; the shift should still appear when you open the same date range.
-- **Edit:** Tap the saved shift and change unpaid break to **60**. Expect **7 hours** and **$140.00** after saving.
-- **Reject bad inputs:** In the editor, set End before Start or make the break longer than the shift. Save should be disabled. In Custom dates, set Through before From; the totals should be replaced by a date error.
-- **Delete:** Swipe left on the shift, tap Delete, and confirm. Reopen the app and confirm the shift is gone.
+- Tap the date below **Shift & Hours** to select this week, custom dates or a recurring schedule. For weekly or two-week schedules, set a known period start, then use the arrows to move between periods.
+- Tap the rate in the earnings card to set a USD hourly rate. One current rate applies to all displayed hours, including past shifts. The dashboard estimates straight-time earnings before taxes and deductions.
+- **Add Shift** supports presets, custom names, yesterday, copying the last shift and optional break shortcuts. For overnight shifts, set End to the following date. Only Save writes the draft.
+- Tap a chart bar for the day's paid hours. Longer ranges show up to seven days at a time. The chart uses the same scale throughout a period. Short ranges and large text use labeled rows.
+- Tap a shift to edit it. Swipe left or long-press to delete with confirmation. **Export CSV** saves the selected period's timestamps, breaks, paid minutes and totals. Estimates are included when a valid rate is set.
+- **Quick Pay** calculates a separate estimate without changing saved shifts or the dashboard rate. Optional weekly overtime applies 1.5× after 40 hours for one workweek.
+- The bell opens local reminders. Only selected days without a saved shift starting that day receive a reminder. Reopen the app at least every four weeks and after changing time zones to refresh scheduling.
 
-## How it works
+The final date of a period is inclusive. Each shift counts on its start day, including overnight shifts. Elapsed time accounts for daylight saving transitions.
 
-- **ContentView.swift:** Weekly or custom pay-period totals, hourly rate, shift list, and deletion confirmation.
-- **ShiftEditor.swift:** Add and edit shifts, validate inputs, and preview paid time.
-- **Shift.swift:** SwiftData record for one shift. The app explicitly uses local storage rather than CloudKit.
-- **ShiftCalculator.swift:** Plain Swift/Foundation for minute math, pay estimates, and date boundaries.
-- **ShiftHoursTrackerApp.swift:** Opens the local database and shows a recovery message if the store cannot open.
+## Verification
 
-Date ranges include the entire final day. A shift counts in the period containing its start date; it isn't split at midnight or a pay-period boundary. Hours use elapsed time so a clock change affects the result. The app applies one current rate to the full displayed period. The estimate is straight-time gross pay, not an overtime or paycheck calculation.
+Run the Foundation checks from the project folder on a Mac.
 
-Optional command-line checks on a Mac, from this folder:
+```sh
+swiftc ShiftHoursTracker/ShiftCalculator.swift Checks/main.swift -o /tmp/shift-hours-checks
+/tmp/shift-hours-checks
+```
 
-    swiftc ShiftHoursTracker/ShiftCalculator.swift Checks/main.swift -o /tmp/shift-hours-checks
-    /tmp/shift-hours-checks
+These checks cover duration and rate validation, rounding, daylight saving, recurring boundaries, daily activity and Quick Pay. The shared scheme has no XCTest target.
 
-Source and project files were packaged and checked structurally. The Xcode build, Swift executable checks, and simulator acceptance checks still need to be run on a Mac.
+### Simulator checks with sample data
+
+1. Set a rate of $20. Open **Add Shift** and choose **Load overnight example** in Debug. Expect 7h 30m and $150 before taxes. Save and select Dec 10–11, 2026 under Custom dates.
+2. Reopen the same range after relaunch. Edit the break to 60 minutes. Expect 7h and $140 after saving. Export and confirm 420 paid minutes in the total row.
+3. Try an end before the start and a break longer than the shift. Save should stay disabled. Set Through before From and check the dashboard hides invalid totals.
+4. In Quick Pay enter 42.5 hours at $20 with weekly overtime. Expect $875. The dashboard should be unchanged.
+5. Swipe to delete the sample, cancel once, then confirm deletion. Verify it stays deleted after relaunch.
+
+## Source map
+
+- **ContentView.swift** coordinates the query, selected period, sheets and shift actions.
+- **Design/** provides adaptive colors, typography, panels and button styles.
+- **Dashboard/** contains the earnings card, activity chart and history cards.
+- **ShiftEditor.swift** handles new and existing shift drafts.
+- **Pay/** contains period settings, rate editing and Quick Pay.
+- **Reminders/** handles notification settings and scheduling. **Export/** creates CSV documents.
+- **Shift.swift**, **ShiftCalculator.swift** and **ShiftHoursTrackerApp.swift** define persistence, calculations and startup recovery.

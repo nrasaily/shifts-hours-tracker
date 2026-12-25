@@ -1,0 +1,112 @@
+import SwiftUI
+
+struct ActivityChart: View {
+    let activity: DailyActivity
+    @State private var page = 0
+    @State private var selected: Date?
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        let days = activity.days(page: page)
+        let hasNext = !activity.days(page: page + 1).isEmpty
+        let peak = max(1, activity.minutes.values.max() ?? 0)
+        VStack(alignment: .leading, spacing: 12) {
+            ViewThatFits(in: .horizontal) {
+                HStack { heading.fixedSize(); Spacer(); detail.fixedSize() }
+                VStack(alignment: .leading, spacing: 6) { heading; detail }
+            }
+            if page > 0 || hasNext, let first = days.first, let last = days.last {
+                HStack {
+                    pageButton(-1).disabled(page == 0)
+                    Spacer()
+                    Text(first..<last.addingTimeInterval(1), format: .interval.month(.abbreviated).day().year())
+                        .font(.subheadline.weight(.medium)).multilineTextAlignment(.center)
+                    Spacer()
+                    pageButton(1).disabled(!hasNext)
+                }
+            }
+            if typeSize >= .xxLarge || days.count < 4 {
+                ForEach(days, id: \.self) { day in
+                    let minutes = activity.minutes[day, default: 0]
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(day, format: .dateTime.weekday().month().day())
+                        Text(ShiftCalculator.hoursLabel(minutes)).font(.subheadline)
+                        ProgressView(value: Double(minutes), total: Double(peak)).accessibilityHidden(true)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+            } else {
+                HStack(alignment: .bottom, spacing: 0) {
+                    ForEach(days, id: \.self) { day in
+                        dayButton(day, peak: peak)
+                    }
+                }
+            }
+        }
+        .panel()
+    }
+
+    private var heading: some View {
+        Text("Daily activity").font(.headline).accessibilityAddTraits(.isHeader)
+    }
+
+    @ViewBuilder private var detail: some View {
+        if let selected, typeSize < .xxLarge {
+            Text("\(selected, format: .dateTime.month().day()) · \(ShiftCalculator.compactTime(activity.minutes[selected, default: 0]))")
+                .font(.subheadline.bold()).foregroundStyle(TrackerTheme.accent)
+        } else {
+            Text("Paid hours").font(.subheadline).foregroundStyle(TrackerTheme.muted)
+        }
+    }
+
+    private func pageButton(_ delta: Int) -> some View {
+        Button {
+            selected = nil
+            page += delta
+        } label: {
+            Image(systemName: delta < 0 ? "chevron.left" : "chevron.right")
+                .frame(width: 44, height: 44).foregroundStyle(TrackerTheme.accent)
+                .background(TrackerTheme.wash, in: Circle())
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityLabel(delta < 0 ? "Previous seven days" : "Next seven days")
+    }
+
+    private func dayButton(_ day: Date, peak: Int) -> some View {
+        let minutes = activity.minutes[day, default: 0]
+        let active = day == selected
+        let today = activity.calendar.isDateInToday(day)
+        return Button {
+            selected = active ? nil : day
+        } label: {
+            VStack(spacing: 6) {
+                ZStack(alignment: .bottom) {
+                    Capsule().fill(TrackerTheme.muted.opacity(0.1))
+                    if minutes > 0 {
+                        Capsule()
+                            .fill(LinearGradient(colors: [Color(red: 0.24, green: 0.81, blue: 0.69), TrackerTheme.teal],
+                                                 startPoint: .top, endPoint: .bottom))
+                            .frame(height: max(4, 78 * CGFloat(minutes) / CGFloat(peak)))
+                    }
+                }
+                .frame(width: 18, height: 78)
+                .overlay(Capsule().stroke(TrackerTheme.accent, lineWidth: active ? 2 : 0).padding(-3))
+                .animation(reduceMotion ? nil : .easeOut(duration: 0.22), value: minutes)
+                Text(day, format: .dateTime.weekday(.abbreviated))
+                    .font(.caption.weight(.medium)).lineLimit(1).minimumScaleFactor(0.75)
+                    .foregroundStyle(TrackerTheme.muted)
+                Text(day, format: .dateTime.day())
+                    .font(.caption.bold()).frame(minWidth: 25, minHeight: 25)
+                    .foregroundStyle(active ? .white : today ? TrackerTheme.accent : TrackerTheme.ink)
+                    .background(active ? TrackerTheme.teal : today ? TrackerTheme.wash : .clear, in: Circle())
+            }
+            .frame(maxWidth: .infinity)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityLabel(day.formatted(date: .complete, time: .omitted))
+        .accessibilityValue(ShiftCalculator.hoursLabel(minutes))
+        .accessibilityAddTraits(active ? .isSelected : [])
+    }
+}

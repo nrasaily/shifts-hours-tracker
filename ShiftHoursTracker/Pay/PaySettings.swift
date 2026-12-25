@@ -1,0 +1,119 @@
+import SwiftUI
+
+enum PeriodMode: String, CaseIterable, Identifiable {
+    case week = "This week"
+    case recurring = "Recurring"
+    case custom = "Custom dates"
+    var id: Self { self }
+}
+
+struct PeriodSettings: View {
+    @Binding var mode: PeriodMode
+    @Binding var days: Int
+    @Binding var anchor: Date
+    @Binding var first: Date
+    @Binding var last: Date
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.calendar) private var calendar
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        NavigationStack {
+            SheetPage(title: "Pay period") {
+                VStack(spacing: 4) {
+                    ForEach(PeriodMode.allCases) { choice in
+                        Button {
+                            withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { mode = choice }
+                        } label: {
+                            HStack {
+                                Text(choice.rawValue).font(.headline)
+                                Spacer()
+                                Image(systemName: mode == choice ? "checkmark.circle.fill" : "circle")
+                                    .font(.title3)
+                            }
+                            .padding(.horizontal, 14).padding(.vertical, 10)
+                            .frame(minHeight: 48)
+                            .foregroundStyle(mode == choice ? TrackerTheme.accent : TrackerTheme.ink)
+                            .background(mode == choice ? TrackerTheme.wash : .clear, in: RoundedRectangle(cornerRadius: 14))
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(PressStyle())
+                        .accessibilityAddTraits(mode == choice ? .isSelected : [])
+                    }
+                }
+                .panel(padding: 8)
+                if mode == .recurring {
+                    VStack(alignment: .leading, spacing: 12) {
+                        SectionTitle(title: "Schedule", icon: "repeat")
+                        Picker("Schedule", selection: $days) {
+                            Text("Weekly").tag(7)
+                            Text("Every two weeks").tag(14)
+                        }
+                        .pickerStyle(.menu)
+                        Divider()
+                        DatePicker("Period start", selection: $anchor, displayedComponents: .date)
+                        Note(text: "Choose the first day of any pay period. You can browse other periods on the dashboard.")
+                    }
+                    .panel()
+                }
+                if mode == .custom {
+                    VStack(alignment: .leading, spacing: 12) {
+                        DatePicker("From", selection: $first, displayedComponents: .date)
+                        Divider()
+                        DatePicker("Through", selection: $last, displayedComponents: .date)
+                        if PayPeriod.custom(from: first, through: last, calendar: calendar) == nil {
+                            Label("Through must be on or after From.", systemImage: "exclamationmark.circle")
+                                .font(.subheadline).foregroundStyle(.red)
+                        }
+                    }
+                    .panel()
+                }
+                Note(text: "Each shift counts on its start date, even if it ends after midnight.")
+            }
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+            }
+        }
+    }
+}
+
+struct RateSettings: View {
+    @Binding var rate: String
+    @State private var draft: String
+    @Environment(\.dismiss) private var dismiss
+    @FocusState private var editing: Bool
+
+    init(rate: Binding<String>) {
+        _rate = rate
+        _draft = State(initialValue: rate.wrappedValue)
+    }
+
+    private var invalid: Bool { !draft.isEmpty && ShiftCalculator.hourlyRate(from: draft) == nil }
+
+    var body: some View {
+        NavigationStack {
+            SheetPage(title: "Hourly rate") {
+                VStack(alignment: .leading, spacing: 12) {
+                    SectionTitle(title: "Hourly rate (USD)", icon: "dollarsign.circle")
+                    TextField("e.g. 23.50", text: $draft)
+                        .keyboardType(.decimalPad).focused($editing)
+                        .font(.title2.weight(.semibold).monospacedDigit())
+                        .accessibilityLabel("Hourly rate in US dollars")
+                        .inputSurface()
+                    if invalid {
+                        Text("Enter a rate such as 23.50 with up to two decimal places.").foregroundStyle(.red)
+                    }
+                    Note(text: "This rate applies to all shifts, including past shifts. Estimates exclude overtime, taxes and deductions.")
+                }
+                .panel()
+            }
+            .onAppear { editing = true }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") { rate = draft; dismiss() }.disabled(invalid)
+                }
+            }
+        }
+    }
+}

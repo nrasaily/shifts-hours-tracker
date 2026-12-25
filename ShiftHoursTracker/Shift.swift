@@ -6,6 +6,8 @@ final class Shift {
     var start: Date
     var end: Date
     var unpaidBreak: Int
+    // SHIFT_NAMES_V1
+    var shiftName: String? = nil
 
     init(start: Date, end: Date, unpaidBreak: Int) {
         self.start = start

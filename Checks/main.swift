@@ -42,3 +42,50 @@ let dstEnd = calendar.date(from: DateComponents(year: 2026, month: 3, day: 8, ho
 let dstMinutes = try ShiftCalculator.paidMinutes(start: dstStart, end: dstEnd, unpaidBreak: 0)
 precondition(dstMinutes == 120)
 print("PASS: overnight, currency, invalid inputs, inclusive dates, week boundaries and daylight saving.")
+
+// Walk adjacent periods in both directions across both daylight-saving transitions.
+let anchor = date(10)
+for days in [7, 14] {
+    for offset in -320...365 {
+        let day = calendar.date(byAdding: .day, value: offset, to: anchor)!
+        let period = PayPeriod.recurring(containing: day, anchor: anchor, days: days, calendar: calendar)!
+        let index = Int(floor(Double(offset) / Double(days)))
+        let expected = calendar.date(byAdding: .day, value: index * days, to: anchor)!
+        precondition(period.lowerBound == expected)
+        precondition(period.upperBound == calendar.date(byAdding: .day, value: days, to: expected)!)
+        precondition(period.contains(day) && !period.contains(period.upperBound))
+        precondition(period.contains(period.upperBound.addingTimeInterval(-1)))
+    }
+}
+print("PASS: recurring weekly and two-week boundaries, before and after anchor, including DST.")
+
+let weekActivity = DailyActivity(entries: [
+    (date(5, 23), 60), (date(6, 8), 180), (date(6, 16), 90),
+    (start, overnightMinutes), (date(13), 45)
+], period: week, calendar: calendar)
+precondition(weekActivity.minutes == [date(6): 270, date(10): 450])
+precondition(weekActivity.days(page: 0) == (6...12).map { date($0) })
+precondition(weekActivity.days(page: 1).isEmpty)
+let longPeriod = PayPeriod.custom(from: date(1), through: date(15), calendar: calendar)!
+let multi = DailyActivity(entries: [], period: longPeriod, calendar: calendar)
+precondition(multi.days(page: 1) == (8...14).map { date($0) })
+precondition(multi.days(page: 2) == [date(15)])
+precondition(ShiftCalculator.compactTime(450) == "7h 30m")
+precondition(ShiftCalculator.compactTime(0) == "0h")
+let spring = PayPeriod.currentWeek(containing: dstStart, calendar: calendar)!
+let springDays = DailyActivity(entries: [(dstStart, dstMinutes)], period: spring, calendar: calendar)
+precondition(springDays.days(page: 0).count == 7)
+precondition(springDays.minutes[spring.lowerBound] == 120)
+precondition(springDays.days(page: 0).last!.timeIntervalSince(spring.lowerBound) == (6 * 24 - 1) * 3600)
+print("PASS: chart totals, overnight attribution, partial weeks, paging and DST.")
+
+precondition(QuickPayCalculator.estimate(hoursText: "7,5", rateText: "20.50") == Decimal(string: "153.75"))
+precondition(QuickPayCalculator.estimate(hoursText: "-1", rateText: "20") == nil)
+precondition(QuickPayCalculator.estimate(hoursText: "4", rateText: "20.222") == nil)
+precondition(QuickPayCalculator.weeklyOvertime(hoursText: "169", rateText: "20") == nil)
+let standard = QuickPayCalculator.weeklyOvertime(hoursText: "40", rateText: "20")!
+precondition(standard.totalPay == 800 && standard.overtimeHours == 0)
+let extra = QuickPayCalculator.weeklyOvertime(hoursText: "42.5", rateText: "20")!
+precondition(extra.regularHours == 40 && extra.overtimeHours == Decimal(string: "2.5"))
+precondition(extra.regularPay == 800 && extra.overtimePay == 75 && extra.totalPay == 875)
+print("PASS: Quick Pay, weekly overtime, fractional hours and invalid amounts.")

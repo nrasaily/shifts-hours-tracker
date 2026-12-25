@@ -1,0 +1,59 @@
+import SwiftUI
+
+struct ShiftCard: View {
+    let shift: Shift
+    @Environment(\.calendar) private var calendar
+    @Environment(\.dynamicTypeSize) private var size
+
+    var body: some View {
+        let layout = size >= .xxLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
+            : AnyLayout(HStackLayout(spacing: 12))
+        layout {
+            VStack(spacing: 1) {
+                Text(shift.start, format: .dateTime.month(.abbreviated))
+                    .font(.caption.bold()).textCase(.uppercase)
+                Text(shift.start, format: .dateTime.day())
+                    .font(.system(.title2, design: .rounded).bold())
+            }
+            .padding(9).frame(minWidth: 54)
+            .foregroundStyle(TrackerTheme.accent)
+            .background(TrackerTheme.wash, in: RoundedRectangle(cornerRadius: 15))
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(shift.start.formatted(date: .complete, time: .omitted))
+
+            VStack(alignment: .leading, spacing: 6) {
+                ViewThatFits(in: .horizontal) {
+                    HStack { title.fixedSize(); Spacer(); duration.fixedSize() }
+                    VStack(alignment: .leading, spacing: 4) { title; duration }
+                }
+                Text("\(shift.start, style: .time) – \(shift.end, style: .time)")
+                    .font(.subheadline).monospacedDigit()
+                if !calendar.isDate(shift.start, inSameDayAs: shift.end) {
+                    Label("Ends \(shift.end, format: .dateTime.month(.abbreviated).day().year())",
+                          systemImage: "moon.stars")
+                        .font(.footnote).foregroundStyle(TrackerTheme.accent)
+                }
+                Label(shift.unpaidBreak == 0 ? "No unpaid break" : "\(shift.unpaidBreak) min unpaid break",
+                      systemImage: "cup.and.saucer")
+                    .font(.footnote).foregroundStyle(TrackerTheme.muted)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .panel(padding: 16)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint("Edit shift")
+    }
+
+    private var title: some View {
+        Text(shift.shiftName ?? shift.start.formatted(.dateTime.weekday(.wide)))
+            .font(.headline)
+            .accessibilityHidden(shift.shiftName == nil)
+    }
+
+    private var duration: some View {
+        Text(ShiftCalculator.compactTime(shift.paidMinutes))
+            .font(.system(.headline, design: .rounded)).monospacedDigit()
+            .foregroundStyle(TrackerTheme.accent)
+            .accessibilityLabel("\(ShiftCalculator.hoursLabel(shift.paidMinutes)) paid")
+    }
+}

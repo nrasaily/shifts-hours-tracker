@@ -1,245 +1,315 @@
 // !$*UTF8*$!
 {
-	"archiveVersion" = 1;
-	"classes" = {
+	archiveVersion = 1;
+	classes = {
 	};
-	"objectVersion" = 56;
-	"objects" = {
-		"5A1700000000000000000001" = {
-			"isa" = "PBXFileReference";
-			"lastKnownFileType" = "sourcecode.swift";
-			"path" = "ContentView.swift";
-			"sourceTree" = "<group>";
-		};
-		"5A1700000000000000000002" = {
-			"isa" = "PBXBuildFile";
-			"fileRef" = "5A1700000000000000000001";
-		};
-		"5A1700000000000000000003" = {
-			"isa" = "PBXFileReference";
-			"lastKnownFileType" = "sourcecode.swift";
-			"path" = "Shift.swift";
-			"sourceTree" = "<group>";
-		};
-		"5A1700000000000000000004" = {
-			"isa" = "PBXBuildFile";
-			"fileRef" = "5A1700000000000000000003";
-		};
-		"5A1700000000000000000005" = {
-			"isa" = "PBXFileReference";
-			"lastKnownFileType" = "sourcecode.swift";
-			"path" = "ShiftCalculator.swift";
-			"sourceTree" = "<group>";
-		};
-		"5A1700000000000000000006" = {
-			"isa" = "PBXBuildFile";
-			"fileRef" = "5A1700000000000000000005";
-		};
-		"5A1700000000000000000007" = {
-			"isa" = "PBXFileReference";
-			"lastKnownFileType" = "sourcecode.swift";
-			"path" = "ShiftEditor.swift";
-			"sourceTree" = "<group>";
-		};
-		"5A1700000000000000000008" = {
-			"isa" = "PBXBuildFile";
-			"fileRef" = "5A1700000000000000000007";
-		};
-		"5A1700000000000000000009" = {
-			"isa" = "PBXFileReference";
-			"lastKnownFileType" = "sourcecode.swift";
-			"path" = "ShiftHoursTrackerApp.swift";
-			"sourceTree" = "<group>";
-		};
-		"5A170000000000000000000A" = {
-			"isa" = "PBXBuildFile";
-			"fileRef" = "5A1700000000000000000009";
-		};
-		"5A170000000000000000000B" = {
-			"isa" = "PBXFileReference";
-			"explicitFileType" = "wrapper.application";
-			"includeInIndex" = 0;
-			"path" = "ShiftHoursTracker.app";
-			"sourceTree" = "BUILT_PRODUCTS_DIR";
-		};
-		"5A170000000000000000000C" = {
-			"isa" = "PBXGroup";
-			"children" = (
-				"5A1700000000000000000001",
-				"5A1700000000000000000003",
-				"5A1700000000000000000005",
-				"5A1700000000000000000007",
-				"5A1700000000000000000009",
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5A1700000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1700000000000000000001 /* ContentView.swift */; };
+		5A1700000000000000000004 /* Shift.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1700000000000000000003 /* Shift.swift */; };
+		5A1700000000000000000006 /* ShiftCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1700000000000000000005 /* ShiftCalculator.swift */; };
+		5A1700000000000000000008 /* ShiftEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1700000000000000000007 /* ShiftEditor.swift */; };
+		5A170000000000000000000A /* ShiftHoursTrackerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1700000000000000000009 /* ShiftHoursTrackerApp.swift */; };
+		5A17000000000000000000A2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5A17000000000000000000A1 /* Assets.xcassets */; };
+		5A17000000000000000000B2 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5A17000000000000000000B1 /* PrivacyInfo.xcprivacy */; };
+		5A1700000000000000000104 /* TrackerTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1700000000000000000103 /* TrackerTheme.swift */; };
+		5A1700000000000000000108 /* ActivityChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1700000000000000000107 /* ActivityChart.swift */; };
+		5A170000000000000000010A /* EarningsCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1700000000000000000109 /* EarningsCard.swift */; };
+		5A170000000000000000010C /* ShiftCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A170000000000000000010B /* ShiftCard.swift */; };
+		5A1700000000000000000110 /* PaySettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A170000000000000000010F /* PaySettings.swift */; };
+		5A1700000000000000000112 /* QuickPayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1700000000000000000111 /* QuickPayView.swift */; };
+		5A1700000000000000000116 /* LocalShiftReminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1700000000000000000115 /* LocalShiftReminder.swift */; };
+		5A1700000000000000000118 /* ShiftReminderSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1700000000000000000117 /* ShiftReminderSettings.swift */; };
+		5A170000000000000000011C /* PeriodCSV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A170000000000000000011B /* PeriodCSV.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		5A1700000000000000000001 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		5A1700000000000000000003 /* Shift.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shift.swift; sourceTree = "<group>"; };
+		5A1700000000000000000005 /* ShiftCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftCalculator.swift; sourceTree = "<group>"; };
+		5A1700000000000000000007 /* ShiftEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftEditor.swift; sourceTree = "<group>"; };
+		5A1700000000000000000009 /* ShiftHoursTrackerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftHoursTrackerApp.swift; sourceTree = "<group>"; };
+		5A170000000000000000000B /* ShiftHoursTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ShiftHoursTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A17000000000000000000A1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5A17000000000000000000B1 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		5A1700000000000000000103 /* TrackerTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerTheme.swift; sourceTree = "<group>"; };
+		5A1700000000000000000107 /* ActivityChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityChart.swift; sourceTree = "<group>"; };
+		5A1700000000000000000109 /* EarningsCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarningsCard.swift; sourceTree = "<group>"; };
+		5A170000000000000000010B /* ShiftCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftCard.swift; sourceTree = "<group>"; };
+		5A170000000000000000010F /* PaySettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaySettings.swift; sourceTree = "<group>"; };
+		5A1700000000000000000111 /* QuickPayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickPayView.swift; sourceTree = "<group>"; };
+		5A1700000000000000000115 /* LocalShiftReminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalShiftReminder.swift; sourceTree = "<group>"; };
+		5A1700000000000000000117 /* ShiftReminderSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftReminderSettings.swift; sourceTree = "<group>"; };
+		5A170000000000000000011B /* PeriodCSV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeriodCSV.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5A1700000000000000000010 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
-			"path" = "ShiftHoursTracker";
-			"sourceTree" = "<group>";
+			runOnlyForDeploymentPostprocessing = 0;
 		};
-		"5A170000000000000000000D" = {
-			"isa" = "PBXGroup";
-			"children" = (
-				"5A170000000000000000000B",
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5A170000000000000000000C /* ShiftHoursTracker */ = {
+			isa = PBXGroup;
+			children = (
+				5A17000000000000000000A1 /* Assets.xcassets */,
+				5A17000000000000000000B1 /* PrivacyInfo.xcprivacy */,
+				5A1700000000000000000101 /* Design */,
+				5A1700000000000000000105 /* Dashboard */,
+				5A170000000000000000010D /* Pay */,
+				5A1700000000000000000113 /* Reminders */,
+				5A1700000000000000000119 /* Export */,
+				5A1700000000000000000001 /* ContentView.swift */,
+				5A1700000000000000000003 /* Shift.swift */,
+				5A1700000000000000000005 /* ShiftCalculator.swift */,
+				5A1700000000000000000007 /* ShiftEditor.swift */,
+				5A1700000000000000000009 /* ShiftHoursTrackerApp.swift */,
 			);
-			"name" = "Products";
-			"sourceTree" = "<group>";
+			path = ShiftHoursTracker;
+			sourceTree = "<group>";
 		};
-		"5A170000000000000000000E" = {
-			"isa" = "PBXGroup";
-			"children" = (
-				"5A170000000000000000000C",
-				"5A170000000000000000000D",
+		5A170000000000000000000D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5A170000000000000000000B /* ShiftHoursTracker.app */,
 			);
-			"sourceTree" = "<group>";
+			name = Products;
+			sourceTree = "<group>";
 		};
-		"5A170000000000000000000F" = {
-			"isa" = "PBXSourcesBuildPhase";
-			"buildActionMask" = 2147483647;
-			"files" = (
-				"5A1700000000000000000002",
-				"5A1700000000000000000004",
-				"5A1700000000000000000006",
-				"5A1700000000000000000008",
-				"5A170000000000000000000A",
+		5A170000000000000000000E = {
+			isa = PBXGroup;
+			children = (
+				5A170000000000000000000C /* ShiftHoursTracker */,
+				5A170000000000000000000D /* Products */,
 			);
-			"runOnlyForDeploymentPostprocessing" = 0;
+			sourceTree = "<group>";
 		};
-		"5A1700000000000000000010" = {
-			"isa" = "PBXFrameworksBuildPhase";
-			"buildActionMask" = 2147483647;
-			"files" = (
+		5A1700000000000000000101 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				5A1700000000000000000103 /* TrackerTheme.swift */,
 			);
-			"runOnlyForDeploymentPostprocessing" = 0;
+			path = Design;
+			sourceTree = "<group>";
 		};
-		"5A1700000000000000000011" = {
-			"isa" = "PBXResourcesBuildPhase";
-			"buildActionMask" = 2147483647;
-			"files" = (
+		5A1700000000000000000105 /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				5A1700000000000000000107 /* ActivityChart.swift */,
+				5A1700000000000000000109 /* EarningsCard.swift */,
+				5A170000000000000000010B /* ShiftCard.swift */,
 			);
-			"runOnlyForDeploymentPostprocessing" = 0;
+			path = Dashboard;
+			sourceTree = "<group>";
 		};
-		"5A1700000000000000000012" = {
-			"isa" = "XCBuildConfiguration";
-			"buildSettings" = {
-				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
-				"SDKROOT" = "iphoneos";
-				"CLANG_ENABLE_MODULES" = "YES";
-				"SWIFT_VERSION" = "5.0";
-				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
-				"DEBUG_INFORMATION_FORMAT" = "dwarf";
-				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG $(inherited)";
-				"ENABLE_TESTABILITY" = "YES";
+		5A170000000000000000010D /* Pay */ = {
+			isa = PBXGroup;
+			children = (
+				5A170000000000000000010F /* PaySettings.swift */,
+				5A1700000000000000000111 /* QuickPayView.swift */,
+			);
+			path = Pay;
+			sourceTree = "<group>";
+		};
+		5A1700000000000000000113 /* Reminders */ = {
+			isa = PBXGroup;
+			children = (
+				5A1700000000000000000115 /* LocalShiftReminder.swift */,
+				5A1700000000000000000117 /* ShiftReminderSettings.swift */,
+			);
+			path = Reminders;
+			sourceTree = "<group>";
+		};
+		5A1700000000000000000119 /* Export */ = {
+			isa = PBXGroup;
+			children = (
+				5A170000000000000000011B /* PeriodCSV.swift */,
+			);
+			path = Export;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5A1700000000000000000018 /* ShiftHoursTracker */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A1700000000000000000017 /* Build configuration list for PBXNativeTarget "ShiftHoursTracker" */;
+			buildPhases = (
+				5A170000000000000000000F /* Sources */,
+				5A1700000000000000000010 /* Frameworks */,
+				5A1700000000000000000011 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShiftHoursTracker;
+			productName = ShiftHoursTracker;
+			productReference = 5A170000000000000000000B /* ShiftHoursTracker.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5A1700000000000000000019 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1600;
 			};
-			"name" = "Debug";
-		};
-		"5A1700000000000000000013" = {
-			"isa" = "XCBuildConfiguration";
-			"buildSettings" = {
-				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
-				"SDKROOT" = "iphoneos";
-				"CLANG_ENABLE_MODULES" = "YES";
-				"SWIFT_VERSION" = "5.0";
-				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
-				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
-			};
-			"name" = "Release";
-		};
-		"5A1700000000000000000014" = {
-			"isa" = "XCConfigurationList";
-			"buildConfigurations" = (
-				"5A1700000000000000000012",
-				"5A1700000000000000000013",
+			buildConfigurationList = 5A1700000000000000000014 /* Build configuration list for PBXProject "ShiftHoursTracker" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
 			);
-			"defaultConfigurationIsVisible" = 0;
-			"defaultConfigurationName" = "Release";
+			mainGroup = 5A170000000000000000000E;
+			productRefGroup = 5A170000000000000000000D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5A1700000000000000000018 /* ShiftHoursTracker */,
+			);
 		};
-		"5A1700000000000000000015" = {
-			"isa" = "XCBuildConfiguration";
-			"buildSettings" = {
-				"CODE_SIGN_STYLE" = "Automatic";
-				"CURRENT_PROJECT_VERSION" = 1;
-				"GENERATE_INFOPLIST_FILE" = "YES";
-				"INFOPLIST_KEY_CFBundleDisplayName" = "Shift & Hours";
-				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
-				"LD_RUNPATH_SEARCH_PATHS" = (
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5A1700000000000000000011 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A17000000000000000000A2 /* Assets.xcassets in Resources */,
+				5A17000000000000000000B2 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5A170000000000000000000F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A1700000000000000000002 /* ContentView.swift in Sources */,
+				5A1700000000000000000004 /* Shift.swift in Sources */,
+				5A1700000000000000000006 /* ShiftCalculator.swift in Sources */,
+				5A1700000000000000000008 /* ShiftEditor.swift in Sources */,
+				5A1700000000000000000104 /* TrackerTheme.swift in Sources */,
+				5A1700000000000000000108 /* ActivityChart.swift in Sources */,
+				5A170000000000000000010A /* EarningsCard.swift in Sources */,
+				5A170000000000000000010C /* ShiftCard.swift in Sources */,
+				5A1700000000000000000110 /* PaySettings.swift in Sources */,
+				5A1700000000000000000112 /* QuickPayView.swift in Sources */,
+				5A1700000000000000000116 /* LocalShiftReminder.swift in Sources */,
+				5A1700000000000000000118 /* ShiftReminderSettings.swift in Sources */,
+				5A170000000000000000011C /* PeriodCSV.swift in Sources */,
+				5A170000000000000000000A /* ShiftHoursTrackerApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		5A1700000000000000000012 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		5A1700000000000000000013 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		5A1700000000000000000015 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Shift & Hours";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				"MARKETING_VERSION" = "1.0";
-				"PRODUCT_BUNDLE_IDENTIFIER" = "com.shiftandhours.tracker";
-				"PRODUCT_NAME" = "$(TARGET_NAME)";
-				"TARGETED_DEVICE_FAMILY" = "1";
-				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
-				"SUPPORTS_MACCATALYST" = "NO";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shiftandhours.tracker;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
-			"name" = "Debug";
+			name = Debug;
 		};
-		"5A1700000000000000000016" = {
-			"isa" = "XCBuildConfiguration";
-			"buildSettings" = {
-				"CODE_SIGN_STYLE" = "Automatic";
-				"CURRENT_PROJECT_VERSION" = 1;
-				"GENERATE_INFOPLIST_FILE" = "YES";
-				"INFOPLIST_KEY_CFBundleDisplayName" = "Shift & Hours";
-				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
-				"LD_RUNPATH_SEARCH_PATHS" = (
+		5A1700000000000000000016 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Shift & Hours";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				"MARKETING_VERSION" = "1.0";
-				"PRODUCT_BUNDLE_IDENTIFIER" = "com.shiftandhours.tracker";
-				"PRODUCT_NAME" = "$(TARGET_NAME)";
-				"TARGETED_DEVICE_FAMILY" = "1";
-				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
-				"SUPPORTS_MACCATALYST" = "NO";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shiftandhours.tracker;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
-			"name" = "Release";
+			name = Release;
 		};
-		"5A1700000000000000000017" = {
-			"isa" = "XCConfigurationList";
-			"buildConfigurations" = (
-				"5A1700000000000000000015",
-				"5A1700000000000000000016",
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5A1700000000000000000014 /* Build configuration list for PBXProject "ShiftHoursTracker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A1700000000000000000012 /* Debug */,
+				5A1700000000000000000013 /* Release */,
 			);
-			"defaultConfigurationIsVisible" = 0;
-			"defaultConfigurationName" = "Release";
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
-		"5A1700000000000000000018" = {
-			"isa" = "PBXNativeTarget";
-			"buildConfigurationList" = "5A1700000000000000000017";
-			"buildPhases" = (
-				"5A170000000000000000000F",
-				"5A1700000000000000000010",
-				"5A1700000000000000000011",
+		5A1700000000000000000017 /* Build configuration list for PBXNativeTarget "ShiftHoursTracker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A1700000000000000000015 /* Debug */,
+				5A1700000000000000000016 /* Release */,
 			);
-			"buildRules" = (
-			);
-			"dependencies" = (
-			);
-			"name" = "ShiftHoursTracker";
-			"productName" = "ShiftHoursTracker";
-			"productReference" = "5A170000000000000000000B";
-			"productType" = "com.apple.product-type.application";
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
-		"5A1700000000000000000019" = {
-			"isa" = "PBXProject";
-			"attributes" = {
-				"LastUpgradeCheck" = 1600;
-			};
-			"buildConfigurationList" = "5A1700000000000000000014";
-			"compatibilityVersion" = "Xcode 14.0";
-			"developmentRegion" = "en";
-			"hasScannedForEncodings" = 0;
-			"knownRegions" = (
-				"en",
-				"Base",
-			);
-			"mainGroup" = "5A170000000000000000000E";
-			"productRefGroup" = "5A170000000000000000000D";
-			"projectDirPath" = "";
-			"projectRoot" = "";
-			"targets" = (
-				"5A1700000000000000000018",
-			);
-		};
+/* End XCConfigurationList section */
 	};
-	"rootObject" = "5A1700000000000000000019";
+	rootObject = 5A1700000000000000000019 /* Project object */;
 }

@@ -45,6 +45,18 @@ enum ShiftCalculator {
 }
 
 enum PayPeriod {
+    static func recurring(containing date: Date, anchor: Date, days: Int, calendar: Calendar) -> Range<Date>? {
+        let first = calendar.startOfDay(for: anchor)
+        let day = calendar.startOfDay(for: date)
+        guard [7, 14].contains(days),
+              let distance = calendar.dateComponents([.day], from: first, to: day).day else { return nil }
+        // Normalize the remainder so dates before the anchor round down to a period start.
+        let elapsed = ((distance % days) + days) % days
+        guard let start = calendar.date(byAdding: .day, value: -elapsed, to: day),
+              let next = calendar.date(byAdding: .day, value: days, to: start) else { return nil }
+        return calendar.startOfDay(for: start)..<calendar.startOfDay(for: next)
+    }
+
     static func currentWeek(containing date: Date, calendar: Calendar) -> Range<Date>? {
         guard let week = calendar.dateInterval(of: .weekOfYear, for: date) else { return nil }
         return week.start..<week.end
@@ -56,5 +68,89 @@ enum PayPeriod {
         guard firstDay <= lastDay,
               let nextDay = calendar.date(byAdding: .day, value: 1, to: lastDay) else { return nil }
         return firstDay..<nextDay
+    }
+}
+
+// SHIFT_QUICK_PAY_V1
+enum QuickPayCalculator {
+    static func paidHours(from text: String) -> Decimal? {
+        let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
+            .replacingOccurrences(of: ",", with: ".")
+        let pattern = #"\A[0-9]{1,5}(\.[0-9]{1,4})?\z"#
+        guard clean.range(of: pattern, options: .regularExpression) != nil else { return nil }
+        return Decimal(string: clean, locale: Locale(identifier: "en_US_POSIX"))
+    }
+
+    static func estimate(hoursText: String, rateText: String) -> Decimal? {
+        guard let hours = paidHours(from: hoursText),
+              let rate = ShiftCalculator.hourlyRate(from: rateText) else { return nil }
+        var gross = hours * rate
+        var cents = Decimal()
+        NSDecimalRound(&cents, &gross, 2, .plain)
+        return cents
+    }
+}
+
+// SHIFT_WEEKLY_OVERTIME_V1
+struct WeeklyOvertimeEstimate {
+    let regularHours: Decimal
+    let overtimeHours: Decimal
+    let regularPay: Decimal
+    let overtimePay: Decimal
+
+    var totalPay: Decimal { regularPay + overtimePay }
+}
+
+extension QuickPayCalculator {
+    static func weeklyOvertime(hoursText: String, rateText: String) -> WeeklyOvertimeEstimate? {
+        guard let hours = paidHours(from: hoursText), hours <= 168,
+              let rate = ShiftCalculator.hourlyRate(from: rateText) else { return nil }
+        let regular = min(hours, Decimal(40))
+        let overtime = hours - regular
+        return WeeklyOvertimeEstimate(
+            regularHours: regular,
+            overtimeHours: overtime,
+            regularPay: roundedCents(regular * rate),
+            overtimePay: roundedCents(overtime * rate * Decimal(15) / Decimal(10))
+        )
+    }
+
+    private static func roundedCents(_ amount: Decimal) -> Decimal {
+        var raw = amount
+        var cents = Decimal()
+        NSDecimalRound(&cents, &raw, 2, .plain)
+        return cents
+    }
+}
+
+extension ShiftCalculator {
+    static func compactTime(_ minutes: Int) -> String {
+        minutes % 60 == 0 ? "\(minutes / 60)h" : "\(minutes / 60)h \(minutes % 60)m"
+    }
+}
+
+/// Group by local start day, using the same inclusion rule as totals and export.
+struct DailyActivity {
+    let minutes: [Date: Int]
+    let period: Range<Date>
+    let calendar: Calendar
+
+    init(entries: [(start: Date, paid: Int)], period: Range<Date>, calendar: Calendar) {
+        self.calendar = calendar
+        self.period = period
+        var totals: [Date: Int] = [:]
+        for entry in entries where period.contains(entry.start) {
+            totals[calendar.startOfDay(for: entry.start), default: 0] += entry.paid
+        }
+        minutes = totals
+    }
+
+    // Generate only the visible week, even for a multi-year custom range.
+    func days(page: Int) -> [Date] {
+        (0..<7).compactMap { offset in
+            guard let day = calendar.date(byAdding: .day, value: page * 7 + offset, to: period.lowerBound),
+                  period.contains(day) else { return nil }
+            return calendar.startOfDay(for: day)
+        }
     }
 }

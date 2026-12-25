@@ -17,7 +17,7 @@ struct ShiftHoursTrackerApp: App {
     var body: some Scene {
         WindowGroup {
             if let container {
-                ContentView().modelContainer(container)
+                ContentView().modelContainer(container).tint(TrackerTheme.accent)
             } else {
                 ContentUnavailableView(
                     "Couldn’t Open Shift Log",

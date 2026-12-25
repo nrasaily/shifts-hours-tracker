@@ -89,7 +89,8 @@ struct QuickPayView: View {
                 .foregroundStyle(TrackerTheme.accent)
         } label: {
             Text(LocalizedStringKey(name))
-            Text("\(hours, format: .number.precision(.fractionLength(0...4))) hours")
+            let duration = Measurement(value: NSDecimalNumber(decimal: hours).doubleValue, unit: UnitDuration.hours)
+            Text(duration.formatted(.measurement(width: .wide, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0...4)))))
         }
     }
 

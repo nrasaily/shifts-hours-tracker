@@ -23,23 +23,9 @@ enum LocalShiftReminder {
     private static let prefix = "com.shiftandhours.log-shift."
     static let daysAhead = 28
 
-    @MainActor
-    static func sync(_ plan: ShiftReminderSnapshot) async {
-        guard plan.active, !Task.isCancelled else { return }
-        let center = UNUserNotificationCenter.current()
-        let settings = await center.notificationSettings()
-        let pending = await center.pendingNotificationRequests()
-        guard !Task.isCancelled else { return }
-
-        let existing = Set(pending.map(\.identifier).filter { $0.hasPrefix(prefix) })
-        let authorized = settings.authorizationStatus == .authorized
-            || settings.authorizationStatus == .provisional
-        guard plan.enabled, authorized else {
-            center.removePendingNotificationRequests(withIdentifiers: Array(existing))
-            return
-        }
-
-        let now = Date.now
+    // Keep scheduling deterministic for time-zone, language and DST checks.
+    static func schedule(_ plan: ShiftReminderSnapshot, now: Date, language: String) -> [String: Date] {
+        guard plan.enabled else { return [:] }
         var calendar = plan.calendar
         calendar.timeZone = plan.timeZone
         let startOfToday = calendar.startOfDay(for: now)
@@ -56,11 +42,31 @@ enum LocalShiftReminder {
                 after: day.addingTimeInterval(-1), matching: clock, matchingPolicy: .nextTime,
                 repeatedTimePolicy: .first, direction: .forward
             ), calendar.isDate(fireAt, inSameDayAs: day), fireAt > now else { continue }
-            let language = Bundle.main.preferredLocalizations.first ?? "en"
             let id = prefix + String(Int(fireAt.timeIntervalSince1970)) + "." + language
             wanted[id] = fireAt
         }
+        return wanted
+    }
 
+    @MainActor
+    static func sync(_ plan: ShiftReminderSnapshot) async {
+        guard plan.active, !Task.isCancelled else { return }
+        let center = UNUserNotificationCenter.current()
+        let settings = await center.notificationSettings()
+        let pending = await center.pendingNotificationRequests()
+        guard !Task.isCancelled else { return }
+
+        let existing = Set(pending.map(\.identifier).filter { $0.hasPrefix(prefix) })
+        let authorized = settings.authorizationStatus == .authorized
+            || settings.authorizationStatus == .provisional
+        guard plan.enabled, authorized else {
+            center.removePendingNotificationRequests(withIdentifiers: Array(existing))
+            return
+        }
+
+        let wanted = schedule(plan, now: .now, language: Bundle.main.preferredLocalizations.first ?? "en")
+        var calendar = plan.calendar
+        calendar.timeZone = plan.timeZone
         center.removePendingNotificationRequests(withIdentifiers: Array(existing.subtracting(wanted.keys)))
         for (id, fireAt) in wanted.sorted(by: { $0.value < $1.value }) where !existing.contains(id) {
             guard !Task.isCancelled else { return }

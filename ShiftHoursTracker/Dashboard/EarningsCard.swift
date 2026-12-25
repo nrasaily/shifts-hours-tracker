@@ -17,7 +17,7 @@ struct EarningsCard: View {
                     Spacer(minLength: 6)
                     rateButton.fixedSize()
                 }
-                VStack(alignment: .leading, spacing: 4) { title; rateButton }
+                VStack(alignment: .leading, spacing: 4) { title; rateButton.fixedSize(horizontal: false, vertical: true) }
             }
             if let earnings {
                 Money(amount: earnings)
@@ -57,7 +57,8 @@ struct EarningsCard: View {
             HStack(spacing: 5) {
                 Image(systemName: "pencil").accessibilityHidden(true)
                 if let defaultCents {
-                    Text("Default $\(ShiftRateRules.text(from: defaultCents))/hr")
+                    let rate = (Decimal(defaultCents) / 100).formatted(.currency(code: "USD"))
+                    Text("Default \(rate)/hr")
                 } else {
                     Text("Default rate")
                 }
@@ -70,7 +71,7 @@ struct EarningsCard: View {
         }
         .buttonStyle(PressStyle())
         .accessibilityIdentifier("defaultRateButton")
-        .accessibilityHint("Edit the fallback hourly rate in US dollars")
+        .accessibilityHint("Default hourly rate (USD)")
     }
 
     private func metric(_ title: String, icon: String, value: String, spoken: String) -> some View {

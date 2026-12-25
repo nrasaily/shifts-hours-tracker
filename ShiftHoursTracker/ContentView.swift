@@ -182,6 +182,7 @@ struct ContentView: View {
                     .foregroundStyle(TrackerTheme.accent)
                     Text("Overview")
                         .font(.largeTitle.weight(.bold))
+                        .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader)
                 }
                 Spacer(minLength: 6)
@@ -207,12 +208,12 @@ struct ContentView: View {
                 }
                 .buttonStyle(PressStyle())
                 .accessibilityLabel("Shift reminders")
-                .accessibilityValue(shiftRemindersEnabled ? "On" : "Off")
+                .accessibilityValue(Text(LocalizedStringKey(shiftRemindersEnabled ? "Reminders on" : "Reminders off")))
             }
             Button { showPeriod = true } label: {
                 HStack(spacing: 7) {
                     Image(systemName: "calendar")
-                    Text(periodLabel)
+                    Text(verbatim: periodLabel)
                     Image(systemName: "chevron.down").font(.caption.bold())
                 }
                 .font(.subheadline.weight(.semibold))
@@ -247,7 +248,7 @@ struct ContentView: View {
     }
 
     private var periodLabel: String {
-        guard let period = selectedPeriod else { return "Choose dates" }
+        guard let period = selectedPeriod else { return NSLocalizedString("Custom dates", comment: "Choose a period") }
         let last = period.upperBound.addingTimeInterval(-1)
         let title = mode == .recurring ? (recurringDays == 7 ? "Weekly" : "Two weeks") : mode.rawValue
         return NSLocalizedString(title, comment: "Pay period label") + " · " + (period.lowerBound..<last).formatted(.interval.month(.abbreviated).day().year())

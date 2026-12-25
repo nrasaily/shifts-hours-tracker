@@ -8,6 +8,7 @@ struct AccountSettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var email = ""
     @State private var password = ""
     @State private var creating = false
@@ -126,11 +127,16 @@ struct AccountSettingsView: View {
 
     private var emailForm: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Picker("Email sign-in mode", selection: $creating) {
-                Text("Sign in").tag(false)
-                Text("Create account").tag(true)
+            if typeSize.isAccessibilitySize {
+                Toggle("Create account", isOn: $creating)
+                    .tint(TrackerTheme.cobalt)
+            } else {
+                Picker("Email sign-in mode", selection: $creating) {
+                    Text("Sign in").tag(false)
+                    Text("Create account").tag(true)
+                }
+                .pickerStyle(.segmented)
             }
-            .pickerStyle(.segmented)
             TextField("Email address", text: $email)
                 .keyboardType(.emailAddress)
                 .textContentType(.emailAddress)
@@ -149,7 +155,7 @@ struct AccountSettingsView: View {
                     if creating { notice = "Account created. Check your email for a verification link." }
                 }
             } label: {
-                ActionLabel(title: creating ? "Create account" : "Sign in", icon: "arrow.right", primary: true)
+                ActionLabel(title: creating ? "Create account" : "Sign in", icon: "arrow.forward", primary: true)
             }
             .buttonStyle(PressStyle())
             .disabled(!account.configured || !validEmail || password.count < 6)

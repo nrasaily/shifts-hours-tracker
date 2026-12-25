@@ -43,7 +43,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ भुक्तानी हुने"
+            "value": "%@ सवेतन"
           }
         },
         "zh-Hans": {
@@ -256,7 +256,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "खाता र iCloud"
+            "value": "खाता और iCloud"
           }
         },
         "zh-Hans": {
@@ -327,7 +327,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "खाता बन्यो। प्रमाणीकरण लिंकका लागि इमेल हेर्नुहोस्।"
+            "value": "खाता बन गया। सत्यापन लिंक के लिए अपना ईमेल देखें।"
           }
         },
         "zh-Hans": {
@@ -398,7 +398,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यस संस्करणमा खाता सेवा सेट गरिएको छैन।"
+            "value": "इस संस्करण के लिए खाता सेवाएँ सेट नहीं की गई हैं।"
           }
         },
         "zh-Hans": {
@@ -540,7 +540,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "घण्टा हेर्न शिफ्ट थप्नुहोस् वा अर्को अवधि छान्नुहोस्।"
+            "value": "यहाँ अपने घंटे देखने के लिए शिफ़्ट जोड़ें या दूसरी वेतन अवधि चुनें।"
           }
         },
         "zh-Hans": {
@@ -611,7 +611,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इमेल र पासवर्ड थप्नुहोस्"
+            "value": "ईमेल और पासवर्ड जोड़ें"
           }
         },
         "zh-Hans": {
@@ -753,7 +753,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सेटिङमा Shift & Hours का सूचना अनुमति दिनुहोस् र सम्झना फेरि चालु गर्नुहोस्।"
+            "value": "सेटिंग्स में Shift & Hours की सूचनाएँ चालू करें, फिर रिमाइंडर दोबारा चालू करें।"
           }
         },
         "zh-Hans": {
@@ -895,7 +895,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "एप खाता"
+            "value": "ऐप खाता"
           }
         },
         "zh-Hans": {
@@ -966,7 +966,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple साइन इन जोडियो।"
+            "value": "Apple साइन इन लिंक हो गया।"
           }
         },
         "zh-Hans": {
@@ -1037,7 +1037,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "साझा उपकरणमा iCloud खाता फेर्नुअघि सिंक बन्द गरी एप फेरि खोल्नुहोस्।"
+            "value": "साझा डिवाइस पर iCloud खाता बदलने से पहले सिंक बंद करें और ऐप दोबारा खोलें।"
           }
         },
         "zh-Hans": {
@@ -1108,7 +1108,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "साप्ताहिक र दुई हप्ताका तालिका हेर्नुहोस्।"
+            "value": "साप्ताहिक और दो सप्ताह के शेड्यूल देखें।"
           }
         },
         "zh-Hans": {
@@ -1250,7 +1250,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "रद्द गर्नुहोस्"
+            "value": "रद्द करें"
           }
         },
         "zh-Hans": {
@@ -1321,7 +1321,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud जाँच हुँदैछ…"
+            "value": "iCloud की उपलब्धता जाँची जा रही है…"
           }
         },
         "zh-Hans": {
@@ -1392,7 +1392,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अन्त्य मिति सुरु मितिपछि वा सोही दिन छान्नुहोस्।"
+            "value": "अंतिम तिथि आरंभ तिथि के समान या उसके बाद की चुनें।"
           }
         },
         "zh-Hans": {
@@ -1463,7 +1463,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "भुक्तानी अवधि छान्नुहोस्"
+            "value": "वेतन अवधि चुनें"
           }
         },
         "zh-Hans": {
@@ -1534,7 +1534,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "भुक्तानी हुने घण्टा हेर्न अन्त्य समय छान्नुहोस्।"
+            "value": "भुगतान वाले घंटे देखने के लिए समाप्ति समय चुनें।"
           }
         },
         "zh-Hans": {
@@ -1605,7 +1605,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "कम्तीमा एक दिन छान्नुहोस्।"
+            "value": "रिमाइंडर पाने के लिए कम से कम एक दिन चुनें।"
           }
         },
         "zh-Hans": {
@@ -1818,7 +1818,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "कुनै भुक्तानी अवधिको पहिलो दिन छान्नुहोस्। अन्य अवधि ड्यासबोर्डमा हेर्न सकिन्छ।"
+            "value": "किसी भी वेतन अवधि का पहला दिन चुनें। डैशबोर्ड पर दूसरी अवधियाँ भी देख सकते हैं।"
           }
         },
         "zh-Hans": {
@@ -1889,7 +1889,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "बन्द गर्नुहोस्"
+            "value": "बंद करें"
           }
         },
         "zh-Hans": {
@@ -1960,7 +1960,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "परिवर्तन लागू गर्न एप बन्द गरी फेरि खोल्नुहोस्।"
+            "value": "बदलाव लागू करने के लिए ऐप बंद करके दोबारा खोलें।"
           }
         },
         "zh-Hans": {
@@ -2031,7 +2031,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "एप बन्द गरेर फेरि खोल्नुहोस्। कुनै शिफ्ट मेटिएको छैन।"
+            "value": "फिर कोशिश करने के लिए ऐप बंद करके दोबारा खोलें। कोई शिफ़्ट नहीं मिटाई गई।"
           }
         },
         "zh-Hans": {
@@ -2102,7 +2102,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "बन्द गरिएको"
+            "value": "संक्षिप्त"
           }
         },
         "zh-Hans": {
@@ -2173,7 +2173,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple बाट पुष्टि गर्नुहोस्"
+            "value": "Apple से पुष्टि करें"
           }
         },
         "zh-Hans": {
@@ -2244,7 +2244,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Google बाट पुष्टि गरी मेटाउनुहोस्"
+            "value": "Google से पुष्टि करके हटाएँ"
           }
         },
         "zh-Hans": {
@@ -2315,7 +2315,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple बाट जारी राख्नुहोस्"
+            "value": "Apple के साथ जारी रखें"
           }
         },
         "zh-Hans": {
@@ -2386,7 +2386,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud जाँच्न सकिएन। पछि प्रयास गर्नुहोस्।"
+            "value": "iCloud की जाँच नहीं हो सकी। बाद में फिर कोशिश करें।"
           }
         },
         "zh-Hans": {
@@ -2457,7 +2457,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud उपलब्धता थाहा हुन सकेन।"
+            "value": "iCloud की उपलब्धता पता नहीं चली।"
           }
         },
         "zh-Hans": {
@@ -2528,7 +2528,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सदस्यता लोड हुन सकेन। फेरि प्रयास गर्नुहोस्।"
+            "value": "सदस्यता लोड नहीं हो सकी। फिर कोशिश करें।"
           }
         },
         "zh-Hans": {
@@ -2599,7 +2599,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "खाता बनाउनुहोस्"
+            "value": "खाता बनाएँ"
           }
         },
         "zh-Hans": {
@@ -2670,7 +2670,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "हालको पासवर्ड"
+            "value": "मौजूदा पासवर्ड"
           }
         },
         "zh-Hans": {
@@ -2741,7 +2741,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "हालको अवधि"
+            "value": "वर्तमान अवधि"
           }
         },
         "zh-Hans": {
@@ -2812,7 +2812,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आफ्नै मितिहरू"
+            "value": "अपनी तिथियाँ"
           }
         },
         "zh-Hans": {
@@ -3096,7 +3096,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "ड्यासबोर्डको पूर्वनिर्धारित दर। यस शिफ्टका लागि सम्पादन गर्नुहोस्।"
+            "value": "डैशबोर्ड की डिफ़ॉल्ट दर। इस शिफ़्ट के लिए इसे बदल सकते हैं।"
           }
         },
         "zh-Hans": {
@@ -3167,7 +3167,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "मिति दायरा"
+            "value": "तिथि सीमा"
           }
         },
         "zh-Hans": {
@@ -3451,7 +3451,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "मेटाउनुहोस्"
+            "value": "हटाएँ"
           }
         },
         "zh-Hans": {
@@ -3522,7 +3522,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "शिफ्ट मेटाउनुहोस्"
+            "value": "शिफ़्ट हटाएँ"
           }
         },
         "zh-Hans": {
@@ -3593,7 +3593,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "खाता मेटाउनुहोस्"
+            "value": "खाता हटाएँ"
           }
         },
         "zh-Hans": {
@@ -3664,7 +3664,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सकियो"
+            "value": "हो गया"
           }
         },
         "zh-Hans": {
@@ -3735,7 +3735,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "मध्यरातपछि सकिए पनि शिफ्ट सुरु भएको मितिमा गनिन्छ।"
+            "value": "हर शिफ़्ट की गणना उसकी आरंभ तिथि पर होती है, भले ही वह आधी रात के बाद खत्म हो।"
           }
         },
         "zh-Hans": {
@@ -3806,7 +3806,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सम्पादन"
+            "value": "बदलें"
           }
         },
         "zh-Hans": {
@@ -3948,7 +3948,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इमेल र पासवर्ड"
+            "value": "ईमेल और पासवर्ड"
           }
         },
         "zh-Hans": {
@@ -4019,7 +4019,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इमेल ठेगाना"
+            "value": "ईमेल पता"
           }
         },
         "zh-Hans": {
@@ -4090,7 +4090,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इमेल साइन इन जोडियो। प्रमाणीकरणका लागि इमेल हेर्नुहोस्।"
+            "value": "ईमेल साइन इन लिंक हो गया। सत्यापन के लिए ईमेल देखें।"
           }
         },
         "zh-Hans": {
@@ -4161,7 +4161,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इमेल साइन इन मोड"
+            "value": "ईमेल से साइन इन करने का तरीका"
           }
         },
         "zh-Hans": {
@@ -4232,7 +4232,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अन्त्य"
+            "value": "समाप्ति"
           }
         },
         "zh-Hans": {
@@ -4303,7 +4303,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "नाम लेख्नुहोस् वा छान्नुहोस्"
+            "value": "नाम लिखें या चुनें"
           }
         },
         "zh-Hans": {
@@ -4374,7 +4374,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "२३.५० जस्तो दुई दशमलवसम्मको दर लेख्नुहोस्।"
+            "value": "२३.५० जैसी दर दर्ज करें। दशमलव के बाद अधिकतम दो अंक रखें।"
           }
         },
         "zh-Hans": {
@@ -4445,7 +4445,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "दुई दशमलव स्थानसम्म दर लेख्नुहोस्।"
+            "value": "दर में दशमलव के बाद अधिकतम दो अंक रखें।"
           }
         },
         "zh-Hans": {
@@ -4516,7 +4516,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "दुई दशमलवसम्मको मान्य दर लेख्नुहोस्।"
+            "value": "दशमलव के बाद अधिकतम दो अंकों वाली मान्य दर दर्ज करें।"
           }
         },
         "zh-Hans": {
@@ -4587,7 +4587,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "२३ वा २३.५० जस्तो प्रतिघण्टा दर लेख्नुहोस्।"
+            "value": "प्रति घंटे की दर दर्ज करें, जैसे २३ या २३.५०।"
           }
         },
         "zh-Hans": {
@@ -4658,7 +4658,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "बेतलबी विश्रामपछिका घण्टा लेख्नुहोस्। यसले शिफ्ट वा दर बदल्दैन।"
+            "value": "बिना वेतन के विराम घटाकर घंटे दर्ज करें। इस गणना से शिफ़्ट सेव नहीं होगी और आपकी सामान्य दर नहीं बदलेगी।"
           }
         },
         "zh-Hans": {
@@ -4729,7 +4729,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "३३ वा ७.५ जस्तो घण्टा लेख्नुहोस्।"
+            "value": "भुगतान वाले घंटे संख्या में दर्ज करें, जैसे ३३ या ७.५।"
           }
         },
         "zh-Hans": {
@@ -4800,7 +4800,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "दर लेख्नुहोस्"
+            "value": "दर दर्ज करें"
           }
         },
         "zh-Hans": {
@@ -4871,7 +4871,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अनुमान हेर्न भुक्तानी हुने घण्टा लेख्नुहोस्।"
+            "value": "अनुमान देखने के लिए भुगतान वाले घंटे दर्ज करें।"
           }
         },
         "zh-Hans": {
@@ -4942,7 +4942,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "शिफ्ट नलेखी तलब अनुमान गर्नुहोस्।"
+            "value": "शिफ़्ट दर्ज किए बिना वेतन का अनुमान लगाएँ।"
           }
         },
         "zh-Hans": {
@@ -5084,7 +5084,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अनुमानित कुल तलब"
+            "value": "अनुमानित सकल वेतन"
           }
         },
         "zh-Hans": {
@@ -5226,7 +5226,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "हरेक दुई हप्तामा"
+            "value": "हर दो सप्ताह"
           }
         },
         "zh-Hans": {
@@ -5297,7 +5297,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "कमाइको उदाहरण"
+            "value": "कमाई का उदाहरण"
           }
         },
         "zh-Hans": {
@@ -5368,7 +5368,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "खोलिएको"
+            "value": "विस्तृत"
           }
         },
         "zh-Hans": {
@@ -5439,7 +5439,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "CSV निर्यात गर्नुहोस्"
+            "value": "CSV निर्यात करें"
           }
         },
         "zh-Hans": {
@@ -5581,7 +5581,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यही दरमा ८ भुक्तानी घण्टाका लागि"
+            "value": "इस दर पर ८ सवेतन घंटों के लिए"
           }
         },
         "zh-Hans": {
@@ -5652,7 +5652,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "रातभरको शिफ्टका लागि अन्त्यमा अर्को मिति छान्नुहोस्।"
+            "value": "रात की शिफ़्ट के लिए समाप्ति की तिथि अगले दिन की रखें।"
           }
         },
         "zh-Hans": {
@@ -5794,7 +5794,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "देखि"
+            "value": "से"
           }
         },
         "zh-Hans": {
@@ -5865,7 +5865,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Google साइन इन जोडियो।"
+            "value": "Google साइन इन लिंक हो गया।"
           }
         },
         "zh-Hans": {
@@ -5936,7 +5936,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "प्रतिघण्टा दर (USD)"
+            "value": "प्रति घंटे की दर (USD)"
           }
         },
         "zh-Hans": {
@@ -6078,7 +6078,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "मेरो Apple खाता यस खातासँग जोड्न सहमत छु"
+            "value": "मैं अपने Apple खाते को इस खाते से लिंक करने के लिए सहमत हूँ"
           }
         },
         "zh-Hans": {
@@ -6149,7 +6149,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यो उल्ट्याउन सकिँदैन भन्ने बुझ्छु"
+            "value": "मैं समझता हूँ कि इसे पूर्ववत नहीं किया जा सकता"
           }
         },
         "zh-Hans": {
@@ -6220,7 +6220,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यस ठेगानामा खाता भए रिसेट इमेल पठाइनेछ।"
+            "value": "अगर इस पते से कोई खाता जुड़ा है, तो पासवर्ड रीसेट करने के लिए ईमेल भेजा जाएगा।"
           }
         },
         "zh-Hans": {
@@ -6291,7 +6291,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आज काम गर्नुभयो भने घण्टा लेख्नुहोस्।"
+            "value": "अगर आपने आज काम किया है, तो अपने घंटे दर्ज कर लें।"
           }
         },
         "zh-Hans": {
@@ -6362,7 +6362,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यस नामको पछिल्लो दर। यस शिफ्टका लागि सम्पादन गर्नुहोस्।"
+            "value": "इस नाम के लिए पिछली दर। इसे इस शिफ़्ट के लिए बदल सकते हैं।"
           }
         },
         "zh-Hans": {
@@ -6504,7 +6504,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इमेल र पासवर्ड जोड्नुहोस्"
+            "value": "ईमेल और पासवर्ड लिंक करें"
           }
         },
         "zh-Hans": {
@@ -6575,7 +6575,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "साइन इन विकल्पहरू जोड्नुहोस्"
+            "value": "साइन इन के विकल्प लिंक करें"
           }
         },
         "zh-Hans": {
@@ -6646,7 +6646,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "जोड्दा छानिएको प्रदायकसँग साइन इन जानकारी साझा हुन्छ।"
+            "value": "लिंक करने पर आपकी साइन इन जानकारी चुने हुए सेवा प्रदाता से साझा होगी।"
           }
         },
         "zh-Hans": {
@@ -6717,7 +6717,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "रातको शिफ्ट उदाहरण लोड गर्नुहोस्"
+            "value": "रात की शिफ़्ट का उदाहरण देखें"
           }
         },
         "zh-Hans": {
@@ -6788,7 +6788,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आजको शिफ्ट लेख्नुहोस्"
+            "value": "आज की शिफ़्ट दर्ज करें"
           }
         },
         "zh-Hans": {
@@ -6859,7 +6859,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "साइन इन र शिफ्ट भण्डारण व्यवस्थापन गर्नुहोस्।"
+            "value": "साइन इन प्रबंधित करें और चुनें कि शिफ़्ट का रिकॉर्ड कैसे रखा जाए।"
           }
         },
         "zh-Hans": {
@@ -6930,7 +6930,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सदस्यता व्यवस्थापन गर्नुहोस्"
+            "value": "सदस्यता प्रबंधित करें"
           }
         },
         "zh-Hans": {
@@ -7072,7 +7072,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "नयाँ नाम र दर सुरक्षित नभएका शिफ्टले यो दर प्रयोग गर्छन्। सुरक्षित दर बदलिँदैन।"
+            "value": "नए नामों और बिना सहेजी हुई दर वाली शिफ़्ट के लिए यह दर लागू होगी। पहले से सहेजी दरें नहीं बदलेंगी।"
           }
         },
         "zh-Hans": {
@@ -7143,7 +7143,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "नयाँ पासवर्ड"
+            "value": "नया पासवर्ड"
           }
         },
         "zh-Hans": {
@@ -7214,7 +7214,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अर्को अवधि"
+            "value": "अगली अवधि"
           }
         },
         "zh-Hans": {
@@ -7285,7 +7285,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "पछिल्ला सात दिन"
+            "value": "अगले सात दिन"
           }
         },
         "zh-Hans": {
@@ -7427,7 +7427,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यस Apple खातामा सक्रिय Pro सदस्यता वा आजीवन खरिद भेटिएन।"
+            "value": "इस Apple खाते के लिए सक्रिय Pro सदस्यता या आजीवन खरीद नहीं मिली।"
           }
         },
         "zh-Hans": {
@@ -7498,7 +7498,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "दर सेट छैन। घण्टा अझै बचत गर्न सकिन्छ।"
+            "value": "दर तय नहीं है। फिर भी घंटे सहेज सकते हैं।"
           }
         },
         "zh-Hans": {
@@ -7569,7 +7569,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यस अवधिमा शिफ्ट छैनन्"
+            "value": "इस अवधि में कोई शिफ़्ट नहीं है"
           }
         },
         "zh-Hans": {
@@ -7640,7 +7640,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "बेतलबी विश्राम छैन"
+            "value": "बिना वेतन का कोई विराम नहीं"
           }
         },
         "zh-Hans": {
@@ -7782,7 +7782,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सूचना उपलब्ध छैनन्"
+            "value": "सूचनाएँ उपलब्ध नहीं हैं"
           }
         },
         "zh-Hans": {
@@ -7853,7 +7853,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "ठीक छ"
+            "value": "ठीक है"
           }
         },
         "zh-Hans": {
@@ -7924,7 +7924,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "एक पटक भुक्तानी। सदस्यता छैन।"
+            "value": "एक बार भुगतान। कोई सदस्यता नहीं।"
           }
         },
         "zh-Hans": {
@@ -7995,7 +7995,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "शिफ्ट नलेखिएका छानिएका दिनमा मात्र।"
+            "value": "सिर्फ़ चुने हुए दिनों में, जब कोई शिफ़्ट दर्ज न हो।"
           }
         },
         "zh-Hans": {
@@ -8066,7 +8066,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सेटिङ खोल्नुहोस्"
+            "value": "सेटिंग्स खोलें"
           }
         },
         "zh-Hans": {
@@ -8137,7 +8137,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सम्झना चलिराख्न Shift & Hours हरेक चार हप्तामा खोल्नुहोस्। यात्रापछि स्थानीय समय अद्यावधिक गर्न फेरि खोल्नुहोस्।"
+            "value": "रिमाइंडर जारी रखने के लिए हर चार सप्ताह में कम से कम एक बार Shift & Hours खोलें। यात्रा के बाद स्थानीय समय अपडेट करने के लिए इसे दोबारा खोलें।"
           }
         },
         "zh-Hans": {
@@ -8208,7 +8208,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "ऐच्छिक। खाता बनाउन वा खोल्न साइन इन विधि छान्नुहोस्।"
+            "value": "वैकल्पिक। ऐप खाता बनाने या खोलने के लिए साइन इन का तरीका चुनें।"
           }
         },
         "zh-Hans": {
@@ -8279,7 +8279,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अतिरिक्त (1.5×)"
+            "value": "ओवरटाइम (1.5×)"
           }
         },
         "zh-Hans": {
@@ -8563,7 +8563,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "तलबको विवरण"
+            "value": "वेतन का ब्यौरा"
           }
         },
         "zh-Hans": {
@@ -8634,7 +8634,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "तलब विवरण"
+            "value": "वेतन विवरण"
           }
         },
         "zh-Hans": {
@@ -8705,7 +8705,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "भुक्तानी अवधि"
+            "value": "वेतन अवधि"
           }
         },
         "zh-Hans": {
@@ -8776,7 +8776,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अवधिको सुरु"
+            "value": "अवधि की शुरुआत"
           }
         },
         "zh-Hans": {
@@ -8847,7 +8847,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अघिल्लो अवधि"
+            "value": "पिछली अवधि"
           }
         },
         "zh-Hans": {
@@ -8918,7 +8918,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अघिल्ला सात दिन"
+            "value": "पिछले सात दिन"
           }
         },
         "zh-Hans": {
@@ -8989,7 +8989,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "तपाईंको iCloud खातामा निजी"
+            "value": "केवल आपके iCloud खाते में"
           }
         },
         "zh-Hans": {
@@ -9131,7 +9131,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pro र खरिदहरू"
+            "value": "Pro और खरीद"
           }
         },
         "zh-Hans": {
@@ -9202,7 +9202,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pro सक्रिय छ"
+            "value": "Pro अनलॉक हो गया"
           }
         },
         "zh-Hans": {
@@ -9273,7 +9273,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "छिटो तलब हिसाब"
+            "value": "वेतन गणना"
           }
         },
         "zh-Hans": {
@@ -9344,7 +9344,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "छिटो तलब हिसाब र अतिरिक्त समय"
+            "value": "वेतन गणना और ओवरटाइम"
           }
         },
         "zh-Hans": {
@@ -9415,7 +9415,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "छिटो तलब हिसाब · Pro"
+            "value": "वेतन गणना · Pro"
           }
         },
         "zh-Hans": {
@@ -9486,7 +9486,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "दर सेट छैन"
+            "value": "दर तय नहीं है"
           }
         },
         "zh-Hans": {
@@ -9557,7 +9557,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "दोहोरिने"
+            "value": "आवर्ती"
           }
         },
         "zh-Hans": {
@@ -9628,7 +9628,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "दोहोरिने भुक्तानी अवधि"
+            "value": "आवर्ती वेतन अवधियाँ"
           }
         },
         "zh-Hans": {
@@ -9770,7 +9770,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "शिफ्ट लेख्न सम्झाउनुहोस्"
+            "value": "शिफ़्ट दर्ज करने की याद दिलाएँ"
           }
         },
         "zh-Hans": {
@@ -9841,7 +9841,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सम्झाउने समय"
+            "value": "रिमाइंडर का समय"
           }
         },
         "zh-Hans": {
@@ -9912,7 +9912,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सम्झना बन्द"
+            "value": "रिमाइंडर बंद"
           }
         },
         "zh-Hans": {
@@ -9983,7 +9983,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सम्झना चालु"
+            "value": "रिमाइंडर चालू"
           }
         },
         "zh-Hans": {
@@ -10054,7 +10054,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple खाताको सेटिङमा रद्द नगरेसम्म हरेक वर्ष स्वतः नवीकरण हुन्छ।"
+            "value": "Apple खाते की सेटिंग्स में रद्द करने तक हर साल अपने आप नवीनीकरण होता है।"
           }
         },
         "zh-Hans": {
@@ -10125,7 +10125,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "दोहोरिने दिन"
+            "value": "इन दिनों दोहराएँ"
           }
         },
         "zh-Hans": {
@@ -10196,7 +10196,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "पासवर्ड रिसेट गर्नुहोस्"
+            "value": "पासवर्ड रीसेट करें"
           }
         },
         "zh-Hans": {
@@ -10267,7 +10267,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "खरिद पुनर्स्थापना गर्नुहोस्"
+            "value": "खरीद बहाल करें"
           }
         },
         "zh-Hans": {
@@ -10338,7 +10338,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "मूल्य फेरि लोड गर्नुहोस्"
+            "value": "कीमत फिर लोड करें"
           }
         },
         "zh-Hans": {
@@ -10480,7 +10480,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सेभ गर्नुहोस्"
+            "value": "सहेजें"
           }
         },
         "zh-Hans": {
@@ -10551,7 +10551,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "छानिएको अवधिको रिपोर्ट राख्नुहोस्।"
+            "value": "चुनी हुई अवधि की रिपोर्ट सहेजें।"
           }
         },
         "zh-Hans": {
@@ -10622,7 +10622,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यस शिफ्टसँग सुरक्षित छ। अरू शिफ्ट बदलिँदैनन्।"
+            "value": "इस शिफ़्ट के साथ सहेजा गया। दूसरी शिफ़्ट नहीं बदलेंगी।"
           }
         },
         "zh-Hans": {
@@ -10693,7 +10693,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "तालिका"
+            "value": "शेड्यूल"
           }
         },
         "zh-Hans": {
@@ -10764,7 +10764,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "शिफ्ट नाम छान्न स्क्रोल गर्नुहोस्।"
+            "value": "शिफ़्ट का नाम चुनने के लिए स्क्रॉल करें।"
           }
         },
         "zh-Hans": {
@@ -10835,7 +10835,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "प्रमाणीकरण इमेल पठाउनुहोस्"
+            "value": "सत्यापन ईमेल भेजें"
           }
         },
         "zh-Hans": {
@@ -10906,7 +10906,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "दर नभएका शिफ्ट समावेश गर्न पूर्वनिर्धारित दर सेट गर्नुहोस्।"
+            "value": "बिना दर वाली शिफ़्ट शामिल करने के लिए डिफ़ॉल्ट दर तय करें।"
           }
         },
         "zh-Hans": {
@@ -10977,7 +10977,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "८ घण्टाको शिफ्ट राख्नुहोस्"
+            "value": "८ घंटे की शिफ़्ट बनाएँ"
           }
         },
         "zh-Hans": {
@@ -11048,7 +11048,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "शिफ्ट र घण्टा Pro"
+            "value": "शिफ़्ट और घंटे Pro"
           }
         },
         "zh-Hans": {
@@ -11119,7 +11119,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "शिफ्टको नाम"
+            "value": "शिफ़्ट का नाम"
           }
         },
         "zh-Hans": {
@@ -11190,7 +11190,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "शिफ्ट विवरण"
+            "value": "शिफ़्ट का विवरण"
           }
         },
         "zh-Hans": {
@@ -11261,7 +11261,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "शिफ्ट इतिहास"
+            "value": "शिफ़्ट का इतिहास"
           }
         },
         "zh-Hans": {
@@ -11332,7 +11332,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "शिफ्ट दर्ता, साप्ताहिक जम्मा र सम्झना निःशुल्क रहन्छन्।"
+            "value": "शिफ़्ट दर्ज करना, साप्ताहिक कुल और रिमाइंडर निःशुल्क रहेंगे।"
           }
         },
         "zh-Hans": {
@@ -11474,7 +11474,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "शिफ्ट पूर्वावलोकन"
+            "value": "शिफ़्ट की झलक"
           }
         },
         "zh-Hans": {
@@ -11545,7 +11545,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "शिफ्ट विवरण यस उपकरणमै रहनेछन्।"
+            "value": "शिफ़्ट के रिकॉर्ड इस डिवाइस पर रहेंगे।"
           }
         },
         "zh-Hans": {
@@ -11616,7 +11616,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "शिफ्ट सम्झना"
+            "value": "शिफ़्ट रिमाइंडर"
           }
         },
         "zh-Hans": {
@@ -11758,7 +11758,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "शिफ्ट सुरु भएको मितिमा गणना हुन्छ। अनुमानमा अतिरिक्त समय, कर र कटौती समावेश छैनन्।"
+            "value": "शिफ़्ट उसकी आरंभ तिथि पर गिनी जाती है। सामान्य वेतन के अनुमान में ओवरटाइम, कर और कटौतियाँ शामिल नहीं हैं।"
           }
         },
         "zh-Hans": {
@@ -11900,7 +11900,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सिंक गर्न सेटिङमा iCloud मा साइन इन गर्नुहोस्।"
+            "value": "सिंक चालू करने के लिए सेटिंग्स में iCloud में साइन इन करें।"
           }
         },
         "zh-Hans": {
@@ -11971,7 +11971,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "साइन आउट गर्नुहोस्"
+            "value": "साइन आउट करें"
           }
         },
         "zh-Hans": {
@@ -12042,7 +12042,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "खाताबाट साइन आउट गर्ने?"
+            "value": "अपने खाते से साइन आउट करें?"
           }
         },
         "zh-Hans": {
@@ -12113,7 +12113,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यस संस्करणमा साइन इन सेट गरिएको छैन। शिफ्टहरू यहीँ राख्न सक्नुहुन्छ।"
+            "value": "इस संस्करण में साइन इन सेट नहीं है। आप इसी डिवाइस पर शिफ़्ट दर्ज कर सकते हैं।"
           }
         },
         "zh-Hans": {
@@ -12184,7 +12184,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "साइन इन भएको छ"
+            "value": "साइन इन है"
           }
         },
         "zh-Hans": {
@@ -12255,7 +12255,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "साइन आउट भएको छ"
+            "value": "साइन आउट है"
           }
         },
         "zh-Hans": {
@@ -12397,7 +12397,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "नियमित समय"
+            "value": "सामान्य समय"
           }
         },
         "zh-Hans": {
@@ -12468,7 +12468,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "वार्षिक सदस्यता लिनुहोस्"
+            "value": "वार्षिक सदस्यता लें"
           }
         },
         "zh-Hans": {
@@ -12539,7 +12539,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "शिफ्टहरू iCloud सँग सिंक गर्नुहोस्"
+            "value": "शिफ़्ट को iCloud से सिंक करें"
           }
         },
         "zh-Hans": {
@@ -12610,7 +12610,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "प्रयोगका सर्तहरू"
+            "value": "उपयोग की शर्तें"
           }
         },
         "zh-Hans": {
@@ -12681,7 +12681,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "वार्षिक सदस्यता अहिले उपलब्ध छैन। पछि प्रयास गर्नुहोस्।"
+            "value": "वार्षिक सदस्यता अभी उपलब्ध नहीं है। बाद में फिर कोशिश करें।"
           }
         },
         "zh-Hans": {
@@ -12752,7 +12752,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "शिफ्ट राखिएको छ। फेरि प्रयास गर्नुहोस्।"
+            "value": "शिफ़्ट रखी गई है। फिर कोशिश करें।"
           }
         },
         "zh-Hans": {
@@ -12823,7 +12823,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "साइन इन प्रतिक्रिया अपूरो थियो। फेरि प्रयास गर्नुहोस्।"
+            "value": "साइन इन का जवाब अधूरा था। फिर कोशिश करें।"
           }
         },
         "zh-Hans": {
@@ -12894,7 +12894,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "त्यसपछि एप बन्द गरेर फेरि खोल्नुहोस्।"
+            "value": "फिर ऐप बंद करके दोबारा खोलें।"
           }
         },
         "zh-Hans": {
@@ -12965,7 +12965,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यो अनुमानमा अतिरिक्त समय, कर र कटौती छैनन्।"
+            "value": "इस अनुमान में ओवरटाइम, कर या कटौतियाँ शामिल नहीं हैं।"
           }
         },
         "zh-Hans": {
@@ -13036,7 +13036,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यसले साइन इन खाता स्थायी रूपमा मेटाउँछ। उपकरण वा iCloud का शिफ्ट विवरण अलग रहन्छन्।"
+            "value": "आपका साइन इन खाता हमेशा के लिए हट जाएगा। डिवाइस या iCloud में सहेजे गए शिफ़्ट रिकॉर्ड अलग रखे जाते हैं।"
           }
         },
         "zh-Hans": {
@@ -13107,7 +13107,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यो दर यस शिफ्टमा मात्र लागू हुन्छ।"
+            "value": "यह दर सिर्फ़ इस शिफ़्ट पर लागू है।"
           }
         },
         "zh-Hans": {
@@ -13178,7 +13178,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यो दर शिफ्टसँगै सुरक्षित हुन्छ। उही नामका नयाँ शिफ्टमा पछिल्लो शिफ्टको दर लाग्छ। खाली छोडे डिफ़ॉल्ट दर लाग्छ।"
+            "value": "यह दर शिफ़्ट के साथ सहेजी जाती है। इसी नाम की नई शिफ़्ट में पिछली दर सुझाई जाती है। डिफ़ॉल्ट दर के लिए खाली छोड़ें।"
           }
         },
         "zh-Hans": {
@@ -13249,7 +13249,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यो दर आफ्नै दर नभएका शिफ्टमा लाग्छ। सुरक्षित दर बदलिँदैनन्। अनुमानमा अतिरिक्त समय, कर र कटौती समावेश छैनन्।"
+            "value": "अपनी दर के बिना शिफ़्ट पर यह दर लागू होती है। सहेजी दरें नहीं बदलेंगी। अनुमान में ओवरटाइम, कर और कटौतियाँ शामिल नहीं हैं।"
           }
         },
         "zh-Hans": {
@@ -13320,7 +13320,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यो साइन इन प्रदायकलाई यहाँ फेरि प्रमाणीकरण गर्न सकिँदैन।"
+            "value": "इस साइन इन प्रदाता से यहाँ दोबारा सत्यापन नहीं हो सकता।"
           }
         },
         "zh-Hans": {
@@ -13391,7 +13391,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यो हप्ता"
+            "value": "इस सप्ताह"
           }
         },
         "zh-Hans": {
@@ -13462,7 +13462,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सम्म"
+            "value": "तक"
           }
         },
         "zh-Hans": {
@@ -13533,7 +13533,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अन्त्य सुरु मितिपछि वा सोही दिन हुनुपर्छ।"
+            "value": "अंतिम तिथि आरंभ तिथि के समान या उसके बाद होनी चाहिए।"
           }
         },
         "zh-Hans": {
@@ -13675,7 +13675,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "दुई हप्ता"
+            "value": "दो सप्ताह"
           }
         },
         "zh-Hans": {
@@ -13746,7 +13746,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Google साइन इन खोल्न सकिएन। फेरि प्रयास गर्नुहोस्।"
+            "value": "Google साइन इन नहीं खुल सका। फिर कोशिश करें।"
           }
         },
         "zh-Hans": {
@@ -13817,7 +13817,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple साइन इन सुरक्षित रूपमा सुरु गर्न सकिएन। फेरि प्रयास गर्नुहोस्।"
+            "value": "Apple साइन इन सुरक्षित रूप से शुरू नहीं हो सका। फिर कोशिश करें।"
           }
         },
         "zh-Hans": {
@@ -13888,7 +13888,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "भुक्तानी अवधि योजना र घण्टा रिपोर्टका उपकरण खोल्नुहोस्।"
+            "value": "वेतन अवधि की योजना और काम के घंटों की रिपोर्ट के टूल अनलॉक करें।"
           }
         },
         "zh-Hans": {
@@ -14030,7 +14030,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "बेतलबी विश्राम"
+            "value": "बिना वेतन के विराम"
           }
         },
         "zh-Hans": {
@@ -14172,7 +14172,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "पूर्वनिर्धारित प्रयोग गर्नुहोस्"
+            "value": "डिफ़ॉल्ट दर लें"
           }
         },
         "zh-Hans": {
@@ -14243,7 +14243,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अघिल्लो शिफ्ट प्रयोग गर्नुहोस्"
+            "value": "पिछली शिफ़्ट लें"
           }
         },
         "zh-Hans": {
@@ -14314,7 +14314,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अर्को पटक स्थानीय भण्डारण प्रयोग गर्नुहोस्"
+            "value": "अगली बार स्थानीय संग्रह इस्तेमाल करें"
           }
         },
         "zh-Hans": {
@@ -14385,7 +14385,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "एउटा कार्य हप्ता प्रयोग गर्नुहोस्। ४० घण्टापछिको दर १.५ गुणा हुन्छ।"
+            "value": "एक नियोक्ता का एक कार्य सप्ताह लें। ४० घंटों से अधिक समय का अनुमान आपकी दर के १.५ गुने पर है।"
           }
         },
         "zh-Hans": {
@@ -14456,7 +14456,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "ड्यासबोर्डको $%@/घण्टा पूर्वनिर्धारित दर प्रयोग हुन्छ।"
+            "value": "डैशबोर्ड की $%@ प्रति घंटे की डिफ़ॉल्ट दर लागू होगी।"
           }
         },
         "zh-Hans": {
@@ -14527,7 +14527,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "प्रमाणीकरण इमेल पठाइयो।"
+            "value": "सत्यापन ईमेल भेज दिया गया।"
           }
         },
         "zh-Hans": {
@@ -14811,7 +14811,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "साप्ताहिक अतिरिक्त समय"
+            "value": "साप्ताहिक ओवरटाइम"
           }
         },
         "zh-Hans": {
@@ -14882,7 +14882,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "साप्ताहिक अतिरिक्त समयसहित"
+            "value": "साप्ताहिक ओवरटाइम सहित"
           }
         },
         "zh-Hans": {
@@ -14953,7 +14953,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "हिजो"
+            "value": "कल"
           }
         },
         "zh-Hans": {
@@ -15024,7 +15024,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "खाताबिना पनि शिफ्ट राख्न सकिन्छ। एप र iCloud का खाता अलग हुन्।"
+            "value": "आप बिना खाते के भी शिफ़्ट दर्ज कर सकते हैं। ऐप और iCloud के साइन इन खाते अलग हैं।"
           }
         },
         "zh-Hans": {
@@ -15166,7 +15166,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "तपाईंको विवरण यहीं छ। फेरि सुरक्षित गर्नुहोस्।"
+            "value": "आपकी जानकारी अभी भी यहाँ है। फिर से सहेजने की कोशिश करें।"
           }
         },
         "zh-Hans": {
@@ -15237,7 +15237,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "तपाईंको iCloud खाता उपलब्ध छ।"
+            "value": "आपका iCloud खाता उपलब्ध है।"
           }
         },
         "zh-Hans": {
@@ -15308,7 +15308,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यस उपकरणमा iCloud पहुँच सीमित छ।"
+            "value": "इस डिवाइस पर iCloud का उपयोग सीमित है।"
           }
         },
         "zh-Hans": {
@@ -15379,7 +15379,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud अस्थायी रूपमा उपलब्ध छैन। पछि प्रयास गर्नुहोस्।"
+            "value": "iCloud कुछ समय के लिए उपलब्ध नहीं है। बाद में फिर कोशिश करें।"
           }
         },
         "zh-Hans": {
@@ -15521,7 +15521,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यस संस्करणमा iCloud सेटअप आवश्यक छ।"
+            "value": "इस संस्करण में iCloud सिंक के लिए डेवलपर सेटअप ज़रूरी है।"
           }
         },
         "zh-Hans": {
@@ -15592,7 +15592,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud ले एप खाताभन्दा अलग यस उपकरणको Apple खाता प्रयोग गर्छ। फेरि खोल्दा परिवर्तन लागू हुन्छ।"
+            "value": "iCloud इस डिवाइस के Apple खाते का उपयोग करता है, जो ऐप खाते से अलग है। ऐप दोबारा खोलने पर बदलाव लागू होंगे।"
           }
         },
         "zh-Hans": {
@@ -15617,6 +15617,2420 @@
           "stringUnit": {
             "state": "translated",
             "value": "iCloud ले एप खाताभन्दा अलग यस उपकरणको Apple खाता प्रयोग गर्छ। फेरि खोल्दा परिवर्तन लागू हुन्छ।"
+          }
+        }
+      }
+    },
+    "%@ estimated before taxes": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimación antes de impuestos: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimation avant impôts : %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimativa antes dos impostos: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschätzt vor Steuern: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "До налогов примерно %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التقدير قبل الضرائب %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कर से पहले अनुमानित %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "预计税前收入 %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "税引前の見込額 %@"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "কর কাটার আগে আনুমানিক %@"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "करअघिको अनुमानित रकम %@"
+          }
+        }
+      }
+    },
+    "%@ unpaid break": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descanso sin pago de %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause non payée de %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intervalo não remunerado de %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ unbezahlte Pause"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неоплачиваемый перерыв %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استراحة غير مدفوعة %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ का अवैतनिक विराम"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无薪休息 %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無給休憩 %@"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ অবৈতনিক বিরতি"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ बेतलबी विश्राम"
+          }
+        }
+      }
+    },
+    "%@/hr · %@ est.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/h · aprox. %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/h · env. %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/h · aprox. %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/Std. · ca. %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/ч · ≈ %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/س · تقديريًا %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/घं॰ · अनुमानित %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/小时 · 预计 %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/時 · 見込額 %@"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/ঘণ্টা · আনুমানিক %@"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/घण्टा · अनुमानित %@"
+          }
+        }
+      }
+    },
+    "/ hr": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/ h"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/ h"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/ h"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/ Std."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/ ч"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/ س"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/ घं॰"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/ 小时"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/ 時"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/ ঘণ্টা"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/ घण्टा"
+          }
+        }
+      }
+    },
+    "Choose an end at least one minute after the start. For overnight shifts, select the next date.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un fin al menos un minuto después del inicio. Si cruza medianoche, elige el día siguiente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez une fin au moins une minute après le début. Pour la nuit, sélectionnez le lendemain."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha um fim pelo menos um minuto após o início. Se passar da meia-noite, selecione o dia seguinte."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Ende muss mindestens eine Minute nach dem Start liegen. Wähle bei Nachtschichten den Folgetag."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Конец смены должен быть хотя бы на минуту позже начала. Для ночной смены выберите следующий день."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر نهاية بعد دقيقة على الأقل من البدء. للورديات الليلية اختر اليوم التالي."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "समाप्ति कम से कम एक मिनट बाद चुनें। रात की शिफ़्ट के लिए अगला दिन चुनें।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "结束时间必须比开始时间晚至少一分钟。跨夜班次请选择次日。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開始から 1 分以上後の終了時刻を選択してください。日をまたぐ場合は翌日を選びます。"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শুরুর অন্তত এক মিনিট পরে শেষ সময় বাছুন। রাত পেরোলে পরদিন বাছুন।"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुरुभन्दा कम्तीमा एक मिनेटपछि अन्त्य समय छान्नुहोस्। रात काट्ने शिफ्टका लागि अर्को दिन छान्नुहोस्।"
+          }
+        }
+      }
+    },
+    "Clear": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effacer"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limpar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Löschen"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очистить"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسح"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साफ़ करें"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリア"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মুছুন"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मेटाउनुहोस्"
+          }
+        }
+      }
+    },
+    "Clear shift rate": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar tarifa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effacer le taux"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limpar valor da hora"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stundensatz löschen"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очистить ставку"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسح أجر الوردية"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शिफ़्ट की दर हटाएँ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除班次时薪"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "時給をクリア"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শিফটের হার মুছুন"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शिफ्टको दर मेटाउनुहोस्"
+          }
+        }
+      }
+    },
+    "Copy the previous name, rate, times and break to the selected day": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia el nombre, la tarifa, el horario y el descanso anteriores al día seleccionado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie le nom, le taux, les horaires et la pause précédents au jour choisi"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia nome, taxa, horários e intervalo anteriores para o dia selecionado"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übernimmt Namen, Satz, Zeiten und Pause für den gewählten Tag"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копирует название, ставку, время и перерыв на выбранный день"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ينسخ الاسم والأجر والأوقات والاستراحة السابقة لليوم المختار"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चुने दिन में पिछला नाम, दर, समय और विराम कॉपी करें"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将上次的名称、时薪、时间和休息复制到所选日期"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前回の名前、時給、時間、休憩を選択日にコピーします"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "নির্বাচিত দিনে আগের নাম, হার, সময় ও বিরতি কপি করে"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "छानिएको दिनमा अघिल्लो नाम, दर, समय र विश्राम सार्छ"
+          }
+        }
+      }
+    },
+    "Couldn’t Open Shift Log": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo abrir el registro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouverture du journal impossible"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível abrir o registro"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schichtprotokoll konnte nicht geöffnet werden"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось открыть журнал смен"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر فتح سجل الورديات"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शिफ़्ट लॉग नहीं खुल सका"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法打开班次记录"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シフト記録を開けません"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শিফটের নথি খোলা যায়নি"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शिफ्ट अभिलेख खोल्न सकिएन"
+          }
+        }
+      }
+    },
+    "Couldn’t delete account": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo eliminar la cuenta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suppression du compte impossible"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível excluir a conta"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account konnte nicht gelöscht werden"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось удалить учётную запись"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر حذف الحساب"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खाता नहीं हट सका"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法删除账户"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アカウントを削除できません"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "অ্যাকাউন্ট মোছা যায়নি"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खाता मेटाउन सकिएन"
+          }
+        }
+      }
+    },
+    "Couldn’t delete the shift": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo eliminar el turno"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suppression du service impossible"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível excluir o turno"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schicht konnte nicht gelöscht werden"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось удалить смену"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر حذف الوردية"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शिफ़्ट नहीं हट सकी"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法删除班次"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シフトを削除できません"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শিফট মোছা যায়নি"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शिफ्ट मेटाउन सकिएन"
+          }
+        }
+      }
+    },
+    "Couldn’t export the CSV": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo exportar el CSV"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export CSV impossible"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível exportar o CSV"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV-Export fehlgeschlagen"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось экспортировать CSV"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر تصدير CSV"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV निर्यात नहीं हुआ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法导出 CSV"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV を書き出せません"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV রপ্তানি করা যায়নি"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV निर्यात गर्न सकिएन"
+          }
+        }
+      }
+    },
+    "Couldn’t restore purchases. Please try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron restaurar las compras. Inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restauration des achats impossible. Réessayez."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível restaurar as compras. Tente novamente."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käufe konnten nicht wiederhergestellt werden. Versuche es erneut."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось восстановить покупки. Повторите попытку."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذرت استعادة المشتريات. حاول مجددًا."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खरीद बहाल नहीं हुई। फिर कोशिश करें।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法恢复购买项目，请重试。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入を復元できません。もう一度お試しください。"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "কেনাকাটা পুনরুদ্ধার হয়নি। আবার চেষ্টা করুন।"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खरिद पुनर्स्थापना भएन। फेरि प्रयास गर्नुहोस्।"
+          }
+        }
+      }
+    },
+    "Couldn’t save the shift": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo guardar el turno"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrement du service impossible"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível salvar o turno"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schicht konnte nicht gespeichert werden"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось сохранить смену"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر حفظ الوردية"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शिफ़्ट नहीं सहेजी गई"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法存储班次"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シフトを保存できません"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শিফট সেভ করা যায়নি"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शिफ्ट सुरक्षित गर्न सकिएन"
+          }
+        }
+      }
+    },
+    "Default %@/hr": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base %@/h"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base %@/h"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Padrão %@/h"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard %@/Std."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Базовая %@/ч"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الافتراضي %@/س"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डिफ़ॉल्ट %@/घं॰"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "默认 %@/小时"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "標準 %@/時"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ডিফল্ট %@/ঘণ্টা"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूर्वनिर्धारित %@/घण्टा"
+          }
+        }
+      }
+    },
+    "Delete this shift?": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar este turno?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer ce service ?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excluir este turno?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schicht löschen?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить эту смену?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف هذه الوردية؟"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह शिफ़्ट हटाएँ?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除此班次？"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このシフトを削除しますか？"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এই শিফট মুছবেন?"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यो शिफ्ट मेटाउने?"
+          }
+        }
+      }
+    },
+    "End date": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fecha de fin"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date de fin"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data de término"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enddatum"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дата окончания"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تاريخ الانتهاء"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "समाप्ति तिथि"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "结束日期"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "終了日"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শেষের তারিখ"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अन्त्य मिति"
+          }
+        }
+      }
+    },
+    "End time": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora de fin"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heure de fin"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora de término"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endzeit"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Время окончания"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وقت الانتهاء"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "समाप्ति समय"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "结束时间"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "終了時刻"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শেষের সময়"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अन्त्य समय"
+          }
+        }
+      }
+    },
+    "Ends %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termina el %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fin le %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termina em %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endet am %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Окончание %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنتهي في %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "समाप्ति %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "结束于 %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "終了日 %@"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শেষ %@"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "समाप्ति %@"
+          }
+        }
+      }
+    },
+    "Enter a whole number of unpaid minutes between zero and the length of the shift.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce minutos enteros de descanso sin pago, entre cero y la duración del turno."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indiquez un nombre entier de minutes non payées entre zéro et la durée du service."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informe minutos inteiros não remunerados entre zero e a duração do turno."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib ganze unbezahlte Minuten zwischen null und der Schichtdauer ein."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Введите целое число неоплачиваемых минут от нуля до длительности смены."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل عدد دقائق غير مدفوعة صحيحًا من صفر إلى مدة الوردية."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शून्य से शिफ़्ट की अवधि तक बिना वेतन के पूरे मिनट दर्ज करें।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入从零到班次总时长之间的整数分钟作为无薪休息时间。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無給休憩は 0 分からシフトの長さまでの整数で入力してください。"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শূন্য থেকে শিফটের দৈর্ঘ্যের মধ্যে পূর্ণ মিনিটে অবৈতনিক বিরতি লিখুন।"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शून्यदेखि शिफ्टको अवधिसम्म बेतलबी विश्रामका पूरा मिनेट राख्नुहोस्।"
+          }
+        }
+      }
+    },
+    "Enter no more than 168 hours from one workweek.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce un máximo de 168 horas de una semana laboral."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez au maximum 168 heures pour une semaine de travail."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insira até 168 horas de uma semana de trabalho."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib höchstens 168 Stunden pro Arbeitswoche ein."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Введите не более 168 часов за рабочую неделю."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل ما لا يزيد عن ١٦٨ ساعة لأسبوع عمل واحد."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक कार्य सप्ताह के लिए अधिकतम १६८ घंटे दर्ज करें।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每个工作周最多输入 168 小时。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 週間の労働時間は 168 時間以内で入力してください。"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এক কর্মসপ্তাহে সর্বোচ্চ ১৬৮ ঘণ্টা লিখুন।"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक कार्यसप्ताहका लागि बढीमा १६८ घण्टा राख्नुहोस्।"
+          }
+        }
+      }
+    },
+    "Opens a scrolling wheel": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre el selector de rueda"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvre la roue de sélection"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre o seletor de rolagem"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnet das Auswahlrad"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открывает колесо выбора"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يفتح عجلة الاختيار"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चयन चक्र खोलता है"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开滚轮选择器"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択ホイールを開きます"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "নির্বাচনের চাকা খোলে"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "छनोट चक्र खोल्छ"
+          }
+        }
+      }
+    },
+    "Purchase received. Try Restore Purchases to refresh access.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compra recibida. Restaura las compras para actualizar el acceso."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achat reçu. Restaurez les achats pour actualiser l’accès."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compra recebida. Restaure as compras para atualizar o acesso."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kauf erhalten. Stelle die Käufe wieder her, um den Zugriff zu aktualisieren."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Покупка получена. Восстановите покупки для обновления доступа."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم استلام الشراء. استعد المشتريات لتحديث الوصول."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खरीद मिल गई। पहुँच के लिए खरीद बहाल करें।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已收到购买信息，请恢复购买项目以更新权限。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入を受け付けました。購入を復元してアクセスを更新してください。"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "কেনাকাটা গৃহীত। অ্যাক্সেস পেতে কেনাকাটা পুনরুদ্ধার করুন।"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खरिद प्राप्त भयो। पहुँचका लागि खरिद पुनर्स्थापना गर्नुहोस्।"
+          }
+        }
+      }
+    },
+    "Save shifts and totals for the selected period": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda turnos y totales del período seleccionado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistre les services et totaux de la période choisie"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva turnos e totais do período selecionado"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichert Schichten und Summen des Zeitraums"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохраняет смены и итоги за период"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحفظ الورديات والإجماليات للفترة المختارة"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चुनी अवधि की शिफ़्ट और कुल सहेजें"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存所选期间的班次和总计"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択期間のシフトと合計を保存します"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "নির্বাচিত সময়ের শিফট ও মোট সেভ করে"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चयनित अवधिका शिफ्ट र जम्मा सुरक्षित गर्छ"
+          }
+        }
+      }
+    },
+    "Start date": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fecha de inicio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date de début"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data de início"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Startdatum"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дата начала"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تاريخ البدء"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आरंभ तिथि"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始日期"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開始日"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শুরুর তারিখ"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुरु मिति"
+          }
+        }
+      }
+    },
+    "Start time": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora de inicio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heure de début"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora de início"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Startzeit"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Время начала"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وقت البدء"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आरंभ समय"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始时间"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開始時刻"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শুরুর সময়"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुरु समय"
+          }
+        }
+      }
+    },
+    "The purchase couldn’t be completed. Please try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo completar la compra. Inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achat impossible. Réessayez."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível concluir a compra. Tente novamente."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kauf fehlgeschlagen. Versuche es erneut."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось завершить покупку. Повторите попытку."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر إكمال الشراء. حاول مجددًا."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खरीद पूरी नहीं हुई। फिर कोशिश करें।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "购买未完成，请重试。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入を完了できません。もう一度お試しください。"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "কেনাকাটা সম্পন্ন হয়নি। আবার চেষ্টা করুন।"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खरिद पूरा भएन। फेरि प्रयास गर्नुहोस्।"
+          }
+        }
+      }
+    },
+    "The purchase couldn’t be verified. Try Restore Purchases.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se verificó la compra. Prueba Restaurar compras."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achat non vérifié. Essayez Restaurer les achats."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compra não verificada. Tente Restaurar compras."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kauf nicht bestätigt. Versuche „Käufe wiederherstellen“."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Покупка не подтверждена. Попробуйте восстановить покупки."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر التحقق من الشراء. جرّب استعادة المشتريات."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खरीद सत्यापित नहीं हुई। खरीद बहाल करें।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法验证购买，请尝试恢复购买项目。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入を確認できません。購入を復元してください。"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "কেনাকাটা যাচাই হয়নি। কেনাকাটা পুনরুদ্ধার করুন।"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खरिद प्रमाणित भएन। खरिद पुनर्स्थापना गर्नुहोस्।"
+          }
+        }
+      }
+    },
+    "Unpaid break in minutes": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descanso sin pago en minutos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause non payée en minutes"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intervalo não remunerado em minutos"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbezahlte Pause in Minuten"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неоплачиваемый перерыв в минутах"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاستراحة غير المدفوعة بالدقائق"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिना वेतन का विराम मिनटों में"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无薪休息分钟数"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無給休憩の分数"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মিনিটে অবৈতনিক বিরতি"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बेतलबी विश्राम मिनेटमा"
+          }
+        }
+      }
+    },
+    "Use paid hours after breaks. This estimate excludes daily overtime, other premiums, taxes and deductions. Your saved shifts and rate stay the same.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa las horas pagadas tras los descansos. No se incluyen horas extra diarias, primas, impuestos ni deducciones. Los turnos y la tarifa guardados no cambian."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisez les heures payées hors pauses. Les heures supplémentaires journalières, primes, impôts et retenues sont exclus. Les services et le taux enregistrés restent inchangés."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use as horas pagas após os intervalos. Não inclui horas extras diárias, adicionais, impostos nem descontos. Turnos e valor salvos não mudam."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwende bezahlte Stunden ohne Pausen. Tägliche Überstunden, Zuschläge, Steuern und Abzüge sind nicht enthalten. Gespeicherte Schichten und Satz bleiben unverändert."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Укажите часы за вычетом перерывов. Не учитываются дневные сверхурочные, надбавки, налоги и удержания. Смены и ставка не изменятся."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدم الساعات المدفوعة بعد خصم الاستراحات. لا يشمل التقدير العمل الإضافي اليومي أو العلاوات أو الضرائب أو الخصومات. لن تتغير الورديات والأجور المحفوظة."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विराम घटाकर भुगतान वाले घंटे लें। दैनिक ओवरटाइम, भत्ते, कर और कटौतियाँ शामिल नहीं हैं। सहेजी शिफ़्ट और दर नहीं बदलेंगी।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请使用扣除休息后的计薪工时。估算不含每日加班费、其他津贴、税费及扣款。已存班次和时薪不变。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "休憩を除いた有給時間を使用します。日ごとの残業、その他の手当、税金、控除は含みません。保存済みのシフトと時給は変わりません。"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "বিরতি বাদে বেতনযোগ্য ঘণ্টা দিন। দৈনিক ওভারটাইম, ভাতা, কর ও কর্তন অন্তর্ভুক্ত নয়। সেভ করা শিফট ও হার বদলাবে না।"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विश्राम घटाएर तलब पाउने घण्टा राख्नुहोस्। दैनिक ओभरटाइम, अन्य भत्ता, कर र कटौती समावेश छैनन्। सुरक्षित शिफ्ट र दर बदलिँदैनन्।"
+          }
+        }
+      }
+    },
+    "Your purchase is awaiting approval.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu compra espera aprobación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre achat est en attente d’approbation."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua compra aguarda aprovação."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Kauf wartet auf Genehmigung."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Покупка ожидает одобрения."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طلب الشراء بانتظار الموافقة."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खरीद स्वीकृति की प्रतीक्षा में है।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "购买正在等待批准。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入は承認待ちです。"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "কেনাকাটা অনুমোদনের অপেক্ষায়।"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खरिद स्वीकृतिको पर्खाइमा छ।"
+          }
+        }
+      }
+    },
+    "e.g. 23.50": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "p. ej., 23,50"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ex. 23,50"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ex.: 23,50"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "z. B. 23,50"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "напр. 23,50"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مثل ٢٣٫٥٠"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जैसे २३.५०"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "例如 23.50"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "例：23.50"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "যেমন ২৩.৫০"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जस्तै २३.५०"
+          }
+        }
+      }
+    },
+    "e.g. 37.5": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "p. ej., 37,5"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ex. 37,5"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ex.: 37,5"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "z. B. 37,5"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "напр. 37,5"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مثل ٣٧٫٥"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जैसे ३७.५"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "例如 37.5"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "例：37.5"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "যেমন ৩৭.৫"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जस्तै ३७.५"
+          }
+        }
+      }
+    },
+    "min": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "min"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "min"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "min"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Min."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "мин"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "د"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मि॰"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分钟"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মিনিট"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मि."
           }
         }
       }

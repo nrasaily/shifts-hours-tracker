@@ -122,7 +122,7 @@ struct RateSettings: View {
                     TextField("e.g. 23.50", text: $draft)
                         .keyboardType(.decimalPad).focused($editing)
                         .font(.title2.weight(.semibold).monospacedDigit())
-                        .accessibilityLabel("Hourly rate in US dollars")
+                        .accessibilityLabel("Hourly rate (USD)")
                         .inputSurface(focused: editing)
                     if invalid {
                         Text("Enter a rate such as 23.50 with up to two decimal places.").foregroundStyle(.red)

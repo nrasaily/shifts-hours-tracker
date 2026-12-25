@@ -119,3 +119,22 @@ precondition(ShiftRateRules.total([(480, 2000), (60, nil)], fallback: 2300) == 1
 precondition(ShiftRateRules.total([(60, nil)], fallback: nil) == nil)
 precondition(ShiftRateRules.total([(1, 2000), (1, 2000)], fallback: nil) == Decimal(string: "0.66"))
 print("PASS: custom shift rates, defaults, mixed totals and per-shift rounding.")
+
+precondition(ShiftRateRules.cents(from: "٢٣٫٥٠") == 2350)
+precondition(ShiftRateRules.cents(from: "२१.७५") == 2175)
+precondition(ShiftRateRules.cents(from: "২৫,৫০") == 2550)
+precondition(ShiftRateRules.cents(from: "١٬٢٣٤") == nil)
+precondition(ShiftRateRules.cents(from: "٢٣٫٢٫٥") == nil)
+precondition(ShiftRateRules.cents(from: "½") == nil)
+precondition(Int(ShiftCalculator.numericInput("३०")) == 30)
+precondition(QuickPayCalculator.weeklyOvertime(hoursText: "٤٢٫٥", rateText: "٢٠")?.totalPay == 875)
+print("PASS: localized rate, break and overtime input and invalid separators.")
+
+for identifier in ["en_US", "es_ES", "fr_FR", "pt_BR", "de_DE", "ru_RU", "ar_EG", "hi_IN", "zh_Hans_CN", "ja_JP", "bn_BD", "ne_NP"] {
+    let locale = Locale(identifier: identifier)
+    for cents in [0, 5, 2125, 1234567, 999999999] {
+        let value = ShiftRateRules.inputText(from: cents, locale: locale)
+        precondition(ShiftRateRules.cents(from: value) == cents, identifier)
+    }
+}
+print("PASS: hourly rate round trips in all 12 supported locales.")

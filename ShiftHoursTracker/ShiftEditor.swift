@@ -36,16 +36,16 @@ struct ShiftEditor: View {
             (name: $0.shiftName, cents: $0.hourlyRateCents, date: $0.rateUpdatedAt ?? $0.start)
         })
         let initialRate = shift?.hourlyRateCents ?? defaultCents
-        _shiftRateText = State(initialValue: initialRate.map(ShiftRateRules.text(from:)) ?? "")
+        _shiftRateText = State(initialValue: initialRate.map { ShiftRateRules.inputText(from: $0) } ?? "")
         let now = Date.now
         let minute = Calendar.current.dateInterval(of: .minute, for: now)?.start ?? now
         _start = State(initialValue: shift?.start ?? minute)
         _end = State(initialValue: shift?.end ?? minute)
-        _breakText = State(initialValue: shift.map { String($0.unpaidBreak) } ?? "0")
+        _breakText = State(initialValue: shift.map { $0.unpaidBreak.formatted(.number.grouping(.never)) } ?? 0.formatted())
     }
 
     private var unpaidBreak: Int? {
-        Int(breakText.trimmingCharacters(in: .whitespacesAndNewlines))
+        Int(ShiftCalculator.numericInput(breakText))
     }
 
     private var preview: Result<Int, Error> {
@@ -78,7 +78,7 @@ struct ShiftEditor: View {
         } else {
             cents = history.suggestedCents(for: value, fallback: defaultCents)
         }
-        shiftRateText = cents.map(ShiftRateRules.text(from:)) ?? ""
+        shiftRateText = cents.map { ShiftRateRules.inputText(from: $0) } ?? ""
     }
 
     private var canSave: Bool {
@@ -151,11 +151,11 @@ struct ShiftEditor: View {
                     }
                     adaptiveLayout {
                         ForEach([0, 15, 30, 60], id: \.self) { minutes in
-                            choice(minutes == 0 ? "None" : "\(minutes)", selected: unpaidBreak == minutes) {
+                            choice(minutes == 0 ? "None" : minutes.formatted(), selected: unpaidBreak == minutes) {
                                 enteringBreak = false
-                                breakText = String(minutes)
+                                breakText = minutes.formatted()
                             }
-                            .accessibilityLabel("\(minutes) minutes")
+                            .accessibilityLabel(TrackerDuration.spoken(minutes))
                         }
                     }
                 }
@@ -233,7 +233,7 @@ struct ShiftEditor: View {
                     }
                     .buttonStyle(PressStyle())
                     .accessibilityLabel("Choose shift name")
-                    .accessibilityValue(savedShiftName ?? "None")
+                    .accessibilityValue(savedShiftName.map(ShiftNameLabels.text) ?? Text("None"))
                     .accessibilityHint("Opens a scrolling wheel")
                 }
                 .inputSurface(focused: enteringName)
@@ -265,7 +265,7 @@ struct ShiftEditor: View {
     private var rateHint: String {
         guard let cents = effectiveRate else { return "No rate set. You can still save hours." }
         if shiftRateText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return String(format: NSLocalizedString("Uses the dashboard default of $%@/hr.", comment: "Default hourly rate"), ShiftRateRules.text(from: cents))
+            return String(format: NSLocalizedString("Uses the dashboard default of $%@/hr.", comment: "Default hourly rate"), ShiftRateRules.inputText(from: cents))
         }
         if let shift, savedShiftName == shift.shiftName, shift.hourlyRateCents == cents {
             return "Saved with this shift. Other shifts won’t change."
@@ -285,7 +285,8 @@ struct ShiftEditor: View {
                     .accessibilityLabel(TrackerDuration.paid(minutes, spoken: true))
                 if rateIsValid, let cents = effectiveRate {
                     let pay = ShiftRateRules.pay(minutes: minutes, cents: cents)
-                    Text("\(pay, format: .currency(code: "USD")) estimated before taxes")
+                    let amount = pay.formatted(.currency(code: "USD"))
+                    Text("\(amount) estimated before taxes")
                         .font(.subheadline.weight(.medium))
                 }
             case .failure(let error):
@@ -316,8 +317,8 @@ struct ShiftEditor: View {
 
     private func dateTimePicker(_ title: String, selection: Binding<Date>) -> some View {
         let label = Text(LocalizedStringKey(title)).font(.subheadline.weight(.semibold)).accessibilityHidden(true)
-        let date = DatePicker("\(title) date", selection: selection, displayedComponents: .date).labelsHidden()
-        let time = DatePicker("\(title) time", selection: selection, displayedComponents: .hourAndMinute).labelsHidden()
+        let date = DatePicker(LocalizedStringKey(title == "Start" ? "Start date" : "End date"), selection: selection, displayedComponents: .date).labelsHidden()
+        let time = DatePicker(LocalizedStringKey(title == "Start" ? "Start time" : "End time"), selection: selection, displayedComponents: .hourAndMinute).labelsHidden()
         return ViewThatFits(in: .horizontal) {
             HStack { label.fixedSize(); Spacer(); date.fixedSize(); time.fixedSize() }
             VStack(alignment: .leading, spacing: 8) {
@@ -335,9 +336,9 @@ struct ShiftEditor: View {
     private func copyTimes(from source: Shift) {
         enteringBreak = false
         guard setDates(from: source.start, to: source.end, on: start) else { return }
-        breakText = String(source.unpaidBreak)
+        breakText = source.unpaidBreak.formatted(.number.grouping(.never))
         name = source.shiftName ?? ""
-        shiftRateText = (source.hourlyRateCents ?? defaultCents).map(ShiftRateRules.text(from:)) ?? ""
+        shiftRateText = (source.hourlyRateCents ?? defaultCents).map { ShiftRateRules.inputText(from: $0) } ?? ""
     }
 
     @discardableResult
@@ -401,7 +402,7 @@ struct ShiftEditor: View {
         enteringBreak = false
         start = first
         end = last
-        breakText = "30"
+        breakText = 30.formatted()
     }
     #endif
 }

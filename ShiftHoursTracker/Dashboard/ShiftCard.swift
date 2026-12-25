@@ -34,14 +34,16 @@ struct ShiftCard: View {
                 Text("\(shift.start, style: .time) – \(shift.end, style: .time)")
                     .font(.subheadline).monospacedDigit().foregroundStyle(TrackerTheme.muted)
                 if !calendar.isDate(shift.start, inSameDayAs: shift.end) {
-                    Label("Ends \(shift.end, format: .dateTime.month(.abbreviated).day().year())",
+                    let end = shift.end.formatted(.dateTime.month(.abbreviated).day().year())
+                    Label("Ends \(end)",
                           systemImage: "moon.stars")
                         .font(.footnote).foregroundStyle(TrackerTheme.accent)
                 }
                 if let cents = ShiftRateRules.effectiveCents(stored: shift.hourlyRateCents, fallback: defaultCents) {
                     let amount = ShiftRateRules.pay(minutes: shift.paidMinutes, cents: cents)
-                    let rate = Decimal(cents) / 100
-                    Text("\(rate, format: .currency(code: "USD"))/hr · \(amount, format: .currency(code: "USD")) est.")
+                    let rate = (Decimal(cents) / 100).formatted(.currency(code: "USD"))
+                    let estimate = amount.formatted(.currency(code: "USD"))
+                    Text("\(rate)/hr · \(estimate) est.")
                         .font(.footnote.weight(.semibold)).monospacedDigit()
                         .foregroundStyle(TrackerTheme.accent)
                 } else if shift.paidMinutes > 0 {
@@ -52,7 +54,7 @@ struct ShiftCard: View {
                     if shift.unpaidBreak == 0 {
                         Text("No unpaid break")
                     } else {
-                        Text("\(shift.unpaidBreak) min unpaid break")
+                        Text("\(TrackerDuration.compact(shift.unpaidBreak)) unpaid break")
                     }
                 }
                 .font(.footnote).foregroundStyle(TrackerTheme.muted)
@@ -61,7 +63,7 @@ struct ShiftCard: View {
         }
         .panel(padding: 16)
         .accessibilityElement(children: .combine)
-        .accessibilityHint("Edit shift")
+        .accessibilityHint("Edit Shift")
     }
 
     private var title: some View {

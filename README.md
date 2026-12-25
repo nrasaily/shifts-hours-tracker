@@ -38,6 +38,19 @@ swiftc ShiftHoursTracker/ShiftCalculator.swift ShiftHoursTracker/Shift.swift Shi
 /tmp/shift-store-checks
 ```
 
+For reminder scheduling, account wiring and localization checks, run these commands. The reminder checks use fixed sample dates without requesting notification permission or scheduling alerts.
+
+```sh
+swiftc ShiftHoursTracker/Reminders/LocalShiftReminder.swift Checks/Reminders/main.swift -o /tmp/shift-reminder-checks
+/tmp/shift-reminder-checks
+python3 Checks/check_account_configuration.py
+python3 Checks/check_subscription_configuration.py
+python3 Checks/check_arabic_layout.py
+python3 Checks/check_localizations.py
+```
+
+Pass the path to a built `ShiftHoursTracker.app` as an optional argument to `Checks/check_localizations.py` to verify all 12 compiled language resources against the catalog. The Foundation checks also test localized digits and decimal separators. CSV rates and pay retain two decimal places with a period.
+
 ### Simulator checks with sample data
 
 1. Set a rate of $20. Open **Add Shift** and choose **Load overnight example** in Debug. Expect 7h 30m and $150 before taxes. Save and select Dec 10–11, 2026 under Custom dates.

@@ -6,14 +6,30 @@ enum ShiftInputError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidTime:
-            return "Choose an end at least one minute after the start. For overnight shifts, select the next date."
+            return NSLocalizedString("Choose an end at least one minute after the start. For overnight shifts, select the next date.", comment: "Invalid shift duration")
         case .invalidBreak:
-            return "Enter a whole number of unpaid minutes between zero and the length of the shift."
+            return NSLocalizedString("Enter a whole number of unpaid minutes between zero and the length of the shift.", comment: "Invalid break")
         }
     }
 }
 
 enum ShiftCalculator {
+    // Accept decimal digits from local keyboards without accepting grouping,
+    // scientific notation or currency symbols in an amount.
+    static func numericInput(_ text: String) -> String {
+        var result = ""
+        for scalar in text.trimmingCharacters(in: .whitespacesAndNewlines).unicodeScalars {
+            if scalar == "," || scalar == "٫" {
+                result.append(".")
+            } else if scalar.properties.numericType == .decimal, let digit = scalar.properties.numericValue {
+                result += String(Int(digit))
+            } else {
+                result.unicodeScalars.append(scalar)
+            }
+        }
+        return result
+    }
+
     static func paidMinutes(start: Date, end: Date, unpaidBreak: Int) throws -> Int {
         let elapsed = end.timeIntervalSince(start)
         guard elapsed >= 60 else { throw ShiftInputError.invalidTime }
@@ -23,8 +39,7 @@ enum ShiftCalculator {
     }
 
     static func hourlyRate(from text: String) -> Decimal? {
-        let normalized = text.trimmingCharacters(in: .whitespacesAndNewlines)
-            .replacingOccurrences(of: ",", with: ".")
+        let normalized = ShiftCalculator.numericInput(text)
         let pattern = #"\A[0-9]{1,7}(\.[0-9]{1,2})?\z"#
         guard normalized.range(of: pattern, options: .regularExpression) != nil else { return nil }
         return Decimal(string: normalized, locale: Locale(identifier: "en_US_POSIX"))
@@ -74,8 +89,7 @@ enum PayPeriod {
 // SHIFT_QUICK_PAY_V1
 enum QuickPayCalculator {
     static func paidHours(from text: String) -> Decimal? {
-        let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
-            .replacingOccurrences(of: ",", with: ".")
+        let clean = ShiftCalculator.numericInput(text)
         let pattern = #"\A[0-9]{1,5}(\.[0-9]{1,4})?\z"#
         guard clean.range(of: pattern, options: .regularExpression) != nil else { return nil }
         return Decimal(string: clean, locale: Locale(identifier: "en_US_POSIX"))
@@ -162,6 +176,11 @@ enum ShiftRateRules {
         return NSDecimalNumber(decimal: rate * 100).intValue
     }
 
+    static func inputText(from cents: Int, locale: Locale = .current) -> String {
+        (Decimal(cents) / 100).formatted(.number.locale(locale).grouping(.never).precision(.fractionLength(2)))
+    }
+
+    // CSV always uses ASCII digits and a period, independent of UI language.
     static func text(from cents: Int) -> String {
         let whole = cents / 100
         let fraction = cents % 100

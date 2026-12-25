@@ -79,7 +79,9 @@ struct ContentView: View {
                 heading.dashboardRow()
                 if let period {
                     let entries = visible.map { (start: $0.start, paid: $0.paidMinutes) }
-                    EarningsCard(minutes: entries.reduce(0) { $0 + $1.paid }, count: visible.count, rate: rate) {
+                    EarningsCard(minutes: entries.reduce(0) { $0 + $1.paid },
+                                 breakMinutes: visible.reduce(0) { $0 + $1.unpaidBreak },
+                                 count: visible.count, rate: rate) {
                         showRate = true
                     }
                     .dashboardRow()
@@ -150,12 +152,15 @@ struct ContentView: View {
     }
 
     private var heading: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 0) {
             HStack {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("SHIFT & HOURS")
-                        .font(.caption.weight(.semibold)).tracking(1.5)
-                        .foregroundStyle(TrackerTheme.accent)
+                    HStack(spacing: 6) {
+                        Image(systemName: "clock.fill").accessibilityHidden(true)
+                        Text("SHIFT & HOURS").tracking(1.5)
+                    }
+                    .font(.caption.bold())
+                    .foregroundStyle(TrackerTheme.accent)
                     Text("Overview")
                         .font(.largeTitle.weight(.bold))
                         .accessibilityAddTraits(.isHeader)
@@ -164,9 +169,11 @@ struct ContentView: View {
                 Button { showShiftReminderSettings = true } label: {
                     Image(systemName: shiftRemindersEnabled ? "bell.badge.fill" : "bell")
                         .font(.title3.weight(.medium))
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                         .foregroundStyle(TrackerTheme.accent)
                         .frame(width: 46, height: 46)
                         .background(TrackerTheme.surface, in: Circle())
+                        .overlay(Circle().strokeBorder(TrackerTheme.line))
                 }
                 .buttonStyle(PressStyle())
                 .accessibilityLabel("Shift reminders")
@@ -180,8 +187,7 @@ struct ContentView: View {
                 }
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(TrackerTheme.accent)
-                .padding(.horizontal, 12)
-                .background(TrackerTheme.wash, in: Capsule())
+                .multilineTextAlignment(.leading)
                 .frame(minHeight: 44).contentShape(Rectangle())
             }
             .buttonStyle(PressStyle())
@@ -224,11 +230,10 @@ struct ContentView: View {
                 ActionLabel(title: "Add shift", icon: "plus", primary: true)
             }
             Button { showQuickPay = true } label: {
-                ActionLabel(title: "Quick Pay", icon: "bolt")
+                ActionLabel(title: "Quick Pay", icon: "bolt.fill")
             }
         }
         .buttonStyle(PressStyle())
-
     }
 
     @ViewBuilder private func history(_ visible: [Shift], rate: Decimal?) -> some View {
@@ -250,17 +255,15 @@ struct ContentView: View {
                 .accessibilityHint("Save shifts and totals for the selected period")
             }
         }
-        .padding(.top, 6)
         .dashboardRow()
 
         if visible.isEmpty {
-            VStack(spacing: 8) {
-                Image(systemName: "calendar.badge.plus").font(.title).foregroundStyle(TrackerTheme.accent)
-                Text("No shifts this period").font(.headline)
-                Note(text: "Tap Add Shift to log your hours or choose another date range.")
+            VStack(alignment: .leading, spacing: 10) {
+                SectionTitle(title: "No shifts this period", icon: "calendar.badge.plus")
+                Note(text: "Add a shift or choose a different pay period to see your hours here.")
             }
-            .multilineTextAlignment(.center)
-            .frame(maxWidth: .infinity).panel().dashboardRow()
+            .panel(padding: 16)
+            .dashboardRow()
         }
         ForEach(visible) { shift in
             Button { editor = EditorRoute(shift: shift) } label: {

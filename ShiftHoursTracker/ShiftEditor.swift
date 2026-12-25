@@ -72,23 +72,27 @@ struct ShiftEditor: View {
         NavigationStack {
             SheetPage(title: shift == nil ? "Add Shift" : "Edit Shift") {
                 previewCard
-                if shift == nil {
-                    adaptiveLayout {
-                        dayShortcut("Today", day: .now)
-                        dayShortcut("Yesterday", day: calendar.date(byAdding: .day, value: -1, to: .now) ?? .now)
-                    }
-                    if let lastShift {
-                        Button { copyTimes(from: lastShift) } label: {
-                            Label("Use last shift", systemImage: "arrow.uturn.backward")
-                                .frame(maxWidth: .infinity, minHeight: 44)
-                        }
-                        .buttonStyle(PressStyle())
-                        .foregroundStyle(TrackerTheme.accent)
-                        .accessibilityHint("Copy the previous name, times and break to the selected day")
-                    }
-                }
                 VStack(alignment: .leading, spacing: 12) {
-                    SectionTitle(title: "Shift details", icon: "calendar")
+                    adaptiveLayout {
+                        SectionTitle(title: "Shift details", icon: "calendar")
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        if shift == nil, let lastShift {
+                            Button { copyTimes(from: lastShift) } label: {
+                                Label("Use last shift", systemImage: "arrow.uturn.backward")
+                                    .font(.subheadline.weight(.semibold))
+                                    .frame(minHeight: 44)
+                            }
+                            .buttonStyle(PressStyle())
+                            .foregroundStyle(TrackerTheme.accent)
+                            .accessibilityHint("Copy the previous name, times and break to the selected day")
+                        }
+                    }
+                    if shift == nil {
+                        adaptiveLayout {
+                            dayShortcut("Today", day: .now)
+                            dayShortcut("Yesterday", day: calendar.date(byAdding: .day, value: -1, to: .now) ?? .now)
+                        }
+                    }
                     LabeledContent("Shift name") {
                         Picker("", selection: $selectedName) {
                             Text("None").tag("")
@@ -110,7 +114,7 @@ struct ShiftEditor: View {
                         Button {
                             end = start.addingTimeInterval(8 * 3600)
                         } label: {
-                            Label("Set end 8 hours after start", systemImage: "clock.arrow.circlepath")
+                            Label("Set an 8-hour shift", systemImage: "clock.arrow.circlepath")
                                 .font(.subheadline.weight(.semibold)).frame(minHeight: 44)
                         }
                     }
@@ -130,7 +134,7 @@ struct ShiftEditor: View {
                                 .frame(minWidth: 50)
                             Text("min").foregroundStyle(TrackerTheme.muted).accessibilityHidden(true)
                         }
-                        .inputSurface().frame(maxWidth: typeSize >= .xxLarge ? .infinity : 120)
+                        .inputSurface(focused: enteringBreak).frame(maxWidth: typeSize >= .xxLarge ? .infinity : 120)
                     }
                     adaptiveLayout {
                         ForEach([0, 15, 30, 60], id: \.self) { minutes in
@@ -172,8 +176,7 @@ struct ShiftEditor: View {
 
     private var previewCard: some View {
         SummaryCard {
-            Label("Shift preview", systemImage: "clock").font(.subheadline.bold())
-                .foregroundStyle(TrackerTheme.mint)
+            SummaryTitle(title: "Shift preview", icon: "clock")
             switch preview {
             case .success(let minutes):
                 Text("\(ShiftCalculator.compactTime(minutes)) paid")
@@ -186,7 +189,7 @@ struct ShiftEditor: View {
                 }
             case .failure(let error):
                 if shift == nil && start == end {
-                    Text("Set an end time to see paid hours and estimated earnings.")
+                    Text("Choose an end time to preview your paid hours.")
                 } else {
                     Label(error.localizedDescription, systemImage: "exclamationmark.circle")
                 }
@@ -204,18 +207,22 @@ struct ShiftEditor: View {
             Text(title).font(.subheadline.bold()).padding(.vertical, 8)
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .foregroundStyle(selected ? .white : TrackerTheme.accent)
-                .background(selected ? TrackerTheme.teal : TrackerTheme.wash, in: RoundedRectangle(cornerRadius: 13))
+                .background(selected ? TrackerTheme.cobalt : TrackerTheme.wash, in: RoundedRectangle(cornerRadius: 13))
         }
         .buttonStyle(PressStyle())
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     private func dateTimePicker(_ title: String, selection: Binding<Date>) -> some View {
-        adaptiveLayout {
-            Text(title).font(.subheadline.weight(.semibold))
-                .frame(maxWidth: .infinity, alignment: .leading).accessibilityHidden(true)
-            DatePicker("\(title) date", selection: selection, displayedComponents: .date).labelsHidden()
-            DatePicker("\(title) time", selection: selection, displayedComponents: .hourAndMinute).labelsHidden()
+        let label = Text(title).font(.subheadline.weight(.semibold)).accessibilityHidden(true)
+        let date = DatePicker("\(title) date", selection: selection, displayedComponents: .date).labelsHidden()
+        let time = DatePicker("\(title) time", selection: selection, displayedComponents: .hourAndMinute).labelsHidden()
+        return ViewThatFits(in: .horizontal) {
+            HStack { label.fixedSize(); Spacer(); date.fixedSize(); time.fixedSize() }
+            VStack(alignment: .leading, spacing: 8) {
+                label
+                adaptiveLayout { date; time }
+            }
         }
     }
 

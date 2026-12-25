@@ -15,7 +15,7 @@ struct ShiftCard: View {
                 Text(shift.start, format: .dateTime.day())
                     .font(.system(.title2, design: .rounded).bold())
             }
-            .padding(9).frame(minWidth: 54)
+            .padding(.horizontal, 8).frame(minWidth: 54, minHeight: 60)
             .foregroundStyle(TrackerTheme.accent)
             .background(TrackerTheme.wash, in: RoundedRectangle(cornerRadius: 15))
             .accessibilityElement(children: .ignore)
@@ -23,19 +23,25 @@ struct ShiftCard: View {
 
             VStack(alignment: .leading, spacing: 6) {
                 ViewThatFits(in: .horizontal) {
-                    HStack { title.fixedSize(); Spacer(); duration.fixedSize() }
+                    HStack {
+                        title.fixedSize()
+                        Spacer(minLength: 4)
+                        duration.fixedSize()
+                    }
                     VStack(alignment: .leading, spacing: 4) { title; duration }
                 }
                 Text("\(shift.start, style: .time) – \(shift.end, style: .time)")
-                    .font(.subheadline).monospacedDigit()
+                    .font(.subheadline).monospacedDigit().foregroundStyle(TrackerTheme.muted)
                 if !calendar.isDate(shift.start, inSameDayAs: shift.end) {
                     Label("Ends \(shift.end, format: .dateTime.month(.abbreviated).day().year())",
                           systemImage: "moon.stars")
                         .font(.footnote).foregroundStyle(TrackerTheme.accent)
                 }
-                Label(shift.unpaidBreak == 0 ? "No unpaid break" : "\(shift.unpaidBreak) min unpaid break",
-                      systemImage: "cup.and.saucer")
-                    .font(.footnote).foregroundStyle(TrackerTheme.muted)
+                HStack(spacing: 6) {
+                    Image(systemName: "cup.and.saucer").accessibilityHidden(true)
+                    Text(shift.unpaidBreak == 0 ? "No unpaid break" : "\(shift.unpaidBreak) min unpaid break")
+                }
+                .font(.footnote).foregroundStyle(TrackerTheme.muted)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -47,6 +53,7 @@ struct ShiftCard: View {
     private var title: some View {
         Text(shift.shiftName ?? shift.start.formatted(.dateTime.weekday(.wide)))
             .font(.headline)
+            .fixedSize(horizontal: false, vertical: true)
             .accessibilityHidden(shift.shiftName == nil)
     }
 

@@ -48,7 +48,7 @@ struct ActivityChart: View {
     }
 
     private var heading: some View {
-        Text("Daily activity").font(.headline).accessibilityAddTraits(.isHeader)
+        Text("Daily activity").font(.title3.bold()).accessibilityAddTraits(.isHeader)
     }
 
     @ViewBuilder private var detail: some View {
@@ -56,7 +56,7 @@ struct ActivityChart: View {
             Text("\(selected, format: .dateTime.month().day()) · \(ShiftCalculator.compactTime(activity.minutes[selected, default: 0]))")
                 .font(.subheadline.bold()).foregroundStyle(TrackerTheme.accent)
         } else {
-            Text("Paid hours").font(.subheadline).foregroundStyle(TrackerTheme.muted)
+            Text("Paid hours").font(.footnote.weight(.medium)).foregroundStyle(TrackerTheme.muted)
         }
     }
 
@@ -80,25 +80,25 @@ struct ActivityChart: View {
         return Button {
             selected = active ? nil : day
         } label: {
-            VStack(spacing: 6) {
+            VStack(spacing: 5) {
                 ZStack(alignment: .bottom) {
-                    Capsule().fill(TrackerTheme.muted.opacity(0.1))
+                    let bar = RoundedRectangle(cornerRadius: 7, style: .continuous)
+                    bar.fill(active ? TrackerTheme.wash : TrackerTheme.muted.opacity(0.08))
                     if minutes > 0 {
-                        Capsule()
-                            .fill(TrackerTheme.teal)
-                            .frame(height: max(4, 78 * CGFloat(minutes) / CGFloat(peak)))
+                        bar.fill(TrackerTheme.accent.gradient)
+                            .frame(height: max(4, 72 * CGFloat(minutes) / CGFloat(peak)))
                     }
                 }
-                .frame(width: 18, height: 78)
-                .overlay(Capsule().stroke(TrackerTheme.accent, lineWidth: active ? 2 : 0).padding(-3))
+                .frame(width: 22, height: 72)
+                .overlay(RoundedRectangle(cornerRadius: 9).stroke(TrackerTheme.accent, lineWidth: active ? 2 : 0).padding(-3))
                 .animation(reduceMotion ? nil : .easeOut(duration: 0.22), value: minutes)
                 Text(day, format: .dateTime.weekday(.abbreviated))
                     .font(.caption.weight(.medium)).lineLimit(1).minimumScaleFactor(0.75)
-                    .foregroundStyle(TrackerTheme.muted)
+                    .foregroundStyle(active || today ? TrackerTheme.accent : TrackerTheme.muted)
                 Text(day, format: .dateTime.day())
                     .font(.caption.bold()).frame(minWidth: 25, minHeight: 25)
                     .foregroundStyle(active ? .white : today ? TrackerTheme.accent : TrackerTheme.ink)
-                    .background(active ? TrackerTheme.teal : today ? TrackerTheme.wash : .clear, in: Circle())
+                    .background(active ? TrackerTheme.cobalt : today ? TrackerTheme.wash : .clear, in: Circle())
             }
             .frame(maxWidth: .infinity)
             .contentShape(Rectangle())

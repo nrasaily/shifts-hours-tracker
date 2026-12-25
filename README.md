@@ -9,7 +9,7 @@ Open **ShiftHoursTracker.xcodeproj**, choose the **ShiftHoursTracker** scheme an
 ## Using the app
 
 - Tap the date below **Shift & Hours** to select this week, custom dates or a recurring schedule. For weekly or two-week schedules, set a known period start, then use the arrows to move between periods.
-- Tap the rate in the earnings card to set a USD hourly rate. One current rate applies to all displayed hours, including past shifts. The dashboard estimates straight-time earnings before taxes and deductions.
+- The overview shows paid hours, unpaid breaks and shift count until you tap **Set hourly rate**. With a rate set, the card shows estimated earnings, paid hours and shift count. Tap the rate to edit it or clear it. One USD rate applies to all displayed hours, including past shifts. Estimates use straight time before taxes and deductions.
 - **Add Shift** supports presets, custom names, yesterday, copying the last shift and optional break shortcuts. For overnight shifts, set End to the following date. Only Save writes the draft.
 - Tap a chart bar for the day's paid hours. Longer ranges show up to seven days at a time. The chart uses the same scale throughout a period. Short ranges and large text use labeled rows.
 - Tap a shift to edit it. Swipe left or long-press to delete with confirmation. **Export CSV** saves the selected period's timestamps, breaks, paid minutes and totals. Estimates are included when a valid rate is set.

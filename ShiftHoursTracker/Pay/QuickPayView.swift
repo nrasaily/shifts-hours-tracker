@@ -27,8 +27,7 @@ struct QuickPayView: View {
         NavigationStack {
             SheetPage(title: "Quick Pay") {
                 SummaryCard {
-                    Label("Estimated gross pay", systemImage: "bolt.fill")
-                        .font(.subheadline.bold()).foregroundStyle(TrackerTheme.mint)
+                    SummaryTitle(title: "Estimated gross pay", icon: "bolt.fill")
                     if let pay {
                         Money(amount: pay)
                         Text(includeWeeklyOvertime ? "With weekly overtime" : "Straight time")
@@ -39,10 +38,11 @@ struct QuickPayView: View {
                 }
                 .accessibilityElement(children: .combine)
                 VStack(alignment: .leading, spacing: 12) {
+                    SectionTitle(title: "Pay details", icon: "dollarsign")
                     field("Paid hours", example: "e.g. 37.5", text: $hoursText, input: .hours)
                     field("Hourly rate (USD)", example: "e.g. 23.50", text: $rateText, input: .rate)
                     Divider()
-                    Toggle("Weekly overtime", isOn: $includeWeeklyOvertime).font(.headline)
+                    Toggle("Weekly overtime", isOn: $includeWeeklyOvertime).font(.headline).tint(TrackerTheme.cobalt)
                     Note(text: includeWeeklyOvertime
                          ? "Use one employer workweek. Hours over 40 are estimated at 1.5× your rate."
                          : "Enter hours after unpaid breaks. This calculation won’t save shifts or change your usual rate.")
@@ -77,9 +77,9 @@ struct QuickPayView: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title).font(.subheadline.bold()).accessibilityHidden(true)
             TextField(example, text: text)
-                .font(.title3.monospacedDigit())
+                .font(.title3.weight(.semibold).monospacedDigit())
                 .keyboardType(.decimalPad).focused($focusedField, equals: input)
-                .accessibilityLabel(title).inputSurface()
+                .accessibilityLabel(title).inputSurface(focused: focusedField == input)
         }
     }
 

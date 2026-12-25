@@ -5,6 +5,14 @@ enum PeriodMode: String, CaseIterable, Identifiable {
     case recurring = "Recurring"
     case custom = "Custom dates"
     var id: Self { self }
+
+    var icon: String {
+        switch self {
+        case .week: "calendar"
+        case .recurring: "repeat"
+        case .custom: "calendar.badge.clock"
+        }
+    }
 }
 
 struct PeriodSettings: View {
@@ -25,14 +33,16 @@ struct PeriodSettings: View {
                         Button {
                             withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { mode = choice }
                         } label: {
-                            HStack {
+                            HStack(spacing: 12) {
+                                Image(systemName: choice.icon)
+                                    .frame(width: 24).accessibilityHidden(true)
                                 Text(choice.rawValue).font(.headline)
                                 Spacer()
                                 Image(systemName: mode == choice ? "checkmark.circle.fill" : "circle")
-                                    .font(.title3)
+                                    .font(.title3).accessibilityHidden(true)
                             }
                             .padding(.horizontal, 14).padding(.vertical, 10)
-                            .frame(minHeight: 48)
+                            .frame(minHeight: 56)
                             .foregroundStyle(mode == choice ? TrackerTheme.accent : TrackerTheme.ink)
                             .background(mode == choice ? TrackerTheme.wash : .clear, in: RoundedRectangle(cornerRadius: 14))
                             .contentShape(Rectangle())
@@ -45,11 +55,13 @@ struct PeriodSettings: View {
                 if mode == .recurring {
                     VStack(alignment: .leading, spacing: 12) {
                         SectionTitle(title: "Schedule", icon: "repeat")
-                        Picker("Schedule", selection: $days) {
-                            Text("Weekly").tag(7)
-                            Text("Every two weeks").tag(14)
+                        LabeledContent("Frequency") {
+                            Picker("Frequency", selection: $days) {
+                                Text("Weekly").tag(7)
+                                Text("Every two weeks").tag(14)
+                            }
+                            .labelsHidden().pickerStyle(.menu)
                         }
-                        .pickerStyle(.menu)
                         Divider()
                         DatePicker("Period start", selection: $anchor, displayedComponents: .date)
                         Note(text: "Choose the first day of any pay period. You can browse other periods on the dashboard.")
@@ -58,6 +70,7 @@ struct PeriodSettings: View {
                 }
                 if mode == .custom {
                     VStack(alignment: .leading, spacing: 12) {
+                        SectionTitle(title: "Date range", icon: "calendar")
                         DatePicker("From", selection: $first, displayedComponents: .date)
                         Divider()
                         DatePicker("Through", selection: $last, displayedComponents: .date)
@@ -94,18 +107,26 @@ struct RateSettings: View {
         NavigationStack {
             SheetPage(title: "Hourly rate") {
                 VStack(alignment: .leading, spacing: 12) {
-                    SectionTitle(title: "Hourly rate (USD)", icon: "dollarsign.circle")
+                    SectionTitle(title: "Hourly rate (USD)", icon: "dollarsign")
                     TextField("e.g. 23.50", text: $draft)
                         .keyboardType(.decimalPad).focused($editing)
                         .font(.title2.weight(.semibold).monospacedDigit())
                         .accessibilityLabel("Hourly rate in US dollars")
-                        .inputSurface()
+                        .inputSurface(focused: editing)
                     if invalid {
                         Text("Enter a rate such as 23.50 with up to two decimal places.").foregroundStyle(.red)
                     }
                     Note(text: "This rate applies to all shifts, including past shifts. Estimates exclude overtime, taxes and deductions.")
                 }
                 .panel()
+                if let value = ShiftCalculator.hourlyRate(from: draft) {
+                    SummaryCard {
+                        SummaryTitle(title: "Example earnings", icon: "clock")
+                        Money(amount: ShiftCalculator.estimatedPay(minutes: 480, hourlyRate: value))
+                        Text("For 8 paid hours at this rate").font(.subheadline)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
             }
             .onAppear { editing = true }
             .toolbar {

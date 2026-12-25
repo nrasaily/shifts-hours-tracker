@@ -2,15 +2,19 @@ import SwiftUI
 
 enum TrackerTheme {
     // Warm paper surfaces, charcoal type and a single cobalt accent.
-    static let background = adaptive(0xF6F5F1, 0x15171C)
-    static let surface = adaptive(0xFFFFFF, 0x22252D)
-    static let ink = adaptive(0x20252D, 0xF2F3F7)
+    static let background = adaptive(0xF7F7F4, 0x10131C)
+    static let surface = adaptive(0xFFFFFF, 0x1C2130)
+    static let ink = adaptive(0x182137, 0xF2F3F7)
     static let muted = adaptive(0x59616D, 0xB0B8C7)
-    static let accent = adaptive(0x244FBD, 0x9CB8FF)
+    static let accent = adaptive(0x214EBE, 0xA6BEFF)
     static let wash = adaptive(0xE8EEFF, 0x293858)
     // Solid action color has sufficient contrast with white in both appearances.
-    static let teal = Color(red: 0.14, green: 0.31, blue: 0.74)
-    static let mint = accent
+    static let cobalt = adaptive(0x214FC9, 0x305DD0)
+    static let summary = LinearGradient(
+        colors: [adaptive(0x16378F, 0x142D70), cobalt, adaptive(0x305DDA, 0x22449C)],
+        startPoint: .bottomLeading, endPoint: .topTrailing
+    )
+    static let line = adaptive(0xE4E6ED, 0x32394A)
     static let inset: CGFloat = 20
     static let radius: CGFloat = 20
 
@@ -30,14 +34,17 @@ extension View {
         return self.padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(TrackerTheme.surface, in: shape)
-            .overlay(shape.strokeBorder(TrackerTheme.muted.opacity(0.13)))
+            .overlay(shape.strokeBorder(TrackerTheme.line))
     }
 
-    func inputSurface() -> some View {
+    func inputSurface(focused: Bool = false) -> some View {
         padding(.horizontal, 12)
             .frame(minHeight: 46)
             .padding(.vertical, 2)
             .background(TrackerTheme.background, in: RoundedRectangle(cornerRadius: 13))
+            .overlay(RoundedRectangle(cornerRadius: 13)
+                .strokeBorder(focused ? TrackerTheme.accent : TrackerTheme.line, lineWidth: focused ? 2 : 1)
+                .allowsHitTesting(false))
     }
 
     func dashboardRow() -> some View {
@@ -65,41 +72,86 @@ struct ActionLabel: View {
     var primary = false
 
     var body: some View {
-        Label(title, systemImage: icon)
-            .font(.headline)
-            .multilineTextAlignment(.center)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 10)
-            .frame(maxWidth: .infinity, minHeight: 50)
-            .foregroundStyle(primary ? Color.white : TrackerTheme.accent)
-            .background(primary ? TrackerTheme.teal : TrackerTheme.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .strokeBorder(primary ? .clear : TrackerTheme.muted.opacity(0.22)))
-            .contentShape(Rectangle())
+        HStack(spacing: 8) {
+            Image(systemName: icon).accessibilityHidden(true)
+            Text(title)
+        }
+        .font(.headline)
+        .multilineTextAlignment(.center)
+        .padding(.horizontal, 8)
+        .padding(.vertical, 10)
+        .frame(maxWidth: .infinity, minHeight: 50)
+        .foregroundStyle(primary ? Color.white : TrackerTheme.accent)
+        .background(primary ? TrackerTheme.cobalt : TrackerTheme.surface,
+                    in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
+            .strokeBorder(primary ? .clear : TrackerTheme.line))
+        .contentShape(Rectangle())
+    }
+}
+
+// The dial is decorative. Keep it out of layout and away from hit testing.
+private struct DialBackdrop: View {
+    var body: some View {
+        Canvas { context, size in
+            context.translateBy(x: size.width - 10, y: size.height * 0.54)
+            for radius in [CGFloat(61), 99, 120] {
+                let ring = Path(ellipseIn: CGRect(x: -radius, y: -radius, width: 2 * radius, height: 2 * radius))
+                context.stroke(ring, with: .color(.white.opacity(0.11)), lineWidth: 1)
+            }
+            for index in 0..<60 {
+                let major = index.isMultiple(of: 5)
+                var tick = Path()
+                tick.move(to: CGPoint(x: 0, y: -89))
+                tick.addLine(to: CGPoint(x: 0, y: major ? -70 : -81))
+                context.stroke(tick, with: .color(.white.opacity(major ? 0.18 : 0.12)),
+                               style: StrokeStyle(lineWidth: major ? 3 : 1.5, lineCap: .round))
+                context.rotate(by: .degrees(6))
+            }
+        }
+        .accessibilityHidden(true)
+        .allowsHitTesting(false)
     }
 }
 
 struct SummaryCard<Content: View>: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.colorSchemeContrast) private var contrast
     @ViewBuilder let content: Content
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) { content }
+        VStack(alignment: .leading, spacing: 10) { content }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(22)
-            .foregroundStyle(TrackerTheme.ink)
-            .background(TrackerTheme.surface, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .strokeBorder(TrackerTheme.muted.opacity(0.15)))
+            .padding(.horizontal, TrackerTheme.inset)
+            .padding(.vertical, 18)
+            .foregroundStyle(.white)
+            .background {
+                if !typeSize.isAccessibilitySize && contrast == .standard { DialBackdrop() }
+            }
+            .background(TrackerTheme.summary)
+            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+    }
+}
+
+struct SummaryTitle: View {
+    let title: String
+    let icon: String
+
+    var body: some View {
+        Label(title, systemImage: icon)
+            .font(.subheadline.weight(.semibold))
+            .accessibilityAddTraits(.isHeader)
     }
 }
 
 struct Money: View {
     let amount: Decimal
-    @ScaledMetric(relativeTo: .largeTitle) private var size: CGFloat = 50
+    @ScaledMetric(relativeTo: .largeTitle) private var size: CGFloat = 46
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         Text(amount, format: .currency(code: "USD"))
-            .font(.system(size: size, weight: .bold, design: .default))
+            .font(.system(size: size, weight: .bold, design: .rounded))
             .monospacedDigit()
             .minimumScaleFactor(0.3)
             .lineLimit(1)
@@ -120,6 +172,7 @@ struct SheetPage<Content: View>: View {
                 .frame(maxWidth: .infinity)
         }
         .background(TrackerTheme.background)
+        .tint(TrackerTheme.accent)
         .scrollDismissesKeyboard(.interactively)
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
@@ -133,7 +186,12 @@ struct SectionTitle: View {
 
     var body: some View {
         HStack(spacing: 8) {
-            Image(systemName: icon).foregroundStyle(TrackerTheme.accent).accessibilityHidden(true)
+            Image(systemName: icon)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(TrackerTheme.accent)
+                .frame(width: 30, height: 30)
+                .background(TrackerTheme.wash, in: Circle())
+                .accessibilityHidden(true)
             Text(title).foregroundStyle(TrackerTheme.ink)
         }
         .font(.headline)

@@ -15,41 +15,34 @@ struct ShiftReminderSettings: View {
         NavigationStack {
             SheetPage(title: "Shift reminders") {
                 SummaryCard {
-                    Label(enabled ? "Reminders on" : "Reminders off", systemImage: enabled ? "bell.badge.fill" : "bell")
-                        .font(.headline).foregroundStyle(TrackerTheme.mint)
+                    SummaryTitle(title: enabled ? "Reminders on" : "Reminders off",
+                                 icon: enabled ? "bell.badge.fill" : "bell")
                     Text(reminderTime.wrappedValue, style: .time)
                         .font(.system(.largeTitle, design: .rounded).bold())
                     Text("Only on selected days without a logged shift.").font(.subheadline)
                 }
                 VStack(spacing: 12) {
-                    Toggle("Log today’s shift", isOn: Binding(get: { enabled }, set: setEnabled))
+                    Toggle("Remind me to log shifts", isOn: Binding(get: { enabled }, set: setEnabled))
+                        .tint(TrackerTheme.cobalt)
                         .disabled(requestingPermission)
                     Divider()
                     DatePicker("Reminder time", selection: reminderTime, displayedComponents: .hourAndMinute)
                 }
                 .panel()
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: 12) {
                     SectionTitle(title: "Repeat on", icon: "repeat")
-                    ForEach(orderedWeekdays, id: \.self) { day in
-                        let isOn = selection(for: day)
-                        Button { isOn.wrappedValue.toggle() } label: {
-                            HStack {
-                                Text(calendar.weekdaySymbols[day - 1]).foregroundStyle(TrackerTheme.ink)
-                                Spacer()
-                                Image(systemName: isOn.wrappedValue ? "checkmark.circle.fill" : "circle")
-                                    .font(.title3).foregroundStyle(TrackerTheme.accent)
-                            }
-                            .frame(minHeight: 44).contentShape(Rectangle())
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 4) { dayButtons }
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: dayWidth))], spacing: 8) {
+                            dayButtons
                         }
-                        .buttonStyle(PressStyle())
-                        .accessibilityAddTraits(isOn.wrappedValue ? .isSelected : [])
                     }
                     if weekdays == 0 {
                         Label("Choose at least one day to receive reminders.", systemImage: "exclamationmark.circle")
                             .font(.footnote)
                     }
                 }
-                .panel()
+                .panel(padding: 14)
                 Note(text: "Open Shift & Hours at least once every four weeks to keep reminders scheduled. After traveling, reopen the app to refresh local times.")
             }
             .toolbar {
@@ -65,6 +58,31 @@ struct ShiftReminderSettings: View {
             } message: {
                 Text("Allow notifications for Shift & Hours in Settings, then turn the reminder on again.")
             }
+        }
+    }
+
+    @ScaledMetric(relativeTo: .subheadline) private var dayWidth: CGFloat = 68
+
+    private var dayButtons: some View {
+        ForEach(orderedWeekdays, id: \.self) { day in
+            let isOn = selection(for: day)
+            Button { isOn.wrappedValue.toggle() } label: {
+                Text(calendar.shortWeekdaySymbols[day - 1])
+                    .font(.subheadline.weight(.semibold))
+                    .padding(.vertical, 10)
+                    .frame(minWidth: 44, maxWidth: .infinity, minHeight: 46)
+                    .foregroundStyle(isOn.wrappedValue ? .white : TrackerTheme.ink)
+                    .background(isOn.wrappedValue ? TrackerTheme.cobalt : TrackerTheme.background,
+                                in: RoundedRectangle(cornerRadius: 13))
+                    .overlay(alignment: .bottom) {
+                        if isOn.wrappedValue {
+                            Circle().fill(.white).frame(width: 4, height: 4).padding(.bottom, 5)
+                        }
+                    }
+            }
+            .buttonStyle(PressStyle())
+            .accessibilityLabel(calendar.weekdaySymbols[day - 1])
+            .accessibilityAddTraits(isOn.wrappedValue ? .isSelected : [])
         }
     }
 

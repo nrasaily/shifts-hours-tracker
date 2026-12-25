@@ -13,6 +13,33 @@ enum ShiftInputError: LocalizedError {
     }
 }
 
+/// A quick duration is elapsed time, before any unpaid break. Manual date
+/// entry is independent of the range offered by the two wheels.
+struct QuickDuration: Equatable {
+    static let presetHours = [4, 6, 8, 10, 12]
+    static let hoursRange = 0...99
+    let minutes: Int
+
+    init?(hours: Int, minutes: Int) {
+        guard Self.hoursRange.contains(hours), (0..<60).contains(minutes),
+              hours > 0 || minutes > 0 else { return nil }
+        self.minutes = hours * 60 + minutes
+    }
+
+    init?(start: Date, end: Date) {
+        let seconds = end.timeIntervalSince(start)
+        guard seconds >= 60, seconds < Double(Self.hoursRange.upperBound + 1) * 3600,
+              seconds.truncatingRemainder(dividingBy: 60) == 0 else { return nil }
+        let total = Int(seconds / 60)
+        self.init(hours: total / 60, minutes: total % 60)
+    }
+
+    func end(from start: Date) -> Date {
+        // A local clock may skip or repeat an hour at a DST transition.
+        start.addingTimeInterval(TimeInterval(minutes) * 60)
+    }
+}
+
 enum ShiftCalculator {
     // Accept decimal digits from local keyboards without accepting grouping,
     // scientific notation or currency symbols in an amount.

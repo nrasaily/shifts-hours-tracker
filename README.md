@@ -11,7 +11,9 @@ Open **ShiftHoursTracker.xcodeproj**, choose the **ShiftHoursTracker** scheme an
 - Tap the date below **Shift & Hours** to select this week, custom dates or a recurring schedule. For weekly or two-week schedules, set a known period start, then use the arrows to move between periods.
 - In **Add Shift** or **Edit Shift**, type any **Shift Name** or tap the arrows to open the scrolling wheel and choose a name. Tap **Done** to confirm or **Cancel** to keep the draft. **Hourly Rate (USD)** appears immediately below. New names start at the dashboard default. A familiar name recalls its most recently saved rate, even if the shift was backdated. Matching ignores case and extra spaces.
 - Saving a shift stores its rate in cents. Leaving the field blank uses the current dashboard default, if available. Changing that default only affects shifts without a saved rate. Each shift’s straight-time estimate is rounded to cents before summing. The dashboard and CSV omit the earnings total if any paid time has no rate.
-- **Add Shift** supports presets, custom names, yesterday, copying the last shift and optional break shortcuts. For overnight shifts, set End to the following date. Only Save writes the draft.
+- In **Add Shift** or **Edit Shift**, use **Quick Duration** to choose 4, 6, 8, 10 or 12 hours. **Custom** lets you select 1 minute through 99 hours 59 minutes. Check the proposed end time and pay, then tap **Apply**. The shift is only written when you tap **Save**.
+- A duration you choose follows changes to **Start** until you edit **End** directly. It uses elapsed time across midnight and daylight saving changes. A 30-minute unpaid break on an 8-hour shift leaves 7½ paid hours and keeps the same end time.
+- **Add Shift** also supports yesterday and copying the last shift. For manual overnight entry, set **End** to the following date.
 - Tap a chart bar for the day's paid hours. Longer ranges show up to seven days at a time. The chart uses the same scale throughout a period. Short ranges and large text use labeled rows.
 - Tap a shift to edit it. Swipe left or long-press to delete with confirmation. **Export CSV** saves the selected period's timestamps, breaks, paid minutes and totals. Each row includes its effective rate and estimate. The total matches the dashboard when all shifts have a rate.
 - **Pro** is an annual subscription for recurring pay periods, Quick Pay and CSV export. Shift logging, this week, custom dates, basic totals and reminders remain free. Use **Pro & purchases** to restore a previous purchase.
@@ -57,7 +59,8 @@ Pass the path to a built `ShiftHoursTracker.app` as an optional argument to `Che
 2. Reopen the same range after relaunch. Edit the break to 60 minutes. Expect 7h and $140 after saving. Export and confirm 420 paid minutes in the total row.
 3. Try an end before the start and a break longer than the shift. Save should stay disabled. Set Through before From and check the dashboard hides invalid totals.
 4. In Quick Pay enter 42.5 hours at $20 with weekly overtime. Expect $875. The dashboard should be unchanged.
-5. Swipe to delete the sample, cancel once, then confirm deletion. Verify it stays deleted after relaunch.
+5. In a new draft, load the overnight example again at $20/hour. Choose 10 hours and verify 10 PM to 8 AM, 9½ paid hours and $190. Select 7 hours 45 minutes in **Custom** and verify 5:45 AM, 7¼ paid hours and $145. Cancel the picker to keep the 10-hour shift. Cancel the draft.
+6. Swipe to delete the sample, cancel once, then confirm deletion. Verify it stays deleted after relaunch.
 
 ## Source map
 

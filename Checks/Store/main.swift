@@ -116,3 +116,27 @@ try autoreleasepool {
     precondition(String(decoding: csv.data, as: UTF8.self).hasSuffix(",30,23.75,11.88\r\nPeriod total,,,,,30,,11.88\r\n"))
 }
 print("PASS: legacy store migration, saved rates after reopening, independent edits and CSV totals.")
+
+// Applying a new duration must not touch earlier shifts or their saved rates.
+try autoreleasepool {
+    let store = try container(Shift.self, at: ratedFile)
+    let context = ModelContext(store)
+    let duration = QuickDuration(hours: 7, minutes: 45)!
+    let later = start.addingTimeInterval(86400)
+    let newShift = Shift(start: later, end: duration.end(from: later), unpaidBreak: 30)
+    newShift.shiftName = "Evening"
+    newShift.hourlyRateCents = 2000
+    context.insert(newShift)
+    try context.save()
+}
+try autoreleasepool {
+    let store = try container(Shift.self, at: ratedFile)
+    let rows = try ModelContext(store).fetch(FetchDescriptor<Shift>(sortBy: [SortDescriptor(\.start)]))
+    precondition(rows.count == 2)
+    precondition(rows[0].start == start && rows[0].end == start.addingTimeInterval(1800))
+    precondition(rows[0].hourlyRateCents == 2375 && rows[0].paidMinutes == 30 && rows[0].unpaidBreak == 0)
+    precondition(rows[1].hourlyRateCents == 2000 && rows[1].paidMinutes == 435 && rows[1].unpaidBreak == 30)
+    let csv = PeriodCSV(shifts: rows, timeZone: .gmt, defaultCents: 2500)
+    precondition(String(decoding: csv.data, as: UTF8.self).hasSuffix(",435,20.00,145.00\r\nPeriod total,,,,,465,,156.88\r\n"))
+}
+print("PASS: custom duration, historical shift preservation and mixed-rate CSV after reopening.")

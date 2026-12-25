@@ -138,3 +138,43 @@ for identifier in ["en_US", "es_ES", "fr_FR", "pt_BR", "de_DE", "ru_RU", "ar_EG"
     }
 }
 print("PASS: hourly rate round trips in all 12 supported locales.")
+
+// Quick durations include the entire elapsed interval, not just paid time.
+precondition(QuickDuration.presetHours == [4, 6, 8, 10, 12])
+for hours in QuickDuration.presetHours {
+    let duration = QuickDuration(hours: hours, minutes: 0)!
+    let finish = duration.end(from: start)
+    precondition(finish == date(11, hours - 2))
+    precondition(QuickDuration(start: start, end: finish) == duration)
+    let paid = try ShiftCalculator.paidMinutes(start: start, end: finish, unpaidBreak: 30)
+    precondition(paid == hours * 60 - 30)
+    precondition(ShiftRateRules.pay(minutes: paid, cents: 2000) == Decimal(hours * 20 - 10))
+}
+let customDuration = QuickDuration(hours: 7, minutes: 45)!
+let customEnd = customDuration.end(from: start)
+precondition(customEnd == date(11, 5, 45))
+let paidCustom = try ShiftCalculator.paidMinutes(start: start, end: customEnd, unpaidBreak: 30)
+precondition(paidCustom == 435)
+precondition(ShiftRateRules.pay(minutes: paidCustom, cents: 2000) == 145)
+for (hours, minutes) in [(0, 0), (-1, 10), (1, -1), (0, 60), (100, 1), (Int.max, Int.max)] {
+    precondition(QuickDuration(hours: hours, minutes: minutes) == nil)
+}
+precondition(QuickDuration(hours: 0, minutes: 1)?.end(from: start) == date(10, 22, 1))
+precondition(QuickDuration(hours: 99, minutes: 59)?.minutes == 5999)
+precondition(QuickDuration(start: start, end: start) == nil)
+precondition(QuickDuration(start: end, end: start) == nil)
+precondition(QuickDuration(start: start, end: start.addingTimeInterval(61)) == nil)
+precondition(QuickDuration(start: start, end: date(11, 3, 15))?.minutes == 315)
+
+func localTime(month: Int, day: Int, hour: Int) -> Date {
+    calendar.date(from: DateComponents(year: 2026, month: month, day: day, hour: hour, minute: 30))!
+}
+let fourHours = QuickDuration(hours: 4, minutes: 0)!
+for (month, day, expectedHour) in [(3, 8, 5), (11, 1, 3)] {
+    let before = localTime(month: month, day: day, hour: 0)
+    let after = fourHours.end(from: before)
+    precondition(after == localTime(month: month, day: day, hour: expectedHour))
+    let minutes = try ShiftCalculator.paidMinutes(start: before, end: after, unpaidBreak: 15)
+    precondition(minutes == 225)
+}
+print("PASS: all five durations, custom minutes, overnight, breaks, earnings, invalid values and both DST transitions.")

@@ -12,6 +12,8 @@ languages = {"es", "fr", "pt-BR", "de", "ru", "ar", "hi", "zh-Hans", "ja", "bn",
 assert catalog["sourceLanguage"] == "en"
 strings = catalog["strings"]
 required = {
+    "Quick Duration", "Custom", "Custom duration", "Hours", "Minutes", "Apply",
+    "Duration includes unpaid breaks.", "Choose at least one minute.",
     "Account & iCloud", "Email & password", "Create account", "iCloud sync",
     "Overview", "Shift name", "Quick Pay", "Log today’s shift", "Reset password",
     "Shift Name", "Hourly Rate (USD)", "Default %@/hr", "%@/hr · %@ est.",

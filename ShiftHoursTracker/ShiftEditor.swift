@@ -9,6 +9,8 @@ struct ShiftEditor: View {
     @State private var customName = ""
     @State private var shiftRateText: String
     @State private var rateEdited = false
+    @State private var showNameWheel = false
+    @State private var focusCustomNameAfterWheel = false
 
     private var savedShiftName: String? {
         let raw = selectedName == Self.customChoice ? customName : selectedName
@@ -35,7 +37,7 @@ struct ShiftEditor: View {
     init(shift: Shift?, rateText: String, lastShift: Shift? = nil, previousShifts: [Shift] = []) {
         self.shift = shift
         let previousName = shift?.shiftName ?? ""
-        if Self.namePresets.contains(previousName) {
+        if Self.names(from: previousShifts).contains(previousName) {
             _selectedName = State(initialValue: previousName)
         } else if !previousName.isEmpty {
             _selectedName = State(initialValue: Self.customChoice)
@@ -73,10 +75,12 @@ struct ShiftEditor: View {
                                       fallback: ShiftRateRules.cents(from: defaultRateText))
     }
 
-    private var availableNames: [String] {
+    private var availableNames: [String] { Self.names(from: previousShifts) }
+
+    private static func names(from shifts: [Shift]) -> [String] {
         var names = Self.namePresets
         var seen = Set(names.compactMap { ShiftRateRules.normalizedName($0) })
-        for shift in previousShifts {
+        for shift in shifts {
             if let name = shift.shiftName, name != Self.customChoice,
                let key = ShiftRateRules.normalizedName(name), seen.insert(key).inserted {
                 names.append(name)
@@ -133,16 +137,25 @@ struct ShiftEditor: View {
                             dayShortcut("Yesterday", day: calendar.date(byAdding: .day, value: -1, to: .now) ?? .now)
                         }
                     }
-                    LabeledContent("Shift name") {
-                        Picker("Shift name", selection: Binding(
-                            get: { selectedName },
-                            set: { selectedName = $0; rateEdited = false }
-                        )) {
-                            Text("None").tag("")
-                            ForEach(availableNames, id: \.self) { Text($0).tag($0) }
-                            Text("Custom…").tag(Self.customChoice)
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Shift name").font(.subheadline.weight(.semibold))
+                        Button { showNameWheel = true } label: {
+                            HStack {
+                                Text(savedShiftName ?? "None")
+                                    .foregroundStyle(TrackerTheme.ink)
+                                Spacer()
+                                Image(systemName: "chevron.up.chevron.down")
+                                    .font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(TrackerTheme.accent)
+                                    .accessibilityHidden(true)
+                            }
+                            .inputSurface()
+                            .contentShape(Rectangle())
                         }
-                        .labelsHidden().pickerStyle(.menu)
+                        .buttonStyle(PressStyle())
+                        .accessibilityLabel("Choose shift name")
+                        .accessibilityValue(savedShiftName ?? "None")
+                        .accessibilityHint("Opens a scrolling wheel")
                     }
                     if selectedName == Self.customChoice {
                         TextField("Custom shift name", text: $customName)
@@ -215,6 +228,18 @@ struct ShiftEditor: View {
                         .font(.footnote.weight(.semibold)).frame(minHeight: 44)
                 }
                 #endif
+            }
+            .sheet(isPresented: $showNameWheel, onDismiss: {
+                if focusCustomNameAfterWheel {
+                    focusCustomNameAfterWheel = false
+                    enteringName = true
+                }
+            }) {
+                ShiftNameWheel(options: availableNames, customChoice: Self.customChoice, selection: selectedName) { choice in
+                    if choice != selectedName { rateEdited = false }
+                    selectedName = choice
+                    focusCustomNameAfterWheel = choice == Self.customChoice
+                }
             }
             .onChange(of: savedShiftName) {
                 if !rateEdited { applySuggestedRate() }
@@ -377,4 +402,53 @@ struct ShiftEditor: View {
         breakText = "30"
     }
     #endif
+}
+
+private struct ShiftNameWheel: View {
+    let options: [String]
+    let customChoice: String
+    let onSelect: (String) -> Void
+    @State private var selection: String
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .body) private var wheelHeight: CGFloat = 216
+
+    init(options: [String], customChoice: String, selection: String, onSelect: @escaping (String) -> Void) {
+        self.options = options
+        self.customChoice = customChoice
+        self.onSelect = onSelect
+        _selection = State(initialValue: selection)
+    }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 8) {
+                Note(text: "Scroll to choose a shift name.")
+                Picker("Shift name", selection: $selection) {
+                    Text("None").tag("")
+                    ForEach(options, id: \.self) { name in Text(name).tag(name) }
+                    Text("Custom name…").tag(customChoice)
+                }
+                .pickerStyle(.wheel)
+                .labelsHidden()
+                .frame(height: wheelHeight)
+                .clipped()
+                .accessibilityLabel("Shift name")
+                Spacer(minLength: 0)
+            }
+            .padding(.top, 12)
+            .frame(maxWidth: .infinity)
+            .background(TrackerTheme.background)
+            .navigationTitle("Choose shift")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { onSelect(selection); dismiss() }
+                }
+            }
+        }
+        .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.medium, .large])
+        .presentationDragIndicator(.visible)
+    }
 }

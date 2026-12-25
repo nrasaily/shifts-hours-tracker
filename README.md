@@ -9,7 +9,7 @@ Open **ShiftHoursTracker.xcodeproj**, choose the **ShiftHoursTracker** scheme an
 ## Using the app
 
 - Tap the date below **Shift & Hours** to select this week, custom dates or a recurring schedule. For weekly or two-week schedules, set a known period start, then use the arrows to move between periods.
-- In **Add Shift** or **Edit Shift**, select any shift name or choose **Custom…**. Enter its hourly rate directly below the selector. A new shift with the same name suggests the rate from the most recent shift with that name. You can override it for any individual shift.
+- In **Add Shift** or **Edit Shift**, tap **Shift name** to open the scrolling wheel. Select a name and tap **Done**, or choose **Custom name…** to enter your own. Enter its hourly rate directly below the selector. A new shift with the same name suggests the rate from the most recent shift with that name. You can override it for any individual shift.
 - Saved shift rates are retained on each record. Leave the rate blank to use the dashboard default. The dashboard's **Default rate** setting also applies to older records without a saved rate. Estimates sum each shift's straight-time pay before taxes and deductions.
 - **Add Shift** supports presets, custom names, yesterday, copying the last shift and optional break shortcuts. For overnight shifts, set End to the following date. Only Save writes the draft.
 - Tap a chart bar for the day's paid hours. Longer ranges show up to seven days at a time. The chart uses the same scale throughout a period. Short ranges and large text use labeled rows.
@@ -106,6 +106,6 @@ Official setup references
 Run the Foundation checks on a Mac using the command in **Verification**. In Xcode, also verify the following with sample shifts.
 
 1. Set the dashboard default to $23. Add a custom shift named “Warehouse” at $20/hour for 8 paid hours, then “Clinic” at $25/hour for 8 paid hours. Expect $360 total.
-2. Add another “Warehouse” shift. Its rate should prefill to $20. Override it to $21 and save. The first Warehouse shift should remain at $20.
+2. Open the shift-name wheel, scroll to a saved custom name, and tap Done. Check that Cancel leaves the selection unchanged. Add another “Warehouse” shift. Its rate should prefill to $20. Override it to $21 and save. The first Warehouse shift should remain at $20.
 3. Edit a rate, relaunch, and compare the dashboard total with the CSV. Verify names containing commas and quotes export correctly.
 4. Open an older shift without a saved rate. It should use the dashboard default until you save a specific rate. Back up important data before testing a SwiftData or iCloud migration.

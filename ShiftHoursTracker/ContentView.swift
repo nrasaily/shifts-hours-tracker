@@ -3,6 +3,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct ContentView: View {
+    @Environment(\.layoutDirection) private var layoutDirection
     @EnvironmentObject private var proStore: ProStore
     @State private var showPro = false
     @State private var proAfterPeriod = false
@@ -175,7 +176,7 @@ struct ContentView: View {
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 6) {
                         Image(systemName: "clock.fill").accessibilityHidden(true)
-                        Text("SHIFT & HOURS").tracking(1.5)
+                        Text("SHIFT & HOURS").tracking(layoutDirection == .rightToLeft ? 0 : 1.5)
                     }
                     .font(.caption.bold())
                     .foregroundStyle(TrackerTheme.accent)
@@ -224,7 +225,7 @@ struct ContentView: View {
             if mode == .recurring, let period = selectedPeriod {
                 HStack {
                     Button { browsingDate = period.lowerBound.addingTimeInterval(-1) } label: {
-                        Image(systemName: "chevron.left").frame(width: 44, height: 44)
+                        Image(systemName: "chevron.backward").frame(width: 44, height: 44)
                     }
                     .accessibilityLabel("Previous period")
                     Spacer()
@@ -232,7 +233,7 @@ struct ContentView: View {
                         .disabled(period.contains(.now)).frame(minHeight: 44)
                     Spacer()
                     Button { browsingDate = period.upperBound } label: {
-                        Image(systemName: "chevron.right").frame(width: 44, height: 44)
+                        Image(systemName: "chevron.forward").frame(width: 44, height: 44)
                     }
                     .accessibilityLabel("Next period")
                 }

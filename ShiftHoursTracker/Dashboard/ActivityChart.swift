@@ -65,7 +65,7 @@ struct ActivityChart: View {
             selected = nil
             page += delta
         } label: {
-            Image(systemName: delta < 0 ? "chevron.left" : "chevron.right")
+            Image(systemName: delta < 0 ? "chevron.backward" : "chevron.forward")
                 .frame(width: 44, height: 44).foregroundStyle(TrackerTheme.accent)
                 .background(TrackerTheme.wash, in: Circle())
         }

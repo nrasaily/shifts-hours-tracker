@@ -3,6 +3,9 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct ContentView: View {
+    @EnvironmentObject private var proStore: ProStore
+    @State private var showPro = false
+    @State private var proAfterPeriod = false
     @State private var showQuickPay = false
     @Environment(\.scenePhase) private var reminderScenePhase
     @Environment(\.timeZone) private var reminderTimeZone
@@ -99,6 +102,7 @@ struct ContentView: View {
                     .buttonStyle(PressStyle())
                     .dashboardRow()
                 }
+                purchasesLink.dashboardRow()
             }
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
@@ -110,10 +114,18 @@ struct ContentView: View {
                 browsingDate = nil
             }
             .onChange(of: recurringDays) { browsingDate = nil }
-            .sheet(isPresented: $showPeriod) {
+            .sheet(isPresented: $showPeriod, onDismiss: {
+                if proAfterPeriod {
+                    proAfterPeriod = false
+                    showPro = true
+                }
+            }) {
                 PeriodSettings(mode: $mode, days: $recurringDays, anchor: Binding(get: { anchorDay }, set: setAnchor),
-                               first: $firstDay, last: $lastDay)
+                               first: $firstDay, last: $lastDay, isPro: proStore.isPro) {
+                    proAfterPeriod = true
+                }
             }
+            .sheet(isPresented: $showPro) { ProUpgradeView().environmentObject(proStore) }
             .sheet(isPresented: $showRate) { RateSettings(rate: $rateText) }
             .fileExporter(isPresented: $exporting, document: csvDocument,
                           contentType: .commaSeparatedText, defaultFilename: "Shift Hours") { result in
@@ -223,14 +235,26 @@ struct ContentView: View {
         return title + " · " + (period.lowerBound..<last).formatted(.interval.month(.abbreviated).day().year())
     }
 
+    private var purchasesLink: some View {
+        Button { showPro = true } label: {
+            Label("Pro & purchases", systemImage: "sparkles")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(TrackerTheme.accent)
+                .frame(minHeight: 44)
+        }
+        .buttonStyle(PressStyle())
+    }
+
     private var actions: some View {
         let layout = typeSize >= .xxLarge ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
         return layout {
             Button { editor = EditorRoute(shift: nil) } label: {
                 ActionLabel(title: "Add shift", icon: "plus", primary: true)
             }
-            Button { showQuickPay = true } label: {
-                ActionLabel(title: "Quick Pay", icon: "bolt.fill")
+            Button {
+                if proStore.isPro { showQuickPay = true } else { showPro = true }
+            } label: {
+                ActionLabel(title: proStore.isPro ? "Quick Pay" : "Quick Pay · Pro", icon: "bolt.fill")
             }
         }
         .buttonStyle(PressStyle())
@@ -244,10 +268,11 @@ struct ContentView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             if !visible.isEmpty {
                 Button {
+                    guard proStore.isPro else { showPro = true; return }
                     csvDocument = PeriodCSV(shifts: visible, timeZone: calendar.timeZone, rate: rate)
                     exporting = true
                 } label: {
-                    Label("Export CSV", systemImage: "square.and.arrow.up")
+                    Label(proStore.isPro ? "Export CSV" : "Export CSV · Pro", systemImage: "square.and.arrow.up")
                         .font(.subheadline.weight(.semibold)).foregroundStyle(TrackerTheme.accent)
                         .frame(minHeight: 44).contentShape(Rectangle())
                 }

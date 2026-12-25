@@ -23,6 +23,8 @@
 		5A1700000000000000000116 /* LocalShiftReminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1700000000000000000115 /* LocalShiftReminder.swift */; };
 		5A1700000000000000000118 /* ShiftReminderSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1700000000000000000117 /* ShiftReminderSettings.swift */; };
 		5A170000000000000000011C /* PeriodCSV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A170000000000000000011B /* PeriodCSV.swift */; };
+		5A1700000000000000000202 /* ProStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1700000000000000000201 /* ProStore.swift */; };
+		5A1700000000000000000204 /* ProUpgradeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1700000000000000000203 /* ProUpgradeView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -43,6 +45,8 @@
 		5A1700000000000000000115 /* LocalShiftReminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalShiftReminder.swift; sourceTree = "<group>"; };
 		5A1700000000000000000117 /* ShiftReminderSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftReminderSettings.swift; sourceTree = "<group>"; };
 		5A170000000000000000011B /* PeriodCSV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeriodCSV.swift; sourceTree = "<group>"; };
+		5A1700000000000000000201 /* ProStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProStore.swift; sourceTree = "<group>"; };
+		5A1700000000000000000203 /* ProUpgradeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProUpgradeView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -66,6 +70,7 @@
 				5A170000000000000000010D /* Pay */,
 				5A1700000000000000000113 /* Reminders */,
 				5A1700000000000000000119 /* Export */,
+				5A1700000000000000000205 /* Store */,
 				5A1700000000000000000001 /* ContentView.swift */,
 				5A1700000000000000000003 /* Shift.swift */,
 				5A1700000000000000000005 /* ShiftCalculator.swift */,
@@ -133,6 +138,15 @@
 				5A170000000000000000011B /* PeriodCSV.swift */,
 			);
 			path = Export;
+			sourceTree = "<group>";
+		};
+		5A1700000000000000000205 /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				5A1700000000000000000201 /* ProStore.swift */,
+				5A1700000000000000000203 /* ProUpgradeView.swift */,
+			);
+			path = Store;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -211,6 +225,8 @@
 				5A1700000000000000000116 /* LocalShiftReminder.swift in Sources */,
 				5A1700000000000000000118 /* ShiftReminderSettings.swift in Sources */,
 				5A170000000000000000011C /* PeriodCSV.swift in Sources */,
+				5A1700000000000000000202 /* ProStore.swift in Sources */,
+				5A1700000000000000000204 /* ProUpgradeView.swift in Sources */,
 				5A170000000000000000000A /* ShiftHoursTrackerApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

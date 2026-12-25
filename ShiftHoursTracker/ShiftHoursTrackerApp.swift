@@ -3,6 +3,7 @@ import SwiftUI
 
 @main
 struct ShiftHoursTrackerApp: App {
+    @StateObject private var proStore = ProStore()
     private let container: ModelContainer?
 
     init() {
@@ -17,7 +18,11 @@ struct ShiftHoursTrackerApp: App {
     var body: some Scene {
         WindowGroup {
             if let container {
-                ContentView().modelContainer(container).tint(TrackerTheme.accent)
+                ContentView()
+                    .modelContainer(container)
+                    .environmentObject(proStore)
+                    .tint(TrackerTheme.accent)
+                    .task { await proStore.observeTransactions() }
             } else {
                 ContentUnavailableView(
                     "Couldn’t Open Shift Log",

@@ -21,6 +21,8 @@ struct PeriodSettings: View {
     @Binding var anchor: Date
     @Binding var first: Date
     @Binding var last: Date
+    let isPro: Bool
+    let requestPro: () -> Void
     @Environment(\.dismiss) private var dismiss
     @Environment(\.calendar) private var calendar
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -31,12 +33,21 @@ struct PeriodSettings: View {
                 VStack(spacing: 4) {
                     ForEach(PeriodMode.allCases) { choice in
                         Button {
+                            if choice == .recurring && !isPro {
+                                requestPro()
+                                dismiss()
+                                return
+                            }
                             withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { mode = choice }
                         } label: {
                             HStack(spacing: 12) {
                                 Image(systemName: choice.icon)
                                     .frame(width: 24).accessibilityHidden(true)
                                 Text(choice.rawValue).font(.headline)
+                                if choice == .recurring && !isPro {
+                                    Text("Pro").font(.caption.weight(.semibold))
+                                        .foregroundStyle(TrackerTheme.accent)
+                                }
                                 Spacer()
                                 Image(systemName: mode == choice ? "checkmark.circle.fill" : "circle")
                                     .font(.title3).accessibilityHidden(true)

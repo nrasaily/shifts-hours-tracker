@@ -10,6 +10,9 @@ enum CloudSyncSettings {
         return value
     }
 
+    // Capture the configuration used by the current app session.
+    static let activeAtLaunch = requested()
+
     // SwiftData selects the same default local store URL in both configurations.
     static func requested(defaults: UserDefaults = .standard) -> Bool {
         defaults.bool(forKey: preference) && containerID != nil
@@ -20,27 +23,38 @@ struct CloudSyncSettingsView: View {
     @AppStorage(CloudSyncSettings.preference) private var requested = false
     @State private var status = "Checking iCloud availability…"
     @State private var available = false
-    @State private var showRestart = false
+    private var showRestart: Bool { requested != CloudSyncSettings.activeAtLaunch }
 
     var body: some View {
-        Section {
-            Toggle("Sync shifts with iCloud", isOn: Binding(
+        VStack(alignment: .leading, spacing: 12) {
+            SectionTitle(title: "iCloud sync", icon: "icloud")
+            Toggle(isOn: Binding(
                 get: { requested },
-                set: { value in requested = value; showRestart = true }
-            ))
+                set: { requested = $0 }
+            )) {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Sync shifts with iCloud").font(.subheadline.weight(.semibold))
+                    Text("Private to your iCloud account")
+                        .font(.footnote).foregroundStyle(TrackerTheme.muted)
+                }
+            }
+            .tint(TrackerTheme.cobalt)
             .disabled(!requested && !available)
-            Text(status).font(.footnote).foregroundStyle(.secondary)
-            Text("Changes take effect the next time you open the app. Sync uses the Apple Account signed into iCloud on this device, independently of your app account.")
-                .font(.footnote).foregroundStyle(.secondary)
-            Text("Local shifts remain on this device after signing out of the app. Before switching iCloud accounts, turn sync off and reopen the app.")
-                .font(.footnote).foregroundStyle(.secondary)
+            Label(status, systemImage: available ? "checkmark.icloud" : "info.circle")
+                .font(.footnote)
+                .foregroundStyle(TrackerTheme.muted)
+                .fixedSize(horizontal: false, vertical: true)
+            Divider()
+            Note(text: "iCloud uses the Apple Account signed into this device, independently of your app account. Changes take effect after reopening the app.")
+            Note(text: "Before switching iCloud accounts on a shared device, turn sync off and reopen the app.")
             if showRestart {
                 Label("Close and reopen the app to apply this change.", systemImage: "arrow.clockwise")
-                    .font(.footnote)
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(TrackerTheme.accent)
             }
-        } header: {
-            Text("iCloud")
         }
+        .foregroundStyle(TrackerTheme.ink)
+        .panel()
         .task {
             guard let id = CloudSyncSettings.containerID else {
                 status = "iCloud sync requires developer configuration for this build."

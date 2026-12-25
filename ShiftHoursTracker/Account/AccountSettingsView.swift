@@ -1,4 +1,5 @@
 import AuthenticationServices
+import FirebaseAuth
 import GoogleSignInSwift
 import SwiftUI
 
@@ -6,9 +7,11 @@ struct AccountSettingsView: View {
     @EnvironmentObject private var account: AccountService
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.colorScheme) private var colorScheme
     @State private var email = ""
     @State private var password = ""
     @State private var creating = false
+    @State private var showEmail = true
     @State private var busy = false
     @State private var notice: String?
     @State private var nonce: String?
@@ -22,107 +25,42 @@ struct AccountSettingsView: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            SheetPage(title: "Account & iCloud") {
+                SummaryCard {
+                    Image(systemName: "person.crop.circle.badge.checkmark")
+                        .font(.system(size: 34, weight: .medium))
+                        .accessibilityHidden(true)
+                    Text("Your account")
+                        .font(.system(.title, design: .rounded, weight: .bold))
+                        .accessibilityAddTraits(.isHeader)
+                    Text("Manage sign-in and choose how your shift log is stored.")
+                        .font(.subheadline)
+                    Label(account.user == nil ? "Signed out" : "Signed in",
+                          systemImage: account.user == nil ? "person.crop.circle" : "checkmark.circle")
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal, 10).padding(.vertical, 6)
+                        .background(.white.opacity(0.16), in: Capsule())
+                }
                 if let user = account.user {
-                    Section("Account") {
-                        Text(user.email ?? "Signed in")
-                        if user.providerData.contains(where: { $0.providerID == "password" }) && !user.isEmailVerified {
-                            Button("Send verification email") {
-                                run { try await account.sendVerification(); notice = "Verification email sent." }
-                            }
-                        }
-                        Button("Sign out") { confirmSignOut = true }
-                        Button("Delete account", role: .destructive) { deleting = true }
-                    }
-                    Section {
-                        let providers = Set(user.providerData.map(\.providerID))
-                        if !providers.contains("apple.com") {
-                            Toggle("I agree to link my Apple Account to this account", isOn: $appleLinkConsent)
-                            appleButton(linking: true).disabled(!appleLinkConsent)
-                        }
-                        if !providers.contains("google.com") {
-                            GoogleSignInButton {
-                                run { try await account.linkGoogle(); notice = "Google sign-in linked." }
-                            }.frame(height: 46)
-                        }
-                        if !providers.contains("password"), user.email != nil {
-                            if linkingPassword {
-                                SecureField("New password", text: $password).textContentType(.newPassword)
-                                Button("Link email and password") {
-                                    run {
-                                        try await account.linkPassword(password)
-                                        password = ""
-                                        linkingPassword = false
-                                        notice = "Email sign-in linked. Check your email for verification."
-                                    }
-                                }.disabled(password.count < 6)
-                                Button("Cancel") { linkingPassword = false; password = "" }
-                            } else {
-                                Button("Add email and password") { linkingPassword = true }
-                            }
-                        }
-                    } header: {
-                        Text("Link sign-in options")
-                    } footer: {
-                        Text("Choose a provider to link it to this account. Your provider will share sign-in information for this purpose.")
-                    }
-                } else if account.configured {
-                    Section(creating ? "Create an account" : "Sign in") {
-                        TextField("Email address", text: $email)
-                            .keyboardType(.emailAddress)
-                            .textContentType(.emailAddress)
-                            .textInputAutocapitalization(.never)
-                            .autocorrectionDisabled()
-                        if creating {
-                            SecureField("Password", text: $password).textContentType(.newPassword)
-                        } else {
-                            SecureField("Password", text: $password).textContentType(.password)
-                        }
-                        Button(creating ? "Create account" : "Sign in") {
-                            run {
-                                try await account.emailSignIn(cleanEmail, password: password, create: creating)
-                                password = ""
-                                if creating { notice = "Account created. Check your email for a verification link." }
-                            }
-                        }
-                        .disabled(!validEmail || password.count < 6)
-                        Button(creating ? "Already have an account? Sign in" : "Create an account") {
-                            creating.toggle()
-                            password = ""
-                        }
-                        if !creating {
-                            Button("Reset password") {
-                                run { try await account.resetPassword(cleanEmail); notice = "If this address has an account, a reset email will be sent." }
-                            }.disabled(!validEmail)
-                        }
-                    }
-                    Section("Other sign-in options") {
-                        appleButton()
-                        GoogleSignInButton {
-                            run { try await account.googleSignIn() }
-                        }
-                        .frame(height: 46)
-                    }
+                    signedInCard(user)
                 } else {
-                    Section("Account") {
-                        Text("Account sign-in is not configured for this build. Shift tracking remains available on this device.")
-                            .foregroundStyle(.secondary)
-                    }
+                    signInCard
                 }
                 CloudSyncSettingsView()
-                Section {
-                    Text("Signing in does not upload shifts to Firebase. Your shift log stays on this device unless you enable iCloud sync.")
-                        .font(.footnote).foregroundStyle(.secondary)
-                }
+                Label("You can track shifts without an account. App sign-in and iCloud use separate accounts.",
+                      systemImage: "lock.shield")
+                    .font(.footnote)
+                    .foregroundStyle(TrackerTheme.muted)
+                    .padding(.horizontal, 4)
             }
             .disabled(busy)
             .task { await account.refreshUser() }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active { Task { await account.refreshUser() } }
             }
-            .navigationTitle("Account & iCloud")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+            }
             .alert("Account", isPresented: Binding(get: { notice != nil }, set: { if !$0 { notice = nil } })) {
                 Button("OK", role: .cancel) { notice = nil }
             } message: { Text(notice ?? "") }
@@ -133,10 +71,145 @@ struct AccountSettingsView: View {
                 Text("Shift records will remain on this device.")
             }
             .sheet(isPresented: $deleting) {
-                DeleteAccountView()
-                    .environmentObject(account)
+                DeleteAccountView().environmentObject(account)
             }
         }
+    }
+
+    private var signInCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            SectionTitle(title: "Sign in", icon: "person.crop.circle")
+            Note(text: "Optional. Choose a sign-in method to create or access your app account.")
+            if !account.configured {
+                Label("Sign-in is not configured in this build. You can still track shifts locally.",
+                      systemImage: "info.circle")
+                    .font(.footnote)
+                    .foregroundStyle(TrackerTheme.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Button {
+                showEmail.toggle()
+                password = ""
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: "envelope")
+                    Text("Email & password").font(.headline)
+                    Spacer()
+                    Image(systemName: showEmail ? "chevron.up" : "chevron.down")
+                        .font(.caption.bold())
+                }
+                .padding(14)
+                .frame(minHeight: 50)
+                .foregroundStyle(TrackerTheme.accent)
+                .background(TrackerTheme.wash, in: RoundedRectangle(cornerRadius: 14))
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(PressStyle())
+            .accessibilityValue(showEmail ? "Expanded" : "Collapsed")
+            if showEmail {
+                emailForm
+            }
+            Divider()
+            appleButton()
+                .disabled(!account.configured)
+            GoogleSignInButton(scheme: colorScheme == .dark ? .dark : .light) {
+                run { try await account.googleSignIn() }
+            }
+            .frame(height: 46)
+            .disabled(!account.configured)
+        }
+        .panel()
+    }
+
+    private var emailForm: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Picker("Email sign-in mode", selection: $creating) {
+                Text("Sign in").tag(false)
+                Text("Create account").tag(true)
+            }
+            .pickerStyle(.segmented)
+            TextField("Email address", text: $email)
+                .keyboardType(.emailAddress)
+                .textContentType(.emailAddress)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .inputSurface()
+            if creating {
+                SecureField("Password", text: $password).textContentType(.newPassword).inputSurface()
+            } else {
+                SecureField("Password", text: $password).textContentType(.password).inputSurface()
+            }
+            Button {
+                run {
+                    try await account.emailSignIn(cleanEmail, password: password, create: creating)
+                    password = ""
+                    if creating { notice = "Account created. Check your email for a verification link." }
+                }
+            } label: {
+                ActionLabel(title: creating ? "Create account" : "Sign in", icon: "arrow.right", primary: true)
+            }
+            .buttonStyle(PressStyle())
+            .disabled(!account.configured || !validEmail || password.count < 6)
+            if !creating {
+                Button("Reset password") {
+                    run {
+                        try await account.resetPassword(cleanEmail)
+                        notice = "If this address has an account, a reset email will be sent."
+                    }
+                }
+                .font(.subheadline.weight(.semibold))
+                .disabled(!account.configured || !validEmail)
+            }
+        }
+        .foregroundStyle(TrackerTheme.ink)
+    }
+
+    private func signedInCard(_ user: FirebaseAuth.User) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            SectionTitle(title: "Signed in", icon: "person.crop.circle.fill")
+            Text(user.email ?? "App account")
+                .font(.headline).foregroundStyle(TrackerTheme.ink)
+                .textSelection(.enabled)
+            if user.providerData.contains(where: { $0.providerID == "password" }) && !user.isEmailVerified {
+                Button("Send verification email") {
+                    run { try await account.sendVerification(); notice = "Verification email sent." }
+                }
+            }
+            Button("Sign out") { confirmSignOut = true }
+            Divider()
+            let providers = Set(user.providerData.map(\.providerID))
+            SectionTitle(title: "Link sign-in options", icon: "link")
+            if !providers.contains("apple.com") {
+                Toggle("I agree to link my Apple Account to this account", isOn: $appleLinkConsent)
+                appleButton(linking: true).disabled(!appleLinkConsent)
+            }
+            if !providers.contains("google.com") {
+                GoogleSignInButton(scheme: colorScheme == .dark ? .dark : .light) {
+                    run { try await account.linkGoogle(); notice = "Google sign-in linked." }
+                }.frame(height: 46)
+            }
+            if !providers.contains("password"), user.email != nil {
+                if linkingPassword {
+                    SecureField("New password", text: $password).textContentType(.newPassword).inputSurface()
+                    Button("Link email and password") {
+                        run {
+                            try await account.linkPassword(password)
+                            password = ""
+                            linkingPassword = false
+                            notice = "Email sign-in linked. Check your email for verification."
+                        }
+                    }.disabled(password.count < 6)
+                    Button("Cancel") { linkingPassword = false; password = "" }
+                } else {
+                    Button("Add email and password") { linkingPassword = true }
+                }
+            }
+            Note(text: "Linking shares sign-in information with the selected provider.")
+            Divider()
+            Button("Delete account", role: .destructive) { deleting = true }
+        }
+        .foregroundStyle(TrackerTheme.ink)
+        .panel()
     }
 
     private func run(_ operation: @escaping @MainActor () async throws -> Void) {
@@ -176,9 +249,20 @@ struct AccountSettingsView: View {
                 if (error as? ASAuthorizationError)?.code != .canceled { notice = error.localizedDescription }
             }
         }
-        .signInWithAppleButtonStyle(.black)
+        .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
         .frame(height: 46)
         .accessibilityLabel("Continue with Apple")
+    }
+}
+
+struct AccountSettingsView_Previews: PreviewProvider {
+    static var previews: some View {
+        Group {
+            AccountSettingsView().environmentObject(AccountService()).preferredColorScheme(.light)
+                .previewDisplayName("Light")
+            AccountSettingsView().environmentObject(AccountService()).preferredColorScheme(.dark)
+                .previewDisplayName("Dark")
+        }
     }
 }
 

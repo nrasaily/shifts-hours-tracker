@@ -10,7 +10,7 @@ struct ShiftHoursTrackerApp: App {
     init() {
         do {
             let cloudDatabase: ModelConfiguration.CloudKitDatabase
-            if CloudSyncSettings.requested(), let id = CloudSyncSettings.containerID {
+            if CloudSyncSettings.activeAtLaunch, let id = CloudSyncSettings.containerID {
                 cloudDatabase = .private(id)
             } else {
                 cloudDatabase = .none

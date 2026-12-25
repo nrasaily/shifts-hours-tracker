@@ -14,7 +14,7 @@ Open **ShiftHoursTracker.xcodeproj**, choose the **ShiftHoursTracker** scheme an
 - **Add Shift** supports presets, custom names, yesterday, copying the last shift and optional break shortcuts. For overnight shifts, set End to the following date. Only Save writes the draft.
 - Tap a chart bar for the day's paid hours. Longer ranges show up to seven days at a time. The chart uses the same scale throughout a period. Short ranges and large text use labeled rows.
 - Tap a shift to edit it. Swipe left or long-press to delete with confirmation. **Export CSV** saves the selected period's timestamps, breaks, paid minutes and totals. Each row includes its effective rate and estimate. The total matches the dashboard when all shifts have a rate.
-- **Pro** is a one-time purchase for recurring pay periods, Quick Pay and CSV export. Shift logging, this week, custom dates, basic totals and reminders remain free. Use **Pro & purchases** to restore a previous purchase.
+- **Pro** is an annual subscription for recurring pay periods, Quick Pay and CSV export. Shift logging, this week, custom dates, basic totals and reminders remain free. Use **Pro & purchases** to restore a previous purchase.
 - **Quick Pay** calculates a separate estimate without changing saved shifts or the dashboard rate. Optional weekly overtime applies 1.5× after 40 hours for one workweek.
 - The bell opens local reminders. Only selected days without a saved shift starting that day receive a reminder. Reopen the app at least every four weeks and after changing time zones to refresh scheduling.
 
@@ -59,15 +59,16 @@ swiftc ShiftHoursTracker/ShiftCalculator.swift ShiftHoursTracker/Shift.swift Shi
 
 ## Configure Shift & Hours Pro
 
-The app uses StoreKit 2 for the non-consumable product `com.shiftandhours.tracker.pro`. The price shown in the app comes from StoreKit. The suggested US price is $10.99, subject to the price points available in App Store Connect.
+The app uses StoreKit 2 for the annual auto-renewable product `com.shiftandhours.tracker.pro.annual`. The target US price is $6.99 per year. StoreKit supplies the localized price shown in the app. Set the price in App Store Connect before testing or release.
 
-1. In App Store Connect, create the app with the same bundle identifier as the signed Xcode target. If you change the bundle identifier, use the identifier registered for your app.
-2. In **Monetization > In-App Purchases**, create a **Non-Consumable** with product ID `com.shiftandhours.tracker.pro`. Add its display name, description, price and review screenshot.
-3. Accept the Paid Apps Agreement and complete the required tax and banking information in App Store Connect.
-4. Test on an iPhone with a sandbox Apple Account or a TestFlight build. Confirm the localized price loads, purchase unlocks all three Pro tools, relaunch retains access, and Restore Purchases restores access. Test cancellation and an unavailable product as well.
-5. Submit the in-app purchase with the app version for review. Product availability and approval are managed in App Store Connect.
+1. In App Store Connect, open the app and create a subscription group under **Monetization > Subscriptions**.
+2. Create an **Auto-Renewable Subscription** with product ID `com.shiftandhours.tracker.pro.annual` and duration **1 year**. Set the US price to **$6.99** if available, and review prices for other storefronts. Add localized names, descriptions, availability and a review screenshot.
+3. Accept the Paid Apps Agreement and complete tax and banking information.
+4. Test purchase, restore, cancellation, renewal, expiration and billing grace period with a StoreKit sandbox account or TestFlight. Verify that the app displays the StoreKit price and that Pro tools lock after entitlement ends. Shift records remain accessible.
+5. Submit the subscription with the app version for review. Add your published privacy policy link to the app before submission. The paywall links to Apple’s standard Terms of Use.
 
-The StoreKit code verifies transactions and listens for updates. No purchase is simulated or unlocked when the product is unavailable. Existing shift records remain accessible without Pro.
+Previously purchased lifetime access under `com.shiftandhours.tracker.pro` is still honored and can be restored. The app no longer offers the lifetime product for sale. Do not reuse that product ID for the subscription.
+
 
 ## Account and iCloud setup
 

@@ -3,6 +3,7 @@ import SwiftUI
 
 @main
 struct ShiftHoursTrackerApp: App {
+    @Environment(\.scenePhase) private var scenePhase
     @StateObject private var proStore = ProStore()
     @StateObject private var account = AccountService()
     private let container: ModelContainer?
@@ -32,6 +33,9 @@ struct ShiftHoursTrackerApp: App {
                     .onOpenURL { account.handleURL($0) }
                     .tint(TrackerTheme.accent)
                     .task { await proStore.observeTransactions() }
+                    .onChange(of: scenePhase) { _, phase in
+                        if phase == .active { Task { await proStore.refreshEntitlements() } }
+                    }
             } else {
                 VStack(spacing: 16) {
                     ContentUnavailableView(

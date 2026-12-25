@@ -8,7 +8,7 @@ struct ProUpgradeView: View {
         NavigationStack {
             SheetPage(title: "Shift & Hours Pro") {
                 SummaryCard {
-                    SummaryTitle(title: "Lifetime access", icon: "sparkles")
+                    SummaryTitle(title: store.hasLifetimeAccess ? "Lifetime access" : "Annual subscription", icon: "sparkles")
                     Text("Shift & Hours Pro")
                         .font(.largeTitle.bold())
                     Text("Unlock the tools for planning pay periods and reporting your hours.")
@@ -31,15 +31,20 @@ struct ProUpgradeView: View {
                     Button {
                         Task { await store.purchase() }
                     } label: {
-                        Text("Unlock Pro · \(product.displayPrice)")
+                        HStack {
+                            Text("Subscribe annually")
+                            Spacer()
+                            Text(product.displayPrice)
+                        }
                             .font(.headline)
+                            .padding(.horizontal, 16)
                             .frame(maxWidth: .infinity, minHeight: 52)
                             .foregroundStyle(.white)
                             .background(TrackerTheme.cobalt, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                     }
                     .buttonStyle(PressStyle())
                     .disabled(store.isBusy)
-                    Text("One payment. No subscription.")
+                    Text("Renews automatically each year until canceled in Apple Account settings.")
                         .font(.footnote).foregroundStyle(TrackerTheme.muted)
                 } else {
                     Button("Retry loading price") { Task { await store.loadProduct() } }
@@ -49,9 +54,15 @@ struct ProUpgradeView: View {
                 Button("Restore Purchases") { Task { await store.restore() } }
                     .frame(minHeight: 44)
                     .disabled(store.isBusy)
+                if !store.hasLifetimeAccess {
+                    Link("Manage subscription", destination: URL(string: "https://apps.apple.com/account/subscriptions")!)
+                        .frame(minHeight: 44)
+                }
+                Link("Terms of Use", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
+                    .font(.footnote)
                 if store.isBusy { ProgressView() }
                 if let message = store.message {
-                    Text(message).font(.footnote).foregroundStyle(TrackerTheme.muted)
+                    Text(LocalizedStringKey(message)).font(.footnote).foregroundStyle(TrackerTheme.muted)
                         .accessibilityAddTraits(.updatesFrequently)
                 }
                 Text("Shift logging, weekly totals and reminders remain available for free.")

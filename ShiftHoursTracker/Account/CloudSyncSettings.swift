@@ -40,7 +40,7 @@ struct CloudSyncSettingsView: View {
             }
             .tint(TrackerTheme.cobalt)
             .disabled(!requested && !available)
-            Label(status, systemImage: available ? "checkmark.icloud" : "info.circle")
+            Label { Text(LocalizedStringKey(status)) } icon: { Image(systemName: available ? "checkmark.icloud" : "info.circle") }
                 .font(.footnote)
                 .foregroundStyle(TrackerTheme.muted)
                 .fixedSize(horizontal: false, vertical: true)

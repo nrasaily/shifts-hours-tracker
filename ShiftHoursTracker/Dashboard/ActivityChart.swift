@@ -31,7 +31,7 @@ struct ActivityChart: View {
                     let minutes = activity.minutes[day, default: 0]
                     VStack(alignment: .leading, spacing: 5) {
                         Text(day, format: .dateTime.weekday().month().day())
-                        Text(ShiftCalculator.hoursLabel(minutes)).font(.subheadline)
+                        Text(TrackerDuration.spoken(minutes)).font(.subheadline)
                         ProgressView(value: Double(minutes), total: Double(peak)).accessibilityHidden(true)
                     }
                     .accessibilityElement(children: .combine)
@@ -53,7 +53,7 @@ struct ActivityChart: View {
 
     @ViewBuilder private var detail: some View {
         if let selected, typeSize < .xxLarge {
-            Text("\(selected, format: .dateTime.month().day()) · \(ShiftCalculator.compactTime(activity.minutes[selected, default: 0]))")
+            Text("\(selected, format: .dateTime.month().day()) · \(TrackerDuration.compact(activity.minutes[selected, default: 0]))")
                 .font(.subheadline.bold()).foregroundStyle(TrackerTheme.accent)
         } else {
             Text("Paid hours").font(.footnote.weight(.medium)).foregroundStyle(TrackerTheme.muted)
@@ -70,7 +70,7 @@ struct ActivityChart: View {
                 .background(TrackerTheme.wash, in: Circle())
         }
         .buttonStyle(PressStyle())
-        .accessibilityLabel(delta < 0 ? "Previous seven days" : "Next seven days")
+        .accessibilityLabel(Text(LocalizedStringKey(delta < 0 ? "Previous seven days" : "Next seven days")))
     }
 
     private func dayButton(_ day: Date, peak: Int) -> some View {
@@ -105,7 +105,7 @@ struct ActivityChart: View {
         }
         .buttonStyle(PressStyle())
         .accessibilityLabel(day.formatted(date: .complete, time: .omitted))
-        .accessibilityValue(ShiftCalculator.hoursLabel(minutes))
+        .accessibilityValue(TrackerDuration.spoken(minutes))
         .accessibilityAddTraits(active ? .isSelected : [])
     }
 }

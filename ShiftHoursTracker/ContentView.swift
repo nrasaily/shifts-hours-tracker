@@ -249,7 +249,7 @@ struct ContentView: View {
         guard let period = selectedPeriod else { return "Choose dates" }
         let last = period.upperBound.addingTimeInterval(-1)
         let title = mode == .recurring ? (recurringDays == 7 ? "Weekly" : "Two weeks") : mode.rawValue
-        return title + " · " + (period.lowerBound..<last).formatted(.interval.month(.abbreviated).day().year())
+        return NSLocalizedString(title, comment: "Pay period label") + " · " + (period.lowerBound..<last).formatted(.interval.month(.abbreviated).day().year())
     }
 
     private var purchasesLink: some View {
@@ -289,7 +289,7 @@ struct ContentView: View {
                     csvDocument = PeriodCSV(shifts: visible, timeZone: calendar.timeZone, defaultCents: defaultCents)
                     exporting = true
                 } label: {
-                    Label(proStore.isPro ? "Export CSV" : "Export CSV · Pro", systemImage: "square.and.arrow.up")
+                    Label { Text(LocalizedStringKey(proStore.isPro ? "Export CSV" : "Export CSV · Pro")) } icon: { Image(systemName: "square.and.arrow.up") }
                         .font(.subheadline.weight(.semibold)).foregroundStyle(TrackerTheme.accent)
                         .frame(minHeight: 44).contentShape(Rectangle())
                 }

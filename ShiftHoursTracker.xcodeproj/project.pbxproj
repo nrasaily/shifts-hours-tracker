@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		5A1700000000000000000402 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5A1700000000000000000401 /* Localizable.xcstrings */; };
 		5A1700000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1700000000000000000001 /* ContentView.swift */; };
 		5A1700000000000000000004 /* Shift.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1700000000000000000003 /* Shift.swift */; };
 		5A1700000000000000000006 /* ShiftCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1700000000000000000005 /* ShiftCalculator.swift */; };
@@ -35,6 +36,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		5A1700000000000000000401 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		5A1700000000000000000001 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		5A1700000000000000000003 /* Shift.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shift.swift; sourceTree = "<group>"; };
 		5A1700000000000000000005 /* ShiftCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftCalculator.swift; sourceTree = "<group>"; };
@@ -79,6 +81,7 @@
 			isa = PBXGroup;
 			children = (
 				5A17000000000000000000A1 /* Assets.xcassets */,
+				5A1700000000000000000401 /* Localizable.xcstrings */,
 				5A17000000000000000000B1 /* PrivacyInfo.xcprivacy */,
 				5A1700000000000000000310 /* Account */,
 				5A1700000000000000000101 /* Design */,
@@ -217,6 +220,17 @@
 			knownRegions = (
 				en,
 				Base,
+				"es",
+				"fr",
+				"pt-BR",
+				"de",
+				"ru",
+				"ar",
+				"hi",
+				"zh-Hans",
+				"ja",
+				"bn",
+				"ne",
 			);
 			mainGroup = 5A170000000000000000000E;
 			packageReferences = (
@@ -238,6 +252,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				5A17000000000000000000A2 /* Assets.xcassets in Resources */,
+				5A1700000000000000000402 /* Localizable.xcstrings in Resources */,
 				5A17000000000000000000B2 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

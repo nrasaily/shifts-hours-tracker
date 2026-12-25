@@ -243,7 +243,7 @@ struct ShiftEditor: View {
                 Text("Hourly Rate (USD)").font(.subheadline.weight(.semibold))
                 HStack(spacing: 8) {
                     Text("$").foregroundStyle(TrackerTheme.muted).accessibilityHidden(true)
-                    TextField(defaultCents == nil ? "Enter rate" : "Use default", text: $shiftRateText)
+                    TextField("", text: $shiftRateText, prompt: Text(LocalizedStringKey(defaultCents == nil ? "Enter rate" : "Use default")))
                         .keyboardType(.decimalPad)
                         .focused($enteringRate)
                         .font(.headline.monospacedDigit())
@@ -265,7 +265,7 @@ struct ShiftEditor: View {
     private var rateHint: String {
         guard let cents = effectiveRate else { return "No rate set. You can still save hours." }
         if shiftRateText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return "Uses the dashboard default of $\(ShiftRateRules.text(from: cents))/hr."
+            return String(format: NSLocalizedString("Uses the dashboard default of $%@/hr.", comment: "Default hourly rate"), ShiftRateRules.text(from: cents))
         }
         if let shift, savedShiftName == shift.shiftName, shift.hourlyRateCents == cents {
             return "Saved with this shift. Other shifts won’t change."
@@ -280,9 +280,9 @@ struct ShiftEditor: View {
             SummaryTitle(title: "Shift preview", icon: "clock")
             switch preview {
             case .success(let minutes):
-                Text("\(ShiftCalculator.compactTime(minutes)) paid")
+                Text(verbatim: TrackerDuration.paid(minutes))
                     .font(.system(.title, design: .rounded).bold()).monospacedDigit()
-                    .accessibilityLabel("\(ShiftCalculator.hoursLabel(minutes)) paid")
+                    .accessibilityLabel(TrackerDuration.paid(minutes, spoken: true))
                 if rateIsValid, let cents = effectiveRate {
                     let pay = ShiftRateRules.pay(minutes: minutes, cents: cents)
                     Text("\(pay, format: .currency(code: "USD")) estimated before taxes")
@@ -305,7 +305,7 @@ struct ShiftEditor: View {
 
     private func choice(_ title: String, selected: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Text(title).font(.subheadline.bold()).padding(.vertical, 8)
+            Text(LocalizedStringKey(title)).font(.subheadline.bold()).padding(.vertical, 8)
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .foregroundStyle(selected ? .white : TrackerTheme.accent)
                 .background(selected ? TrackerTheme.cobalt : TrackerTheme.wash, in: RoundedRectangle(cornerRadius: 13))
@@ -315,7 +315,7 @@ struct ShiftEditor: View {
     }
 
     private func dateTimePicker(_ title: String, selection: Binding<Date>) -> some View {
-        let label = Text(title).font(.subheadline.weight(.semibold)).accessibilityHidden(true)
+        let label = Text(LocalizedStringKey(title)).font(.subheadline.weight(.semibold)).accessibilityHidden(true)
         let date = DatePicker("\(title) date", selection: selection, displayedComponents: .date).labelsHidden()
         let time = DatePicker("\(title) time", selection: selection, displayedComponents: .hourAndMinute).labelsHidden()
         return ViewThatFits(in: .horizontal) {
@@ -432,7 +432,7 @@ private struct ShiftNameWheel: View {
                 Note(text: "Scroll to choose a shift name.")
                 Picker("Shift name", selection: $selection) {
                     Text("None").tag(Choice.unnamed)
-                    ForEach(options, id: \.self) { name in Text(name).tag(Choice.named(name)) }
+                    ForEach(options, id: \.self) { name in ShiftNameLabels.text(name).tag(Choice.named(name)) }
                     Text("Custom name…").tag(Choice.custom)
                 }
                 .pickerStyle(.wheel)
@@ -456,5 +456,13 @@ private struct ShiftNameWheel: View {
         }
         .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.medium, .large])
         .presentationDragIndicator(.visible)
+    }
+}
+
+// Display translated presets without changing stored names or rate matching.
+enum ShiftNameLabels {
+    private static let presets = ["A", "B", "C", "D", "Weekday", "Weekend", "Morning", "Evening", "Night"]
+    static func text(_ name: String) -> Text {
+        presets.contains(name) ? Text(LocalizedStringKey(name)) : Text(verbatim: name)
     }
 }

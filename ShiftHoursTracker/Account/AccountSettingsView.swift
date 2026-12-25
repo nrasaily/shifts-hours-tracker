@@ -35,8 +35,11 @@ struct AccountSettingsView: View {
                         .accessibilityAddTraits(.isHeader)
                     Text("Manage sign-in and choose how your shift log is stored.")
                         .font(.subheadline)
-                    Label(account.user == nil ? "Signed out" : "Signed in",
-                          systemImage: account.user == nil ? "person.crop.circle" : "checkmark.circle")
+                    Label {
+                        Text(LocalizedStringKey(account.user == nil ? "Signed out" : "Signed in"))
+                    } icon: {
+                        Image(systemName: account.user == nil ? "person.crop.circle" : "checkmark.circle")
+                    }
                         .font(.caption.weight(.semibold))
                         .padding(.horizontal, 10).padding(.vertical, 6)
                         .background(.white.opacity(0.16), in: Capsule())
@@ -63,7 +66,7 @@ struct AccountSettingsView: View {
             }
             .alert("Account", isPresented: Binding(get: { notice != nil }, set: { if !$0 { notice = nil } })) {
                 Button("OK", role: .cancel) { notice = nil }
-            } message: { Text(notice ?? "") }
+            } message: { Text(LocalizedStringKey(notice ?? "")) }
             .confirmationDialog("Sign out of your account?", isPresented: $confirmSignOut, titleVisibility: .visible) {
                 Button("Sign out") { do { try account.signOut() } catch { notice = error.localizedDescription } }
                 Button("Cancel", role: .cancel) {}
@@ -105,7 +108,7 @@ struct AccountSettingsView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(PressStyle())
-            .accessibilityValue(showEmail ? "Expanded" : "Collapsed")
+            .accessibilityValue(Text(LocalizedStringKey(showEmail ? "Expanded" : "Collapsed")))
             if showEmail {
                 emailForm
             }
@@ -167,7 +170,7 @@ struct AccountSettingsView: View {
     private func signedInCard(_ user: FirebaseAuth.User) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             SectionTitle(title: "Signed in", icon: "person.crop.circle.fill")
-            Text(user.email ?? "App account")
+            (user.email.map { Text(verbatim: $0) } ?? Text("App account"))
                 .font(.headline).foregroundStyle(TrackerTheme.ink)
                 .textSelection(.enabled)
             if user.providerData.contains(where: { $0.providerID == "password" }) && !user.isEmailVerified {
@@ -262,6 +265,14 @@ struct AccountSettingsView_Previews: PreviewProvider {
                 .previewDisplayName("Light")
             AccountSettingsView().environmentObject(AccountService()).preferredColorScheme(.dark)
                 .previewDisplayName("Dark")
+            AccountSettingsView().environmentObject(AccountService())
+                .environment(\.locale, Locale(identifier: "es"))
+                .preferredColorScheme(.light)
+                .previewDisplayName("Spanish")
+            AccountSettingsView().environmentObject(AccountService())
+                .environment(\.locale, Locale(identifier: "ar"))
+                .environment(\.layoutDirection, .rightToLeft)
+                .previewDisplayName("Arabic")
         }
     }
 }

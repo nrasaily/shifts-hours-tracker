@@ -75,8 +75,8 @@ struct ProUpgradeView: View {
                 .background(TrackerTheme.wash, in: RoundedRectangle(cornerRadius: 12))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
-                Text(title).font(.headline)
-                Text(detail).font(.subheadline).foregroundStyle(TrackerTheme.muted)
+                Text(LocalizedStringKey(title)).font(.headline)
+                Text(LocalizedStringKey(detail)).font(.subheadline).foregroundStyle(TrackerTheme.muted)
             }
         }
         .accessibilityElement(children: .combine)

@@ -74,7 +74,7 @@ struct ActionLabel: View {
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: icon).accessibilityHidden(true)
-            Text(title)
+            Text(LocalizedStringKey(title))
         }
         .font(.headline)
         .multilineTextAlignment(.center)
@@ -138,7 +138,7 @@ struct SummaryTitle: View {
     let icon: String
 
     var body: some View {
-        Label(title, systemImage: icon)
+        Label { Text(LocalizedStringKey(title)) } icon: { Image(systemName: icon) }
             .font(.subheadline.weight(.semibold))
             .accessibilityAddTraits(.isHeader)
     }
@@ -174,7 +174,7 @@ struct SheetPage<Content: View>: View {
         .background(TrackerTheme.background)
         .tint(TrackerTheme.accent)
         .scrollDismissesKeyboard(.interactively)
-        .navigationTitle(title)
+        .navigationTitle(Text(LocalizedStringKey(title)))
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(TrackerTheme.background, for: .navigationBar)
     }
@@ -192,7 +192,7 @@ struct SectionTitle: View {
                 .frame(width: 30, height: 30)
                 .background(TrackerTheme.wash, in: Circle())
                 .accessibilityHidden(true)
-            Text(title).foregroundStyle(TrackerTheme.ink)
+            Text(LocalizedStringKey(title)).foregroundStyle(TrackerTheme.ink)
         }
         .font(.headline)
         .accessibilityAddTraits(.isHeader)
@@ -202,6 +202,24 @@ struct SectionTitle: View {
 struct Note: View {
     let text: String
     var body: some View {
-        Text(text).font(.footnote).foregroundStyle(TrackerTheme.muted).fixedSize(horizontal: false, vertical: true)
+        Text(LocalizedStringKey(text)).font(.footnote).foregroundStyle(TrackerTheme.muted).fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+// Keep display units localized while calculations remain in whole minutes.
+enum TrackerDuration {
+    static func compact(_ minutes: Int) -> String { format(minutes, style: .abbreviated) }
+    static func spoken(_ minutes: Int) -> String { format(minutes, style: .full) }
+    static func paid(_ minutes: Int, spoken: Bool = false) -> String {
+        String(format: NSLocalizedString("%@ paid", comment: "Paid duration"),
+               spoken ? Self.spoken(minutes) : compact(minutes))
+    }
+
+    private static func format(_ minutes: Int, style: DateComponentsFormatter.UnitsStyle) -> String {
+        let formatter = DateComponentsFormatter()
+        formatter.allowedUnits = [.hour, .minute]
+        formatter.unitsStyle = style
+        formatter.zeroFormattingBehavior = .dropLeading
+        return formatter.string(from: TimeInterval(minutes) * 60) ?? String(minutes)
     }
 }

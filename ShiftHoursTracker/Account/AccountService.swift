@@ -12,10 +12,10 @@ enum AccountFailure: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .unavailable: return "Account services have not been configured on this build."
-        case .invalidCredential: return "The sign-in response was incomplete. Please try again."
-        case .noPresenter: return "Unable to open Google sign-in. Please try again."
-        case .randomFailure: return "Unable to securely start Apple sign-in. Please try again."
+        case .unavailable: return NSLocalizedString("Account services have not been configured on this build.", comment: "Account error")
+        case .invalidCredential: return NSLocalizedString("The sign-in response was incomplete. Please try again.", comment: "Account error")
+        case .noPresenter: return NSLocalizedString("Unable to open Google sign-in. Please try again.", comment: "Account error")
+        case .randomFailure: return NSLocalizedString("Unable to securely start Apple sign-in. Please try again.", comment: "Account error")
         }
     }
 }

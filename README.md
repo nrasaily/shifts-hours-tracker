@@ -116,3 +116,11 @@ Run the Foundation checks on a Mac using the command in **Verification**. In Xco
 2. Open the shift-name wheel, scroll to a saved custom name, and tap Done. Check that Cancel leaves the selection unchanged. Add another “Warehouse” shift. Its rate should prefill to $20. Override it to $21 and save. The first Warehouse shift should remain at $20.
 3. Edit a rate, relaunch, and compare the dashboard total with the CSV. Verify names containing commas and quotes export correctly.
 4. Open an older shift without a saved rate. It should use the dashboard default until you save the shift with a rate. Back up important data before testing a SwiftData or iCloud migration.
+
+## Languages and account preview
+
+The app includes English and translations for Spanish, French, Brazilian Portuguese, German, Russian, Arabic, Hindi, Simplified Chinese, Japanese, Bengali and Nepali. The app follows the language selected in iOS. To try another language, open the app’s language setting in iOS Settings if available, then reopen the app.
+
+The string catalog is at `ShiftHoursTracker/Localizable.xcstrings`. Account, dashboard, shift entry, pay, reminders and purchase screens have translated core labels and guidance. Some dynamic text, third-party error messages, CSV headers and system sign-in dialogs may still appear in English or use the provider’s language. The translations are drafts and should be reviewed by native speakers before release. Currency calculations remain in USD.
+
+Open the person button on the overview to view Account & iCloud. The email form is expandable and Apple and Google sign-in are shown below it. The iCloud switch is independent. Firebase sign-in buttons require the configuration described above. Xcode previews for light and dark appearance are included in `AccountSettingsView.swift`.

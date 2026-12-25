@@ -56,7 +56,8 @@ enum LocalShiftReminder {
                 after: day.addingTimeInterval(-1), matching: clock, matchingPolicy: .nextTime,
                 repeatedTimePolicy: .first, direction: .forward
             ), calendar.isDate(fireAt, inSameDayAs: day), fireAt > now else { continue }
-            let id = prefix + String(Int(fireAt.timeIntervalSince1970))
+            let language = Bundle.main.preferredLocalizations.first ?? "en"
+            let id = prefix + String(Int(fireAt.timeIntervalSince1970)) + "." + language
             wanted[id] = fireAt
         }
 
@@ -67,8 +68,8 @@ enum LocalShiftReminder {
             date.calendar = calendar
             date.timeZone = plan.timeZone
             let content = UNMutableNotificationContent()
-            content.title = "Log today’s shift"
-            content.body = "If you worked today, take a moment to record your hours."
+            content.title = NSLocalizedString("Log today’s shift", comment: "Local reminder title")
+            content.body = NSLocalizedString("If you worked today, take a moment to record your hours.", comment: "Local reminder body")
             content.sound = .default
             let trigger = UNCalendarNotificationTrigger(dateMatching: date, repeats: false)
             do {

@@ -22,10 +22,10 @@ struct EarningsCard: View {
             if let earnings {
                 Money(amount: earnings)
             } else {
-                Text(ShiftCalculator.compactTime(minutes))
+                Text(TrackerDuration.compact(minutes))
                     .font(.system(.largeTitle, design: .rounded, weight: .bold))
                     .monospacedDigit()
-                    .accessibilityLabel(ShiftCalculator.hoursLabel(minutes))
+                    .accessibilityLabel(TrackerDuration.spoken(minutes))
                 if minutes > 0 {
                     Text("Set a default rate to include shifts missing a rate.")
                         .font(.subheadline)
@@ -36,11 +36,11 @@ struct EarningsCard: View {
                 : AnyLayout(HStackLayout(alignment: .top, spacing: 12))
             layout {
                 if earnings != nil {
-                    metric("Paid hours", icon: "clock", value: ShiftCalculator.compactTime(minutes),
-                           spoken: ShiftCalculator.hoursLabel(minutes))
+                    metric("Paid hours", icon: "clock", value: TrackerDuration.compact(minutes),
+                           spoken: TrackerDuration.spoken(minutes))
                 } else {
-                    metric("Unpaid breaks", icon: "cup.and.saucer", value: ShiftCalculator.compactTime(breakMinutes),
-                           spoken: ShiftCalculator.hoursLabel(breakMinutes))
+                    metric("Unpaid breaks", icon: "cup.and.saucer", value: TrackerDuration.compact(breakMinutes),
+                           spoken: TrackerDuration.spoken(breakMinutes))
                 }
                 metric("Shifts", icon: "calendar", value: String(count), spoken: String(count))
             }
@@ -48,7 +48,7 @@ struct EarningsCard: View {
     }
 
     private var title: some View {
-        Text(earnings == nil ? "Paid hours" : "Estimated earnings")
+        Text(LocalizedStringKey(earnings == nil ? "Paid hours" : "Estimated earnings"))
             .font(.subheadline.weight(.semibold))
     }
 
@@ -77,7 +77,7 @@ struct EarningsCard: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 6) {
                 Image(systemName: icon)
-                Text(title)
+                Text(LocalizedStringKey(title))
             }
             .font(.footnote.weight(.medium))
             Text(value).font(.system(.title3, design: .rounded, weight: .bold)).monospacedDigit()

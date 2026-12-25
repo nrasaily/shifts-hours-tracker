@@ -43,7 +43,7 @@ struct PeriodSettings: View {
                             HStack(spacing: 12) {
                                 Image(systemName: choice.icon)
                                     .frame(width: 24).accessibilityHidden(true)
-                                Text(choice.rawValue).font(.headline)
+                                Text(LocalizedStringKey(choice.rawValue)).font(.headline)
                                 if choice == .recurring && !isPro {
                                     Text("Pro").font(.caption.weight(.semibold))
                                         .foregroundStyle(TrackerTheme.accent)

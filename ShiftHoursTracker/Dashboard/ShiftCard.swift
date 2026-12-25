@@ -49,7 +49,11 @@ struct ShiftCard: View {
                 }
                 HStack(spacing: 6) {
                     Image(systemName: "cup.and.saucer").accessibilityHidden(true)
-                    Text(shift.unpaidBreak == 0 ? "No unpaid break" : "\(shift.unpaidBreak) min unpaid break")
+                    if shift.unpaidBreak == 0 {
+                        Text("No unpaid break")
+                    } else {
+                        Text("\(shift.unpaidBreak) min unpaid break")
+                    }
                 }
                 .font(.footnote).foregroundStyle(TrackerTheme.muted)
             }
@@ -61,16 +65,16 @@ struct ShiftCard: View {
     }
 
     private var title: some View {
-        Text(shift.shiftName ?? shift.start.formatted(.dateTime.weekday(.wide)))
+        (shift.shiftName.map { ShiftNameLabels.text($0) } ?? Text(verbatim: shift.start.formatted(.dateTime.weekday(.wide))))
             .font(.headline)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityHidden(shift.shiftName == nil)
     }
 
     private var duration: some View {
-        Text(ShiftCalculator.compactTime(shift.paidMinutes))
+        Text(TrackerDuration.compact(shift.paidMinutes))
             .font(.system(.headline, design: .rounded)).monospacedDigit()
             .foregroundStyle(TrackerTheme.accent)
-            .accessibilityLabel("\(ShiftCalculator.hoursLabel(shift.paidMinutes)) paid")
+            .accessibilityLabel(TrackerDuration.paid(shift.paidMinutes, spoken: true))
     }
 }

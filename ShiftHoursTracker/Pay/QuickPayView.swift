@@ -30,10 +30,10 @@ struct QuickPayView: View {
                     SummaryTitle(title: "Estimated gross pay", icon: "bolt.fill")
                     if let pay {
                         Money(amount: pay)
-                        Text(includeWeeklyOvertime ? "With weekly overtime" : "Straight time")
+                        Text(LocalizedStringKey(includeWeeklyOvertime ? "With weekly overtime" : "Straight time"))
                             .font(.subheadline)
                     } else {
-                        Text(includeWeeklyOvertime ? weeklyOvertimeHint : hint)
+                        Text(LocalizedStringKey(includeWeeklyOvertime ? weeklyOvertimeHint : hint))
                     }
                 }
                 .accessibilityElement(children: .combine)
@@ -75,11 +75,11 @@ struct QuickPayView: View {
 
     private func field(_ title: String, example: String, text: Binding<String>, input: Input) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.subheadline.bold()).accessibilityHidden(true)
-            TextField(example, text: text)
+            Text(LocalizedStringKey(title)).font(.subheadline.bold()).accessibilityHidden(true)
+            TextField("", text: text, prompt: Text(LocalizedStringKey(example)))
                 .font(.title3.weight(.semibold).monospacedDigit())
                 .keyboardType(.decimalPad).focused($focusedField, equals: input)
-                .accessibilityLabel(title).inputSurface(focused: focusedField == input)
+                .accessibilityLabel(Text(LocalizedStringKey(title))).inputSurface(focused: focusedField == input)
         }
     }
 
@@ -88,7 +88,7 @@ struct QuickPayView: View {
             Text(amount, format: .currency(code: "USD")).monospacedDigit().fontWeight(.semibold)
                 .foregroundStyle(TrackerTheme.accent)
         } label: {
-            Text(name)
+            Text(LocalizedStringKey(name))
             Text("\(hours, format: .number.precision(.fractionLength(0...4))) hours")
         }
     }

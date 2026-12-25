@@ -13,6 +13,7 @@ struct ContentView: View {
     @AppStorage(ShiftReminderDefaults.weekdayMask) private var shiftReminderWeekdays = ShiftReminderDefaults.weekdays
     @AppStorage(ShiftReminderDefaults.minuteOfDay) private var shiftReminderTime = ShiftReminderDefaults.eightPM
     @State private var showShiftReminderSettings = false
+    @State private var showAccount = false
 
     private var shiftReminderSnapshot: ShiftReminderSnapshot {
         ShiftReminderSnapshot(
@@ -141,6 +142,7 @@ struct ContentView: View {
             .task(id: shiftReminderSnapshot) { [snapshot = shiftReminderSnapshot] in
                 await LocalShiftReminder.sync(snapshot)
             }
+            .sheet(isPresented: $showAccount) { AccountSettingsView() }
             .sheet(isPresented: $showQuickPay) {
                 QuickPayView(defaultRate: rateText)
             }
@@ -178,6 +180,17 @@ struct ContentView: View {
                         .accessibilityAddTraits(.isHeader)
                 }
                 Spacer(minLength: 6)
+                Button { showAccount = true } label: {
+                    Image(systemName: "person.crop.circle")
+                        .font(.title3.weight(.medium))
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                        .foregroundStyle(TrackerTheme.accent)
+                        .frame(width: 46, height: 46)
+                        .background(TrackerTheme.surface, in: Circle())
+                        .overlay(Circle().strokeBorder(TrackerTheme.line))
+                }
+                .buttonStyle(PressStyle())
+                .accessibilityLabel("Account and iCloud")
                 Button { showShiftReminderSettings = true } label: {
                     Image(systemName: shiftRemindersEnabled ? "bell.badge.fill" : "bell")
                         .font(.title3.weight(.medium))

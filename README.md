@@ -1,6 +1,6 @@
 # Shift & Hours Tracker
 
-An iPhone shift log with a pay-period dashboard, daily activity and CSV export. Shifts live in a local SwiftData store. The app uses no account, cloud sync, ads or analytics.
+An iPhone shift log with a pay-period dashboard, daily activity and CSV export. Shifts live in a SwiftData store. Optional Firebase sign-in and opt-in iCloud sync can be configured by the developer. The app does not include ads or Google Analytics.
 
 ## Run in Xcode
 
@@ -51,7 +51,7 @@ These checks cover duration and rate validation, rounding, daylight saving, recu
 
 ## Configure Shift & Hours Pro
 
-The app uses StoreKit 2 for the non-consumable product `com.shiftandhours.tracker.pro`. The price shown in the app comes from StoreKit. The suggested US price is $6.99, subject to the price points available in App Store Connect.
+The app uses StoreKit 2 for the non-consumable product `com.shiftandhours.tracker.pro`. The price shown in the app comes from StoreKit. The suggested US price is $10.99, subject to the price points available in App Store Connect.
 
 1. In App Store Connect, create the app with the same bundle identifier as the signed Xcode target. If you change the bundle identifier, use the identifier registered for your app.
 2. In **Monetization > In-App Purchases**, create a **Non-Consumable** with product ID `com.shiftandhours.tracker.pro`. Add its display name, description, price and review screenshot.
@@ -60,3 +60,42 @@ The app uses StoreKit 2 for the non-consumable product `com.shiftandhours.tracke
 5. Submit the in-app purchase with the app version for review. Product availability and approval are managed in App Store Connect.
 
 The StoreKit code verifies transactions and listens for updates. No purchase is simulated or unlocked when the product is unavailable. Existing shift records remain accessible without Pro.
+
+## Account and iCloud setup
+
+The person button on the overview opens **Account & iCloud**. Email/password, Apple and Google sign-in use Firebase Authentication. Users can link providers, reset a password, verify email, sign out and request account deletion in the app. Account deletion removes the Firebase identity and revokes Apple tokens when applicable. Shift records remain separate on the device and in the user's private iCloud database.
+
+Sign-in is optional. Firebase does not store or sync shifts. iCloud sync is an independent opt-in using the device's Apple Account. It syncs only the SwiftData Shift model. Rates, preferences, reminders and purchases retain their existing storage behavior. Signing out of the app does not remove local shifts. Turn sync off and reopen the app before changing iCloud accounts on a shared device.
+
+### Configure Firebase and providers
+
+1. Create or select a Firebase project and register an iOS app with the **exact** bundle identifier used by the signed Xcode target. The repository default is `com.shiftandhours.tracker`.
+2. Download `GoogleService-Info.plist` from Firebase. Add it to the app target in Xcode with **Copy items if needed** and target membership enabled. It is ignored by Git. Never commit private keys, certificates or service account credentials.
+3. In Firebase Authentication, enable **Email/Password**, **Apple** and **Google**. Configure Apple's Services ID and OAuth code flow for token revocation following the Firebase Apple guide. Configure Apple private email relay for Firebase verification and reset emails if using Hide My Email.
+4. Add **Sign in with Apple** under the target's **Signing & Capabilities**. Select your own Apple developer team.
+5. In target **Build Settings**, set `GOOGLE_REVERSED_CLIENT_ID` to the `REVERSED_CLIENT_ID` value from the downloaded plist for each configuration. The app's Info.plist uses this setting for the Google callback URL scheme. Confirm the plist also contains `CLIENT_ID`.
+6. Rebuild. Without a matching Firebase plist, sign-in remains unavailable and local tracking continues to work. Review Firebase's data disclosures and your privacy policy before release.
+
+### Configure private iCloud sync
+
+1. In **Signing & Capabilities**, add **iCloud**, enable **CloudKit**, and create or select a container belonging to your Apple developer team. Add **Background Modes > Remote notifications** for CloudKit updates.
+2. Set the target build setting `SHIFT_CLOUDKIT_CONTAINER` to the exact container identifier, such as `iCloud.com.example.shifts`, in each configuration. Leave it empty to keep the app local-only. Verify the signed app has the matching iCloud entitlements.
+3. Build on a device signed into iCloud. Open **Account & iCloud**, enable sync, then close and reopen the app. SwiftData uses the existing local store with the private CloudKit database. Sync is asynchronous.
+4. Test with two devices using the same Apple Account. Test existing records, edits, deletions, offline changes and relaunch. Check the CloudKit development schema and deploy it to production before submitting a release.
+5. If opening the store fails with sync enabled, choose **Use local storage on next launch** on the recovery screen, then reopen the app. Keep a backup of important records before testing migrations or cloud sync.
+
+### Account verification checklist
+
+- Check email creation, verification, password reset, invalid credentials and cancellation.
+- Check Apple and Google sign-in, linking, sign-out and sign-in again. Resolve provider conflicts by signing into the existing account and linking the new provider.
+- Test account deletion after reauthentication for each provider, including Apple token revocation. Verify local shifts remain available.
+- Test an unconfigured build and a device without iCloud. Local tracking must remain usable.
+- Verify the production Firebase project, email templates, Apple configuration, CloudKit entitlements and App Store privacy disclosures before release.
+
+Official setup references
+
+- https://firebase.google.com/docs/auth/ios/password-auth
+- https://firebase.google.com/docs/auth/ios/apple
+- https://firebase.google.com/docs/auth/ios/google-signin
+- https://developer.apple.com/documentation/swiftdata/syncing-model-data-across-a-persons-devices
+- https://firebase.google.com/docs/ios/app-store-data-collection

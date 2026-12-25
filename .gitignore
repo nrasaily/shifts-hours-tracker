@@ -1,0 +1,8 @@
+# Local developer and service configuration
+GoogleService-Info.plist
+*.p8
+*.p12
+*.mobileprovision
+xcuserdata/
+DerivedData/
+.build/

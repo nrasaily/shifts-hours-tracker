@@ -3,9 +3,9 @@ import SwiftData
 
 @Model
 final class Shift {
-    var start: Date
-    var end: Date
-    var unpaidBreak: Int
+    var start: Date = .now
+    var end: Date = .now
+    var unpaidBreak: Int = 0
     // SHIFT_NAMES_V1
     var shiftName: String? = nil
 

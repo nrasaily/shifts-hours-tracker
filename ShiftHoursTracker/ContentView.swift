@@ -5,6 +5,7 @@ import UniformTypeIdentifiers
 struct ContentView: View {
     @Environment(\.layoutDirection) private var layoutDirection
     @EnvironmentObject private var proStore: ProStore
+    @EnvironmentObject private var account: AccountService
     @State private var showPro = false
     @State private var proAfterPeriod = false
     @State private var showQuickPay = false
@@ -218,6 +219,13 @@ struct ContentView: View {
                 .buttonStyle(PressStyle())
                 .accessibilityLabel("Shift reminders")
                 .accessibilityValue(Text(LocalizedStringKey(shiftRemindersEnabled ? "Reminders on" : "Reminders off")))
+            }
+            if let name = account.displayName {
+                Text("Welcome, \(name)")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(TrackerTheme.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 6)
             }
             Button { showPeriod = true } label: {
                 HStack(spacing: 7) {

@@ -1,5 +1,17 @@
 import SwiftUI
 
+/// Only show a published, developer-configured HTTPS URL.
+enum ReleaseLinks {
+    static var privacyPolicy: URL? {
+        guard let value = Bundle.main.object(forInfoDictionaryKey: "ShiftPrivacyPolicyURL") as? String,
+              !value.contains("$("),
+              let url = URL(string: value.trimmingCharacters(in: .whitespacesAndNewlines)),
+              url.scheme?.lowercased() == "https", url.host?.isEmpty == false,
+              url.user == nil, url.password == nil else { return nil }
+        return url
+    }
+}
+
 struct ProUpgradeView: View {
     @EnvironmentObject private var store: ProStore
     @Environment(\.dismiss) private var dismiss
@@ -58,8 +70,14 @@ struct ProUpgradeView: View {
                     Link("Manage subscription", destination: URL(string: "https://apps.apple.com/account/subscriptions")!)
                         .frame(minHeight: 44)
                 }
+                if let url = ReleaseLinks.privacyPolicy {
+                    Link("Privacy Policy", destination: url)
+                        .font(.footnote)
+                        .frame(minHeight: 44)
+                }
                 Link("Terms of Use", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
                     .font(.footnote)
+                    .frame(minHeight: 44)
                 if store.isBusy { ProgressView() }
                 if let message = store.message {
                     Text(LocalizedStringKey(message)).font(.footnote).foregroundStyle(TrackerTheme.muted)

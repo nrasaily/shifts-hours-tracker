@@ -49,6 +49,7 @@ python3 Checks/check_account_configuration.py
 python3 Checks/check_subscription_configuration.py
 python3 Checks/check_arabic_layout.py
 python3 Checks/check_localizations.py
+python3 Checks/check_release_readiness.py
 ```
 
 Pass the path to a built `ShiftHoursTracker.app` as an optional argument to `Checks/check_localizations.py` to verify all 12 compiled language resources against the catalog. The Foundation checks also test localized digits and decimal separators. CSV rates and pay retain two decimal places with a period.
@@ -75,13 +76,13 @@ Pass the path to a built `ShiftHoursTracker.app` as an optional argument to `Che
 
 ## Configure Shift & Hours Pro
 
-The app uses StoreKit 2 for the annual auto-renewable product `com.shiftandhours.tracker.pro.annual`. The target US price is $6.99 per year. StoreKit supplies the localized price shown in the app. Set the price in App Store Connect before testing or release.
+The app uses StoreKit 2 for the annual auto-renewable product `com.shiftandhours.tracker.pro.annual`. The target US price is $10.99 per year. StoreKit supplies the localized price shown in the app. Set the price in App Store Connect before testing or release.
 
 1. In App Store Connect, open the app and create a subscription group under **Monetization > Subscriptions**.
-2. Create an **Auto-Renewable Subscription** with product ID `com.shiftandhours.tracker.pro.annual` and duration **1 year**. Set the US price to **$6.99** if available, and review prices for other storefronts. Add localized names, descriptions, availability and a review screenshot.
+2. Create an **Auto-Renewable Subscription** with product ID `com.shiftandhours.tracker.pro.annual` and duration **1 year**. Set the US price to **$10.99** if available, and review prices for other storefronts. Add localized names, descriptions, availability and a review screenshot.
 3. Accept the Paid Apps Agreement and complete tax and banking information.
 4. Test purchase, restore, cancellation, renewal, expiration and billing grace period with a StoreKit sandbox account or TestFlight. Verify that the app displays the StoreKit price and that Pro tools lock after entitlement ends. Shift records remain accessible.
-5. Submit the subscription with the app version for review. Add your published privacy policy link to the app before submission. The paywall links to Apple’s standard Terms of Use.
+5. Submit the subscription with the app version for review. Add your published privacy policy link to the app before submission. The paywall links to Apple’s standard Terms of Use. Set the target build setting `SHIFT_PRIVACY_POLICY_URL` to the confirmed public HTTPS policy URL in both Debug and Release. The Account & iCloud screen and paywall show the link when configured. Do not submit a build without a published policy and working link; see [the draft](PRIVACY_POLICY.md) and [release checklist](RELEASE_READINESS.md).
 
 Previously purchased lifetime access under `com.shiftandhours.tracker.pro` is still honored and can be restored. The app no longer offers the lifetime product for sale. Do not reuse that product ID for the subscription.
 
@@ -90,7 +91,9 @@ Previously purchased lifetime access under `com.shiftandhours.tracker.pro` is st
 
 The person button on the overview opens **Account & iCloud**. Email/password, Apple and Google sign-in use Firebase Authentication. Users can link providers, reset a password, verify email, sign out and request account deletion in the app. Account deletion removes the Firebase identity and revokes Apple tokens when applicable. Shift records remain separate on the device and in the user's private iCloud database.
 
-Sign-in is optional. Firebase does not store or sync shifts. iCloud sync is an independent opt-in using the device's Apple Account. It syncs only the SwiftData Shift model, including the saved rate and its optional update time. The dashboard default, preferences, reminders and purchases retain their existing storage behavior. Signing out of the app does not remove local shifts. Turn sync off and reopen the app before changing iCloud accounts on a shared device.
+Sign-in is optional. The account screen now shows the signed-in identity's name and email, permits editing the display name, and offers an optional name when creating an email account. A greeting appears on Overview when a name is available. If post-creation profile setup or verification email delivery fails, the app reports that the account was created and directs the user to account settings.
+
+**Important: App sign-in is not a shift-data isolation or access-control boundary.** The existing SwiftData log is device-local and shared by app sign-ins on this device; signing out does not hide it. The sign-in screen requires acknowledgment of this distinction, and the log is not migrated or deleted by the account UI. Do not use different Firebase accounts as separate private shift logs on a shared device. Account-scoped data storage would require an explicit legacy-data ownership and iCloud migration decision, followed by tested rollback and migration on a Mac. Firebase does not store or sync shifts. iCloud sync is an independent opt-in using the device's Apple Account. It syncs only the SwiftData Shift model, including the saved rate and its optional update time. The dashboard default, preferences, reminders and purchases retain their existing storage behavior. Signing out of the app does not remove local shifts. Turn sync off and reopen the app before changing iCloud accounts on a shared device.
 
 ### Configure Firebase and providers
 
@@ -112,7 +115,7 @@ Sign-in is optional. Firebase does not store or sync shifts. iCloud sync is an i
 ### Account verification checklist
 
 - Check email creation, verification, password reset, invalid credentials and cancellation.
-- Check Apple and Google sign-in, linking, sign-out and sign-in again. Resolve provider conflicts by signing into the existing account and linking the new provider.
+- Check Apple and Google sign-in, linking, sign-out and sign-in again. With test accounts, verify the welcome name and email change correctly, name editing persists, drafts are cleared on identity changes, and the shared-log warning is acknowledged before sign-in. Confirm the existing local records have not moved or been deleted. Resolve provider conflicts by signing into the existing account and linking the new provider.
 - Test account deletion after reauthentication for each provider, including Apple token revocation. Verify local shifts remain available.
 - Test an unconfigured build and a device without iCloud. Local tracking must remain usable.
 - Verify the production Firebase project, email templates, Apple configuration, CloudKit entitlements and App Store privacy disclosures before release.

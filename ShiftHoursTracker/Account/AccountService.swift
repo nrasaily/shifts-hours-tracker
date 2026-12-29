@@ -8,7 +8,7 @@ import SwiftUI
 import UIKit
 
 enum AccountFailure: LocalizedError {
-    case unavailable, invalidCredential, noPresenter, randomFailure
+    case unavailable, invalidCredential, noPresenter, randomFailure, invalidDisplayName
 
     var errorDescription: String? {
         switch self {
@@ -16,6 +16,7 @@ enum AccountFailure: LocalizedError {
         case .invalidCredential: return NSLocalizedString("The sign-in response was incomplete. Please try again.", comment: "Account error")
         case .noPresenter: return NSLocalizedString("Unable to open Google sign-in. Please try again.", comment: "Account error")
         case .randomFailure: return NSLocalizedString("Unable to securely start Apple sign-in. Please try again.", comment: "Account error")
+        case .invalidDisplayName: return NSLocalizedString("Use a name with 1–80 characters.", comment: "Account error")
         }
     }
 }
@@ -34,6 +35,12 @@ enum AppleNonce {
     }
 }
 
+enum EmailSignInOutcome {
+    case signedIn
+    case created
+    case createdNeedsAttention
+}
+
 @MainActor
 final class AccountService: ObservableObject {
     @Published private(set) var configured = false
@@ -48,8 +55,13 @@ final class AccountService: ObservableObject {
         configured = FirebaseApp.app() != nil
         guard configured else { return }
         user = Auth.auth().currentUser
-        listener = Auth.auth().addStateDidChangeListener { [weak self] _, user in
-            Task { @MainActor in self?.user = user }
+        listener = Auth.auth().addStateDidChangeListener { [weak self] _, _ in
+            // Read the current identity on the main actor rather than publishing a
+            // potentially stale callback from an earlier account.
+            Task { @MainActor in
+                guard let self, self.configured else { return }
+                self.user = Auth.auth().currentUser
+            }
         }
     }
 
@@ -68,14 +80,58 @@ final class AccountService: ObservableObject {
         return Auth.auth()
     }
 
-    func emailSignIn(_ email: String, password: String, create: Bool) async throws {
+    /// A provider can omit a name (for example, Apple after the first authorization).
+    /// Never infer a name from an email address or store a previous account's name.
+    var displayName: String? {
+        guard let user else { return nil }
+        let candidates = [user.displayName] + user.providerData.map(\.displayName)
+        return candidates.compactMap { name in
+            name?.trimmingCharacters(in: .whitespacesAndNewlines)
+        }.first(where: { !$0.isEmpty })
+    }
+
+    func emailSignIn(_ email: String, password: String, create: Bool,
+                     displayName: String = "") async throws -> EmailSignInOutcome {
         let auth = try requireAuth()
         if create {
+            let name = displayName.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard name.count <= 80 else { throw AccountFailure.invalidDisplayName }
             let result = try await auth.createUser(withEmail: email, password: password)
-            try await result.user.sendEmailVerification()
-        } else {
-            _ = try await auth.signIn(withEmail: email, password: password)
+            user = auth.currentUser
+            // Creation has already succeeded. A later profile or email-delivery
+            // failure must not be reported as a failed account creation.
+            var needsAttention = false
+            if !name.isEmpty {
+                do { try await saveDisplayName(name, for: result.user) }
+                catch { needsAttention = true }
+            }
+            do { try await result.user.sendEmailVerification() }
+            catch { needsAttention = true }
+            user = auth.currentUser
+            return needsAttention ? .createdNeedsAttention : .created
         }
+        _ = try await auth.signIn(withEmail: email, password: password)
+        user = auth.currentUser
+        return .signedIn
+    }
+
+    func updateDisplayName(_ rawName: String) async throws {
+        guard let current = try requireAuth().currentUser else {
+            throw AccountFailure.invalidCredential
+        }
+        try await saveDisplayName(rawName, for: current)
+    }
+
+    private func saveDisplayName(_ rawName: String, for current: FirebaseAuth.User) async throws {
+        let name = rawName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard (1...80).contains(name.count) else { throw AccountFailure.invalidDisplayName }
+        guard try requireAuth().currentUser?.uid == current.uid else {
+            throw AccountFailure.invalidCredential
+        }
+        let change = current.createProfileChangeRequest()
+        change.displayName = name
+        try await change.commitChanges()
+        user = Auth.auth().currentUser
     }
 
     func resetPassword(_ email: String) async throws {
@@ -90,6 +146,7 @@ final class AccountService: ObservableObject {
     func appleSignIn(_ credential: ASAuthorizationAppleIDCredential, nonce: String) async throws {
         let auth = try requireAuth()
         _ = try await auth.signIn(with: appleCredential(credential, nonce: nonce))
+        user = auth.currentUser
     }
 
     private func appleCredential(_ credential: ASAuthorizationAppleIDCredential, nonce: String) throws -> AuthCredential {
@@ -118,6 +175,7 @@ final class AccountService: ObservableObject {
         let auth = try requireAuth()
         let credential = try await googleCredential()
         _ = try await auth.signIn(with: credential)
+        user = auth.currentUser
     }
 
     func linkApple(_ credential: ASAuthorizationAppleIDCredential, nonce: String) async throws {
@@ -145,6 +203,7 @@ final class AccountService: ObservableObject {
 
     func signOut() throws {
         try requireAuth().signOut()
+        user = nil
         GIDSignIn.sharedInstance.signOut()
     }
 

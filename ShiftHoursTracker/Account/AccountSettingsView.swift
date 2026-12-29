@@ -11,6 +11,10 @@ struct AccountSettingsView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var email = ""
     @State private var password = ""
+    @State private var newAccountName = ""
+    @State private var profileName = ""
+    @State private var editingName = false
+    @State private var understandsSharedLog = false
     @State private var creating = false
     @State private var showEmail = true
     @State private var busy = false
@@ -45,6 +49,12 @@ struct AccountSettingsView: View {
                         .padding(.horizontal, 10).padding(.vertical, 6)
                         .background(.white.opacity(0.16), in: Capsule())
                 }
+                Label("Shift records are shared by app sign-ins on this device. Sign-in does not provide a separate or locked shift log.",
+                      systemImage: "lock.shield")
+                    .font(.footnote)
+                    .foregroundStyle(TrackerTheme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .panel(padding: 14)
                 if let user = account.user {
                     signedInCard(user)
                 } else {
@@ -56,11 +66,29 @@ struct AccountSettingsView: View {
                     .font(.footnote)
                     .foregroundStyle(TrackerTheme.muted)
                     .padding(.horizontal, 4)
+                if let url = ReleaseLinks.privacyPolicy {
+                    Link("Privacy Policy", destination: url)
+                        .font(.footnote)
+                        .frame(minHeight: 44)
+                }
             }
             .disabled(busy)
             .task { await account.refreshUser() }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active { Task { await account.refreshUser() } }
+            }
+            .onChange(of: account.user?.uid) { _, _ in
+                // Do not carry a previous identity's draft information into a new session.
+                email = ""
+                password = ""
+                newAccountName = ""
+                profileName = ""
+                editingName = false
+                creating = false
+                linkingPassword = false
+                appleLinkConsent = false
+                understandsSharedLog = false
+                nonce = nil
             }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
@@ -69,10 +97,10 @@ struct AccountSettingsView: View {
                 Button("OK", role: .cancel) { notice = nil }
             } message: { Text(LocalizedStringKey(notice ?? "")) }
             .confirmationDialog("Sign out of your account?", isPresented: $confirmSignOut, titleVisibility: .visible) {
-                Button("Sign out") { do { try account.signOut() } catch { notice = error.localizedDescription } }
+                Button("Sign out", role: .destructive) { do { try account.signOut() } catch { notice = error.localizedDescription } }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("Shift records will remain on this device.")
+                Text("Signing out does not hide or delete the shift log on this device.")
             }
             .sheet(isPresented: $deleting) {
                 DeleteAccountView().environmentObject(account)
@@ -84,6 +112,9 @@ struct AccountSettingsView: View {
         VStack(alignment: .leading, spacing: 14) {
             SectionTitle(title: "Sign in", icon: "person.crop.circle")
             Note(text: "Optional. Choose a sign-in method to create or access your app account.")
+            Toggle("I understand that signing in does not switch shift logs.", isOn: $understandsSharedLog)
+                .font(.subheadline)
+                .tint(TrackerTheme.cobalt)
             if !account.configured {
                 Label("Sign-in is not configured in this build. You can still track shifts locally.",
                       systemImage: "info.circle")
@@ -115,12 +146,12 @@ struct AccountSettingsView: View {
             }
             Divider()
             appleButton()
-                .disabled(!account.configured)
+                .disabled(!account.configured || !understandsSharedLog)
             GoogleSignInButton(scheme: colorScheme == .dark ? .dark : .light) {
                 run { try await account.googleSignIn() }
             }
             .frame(height: 46)
-            .disabled(!account.configured)
+            .disabled(!account.configured || !understandsSharedLog)
         }
         .panel()
     }
@@ -137,6 +168,15 @@ struct AccountSettingsView: View {
                 }
                 .pickerStyle(.segmented)
             }
+            if creating {
+                TextField("Display name (optional)", text: $newAccountName)
+                    .textContentType(.name)
+                    .textInputAutocapitalization(.words)
+                    .inputSurface()
+                if newAccountName.trimmingCharacters(in: .whitespacesAndNewlines).count > 80 {
+                    Note(text: "Use a name with 1–80 characters.")
+                }
+            }
             TextField("Email address", text: $email)
                 .keyboardType(.emailAddress)
                 .textContentType(.emailAddress)
@@ -150,15 +190,24 @@ struct AccountSettingsView: View {
             }
             Button {
                 run {
-                    try await account.emailSignIn(cleanEmail, password: password, create: creating)
+                    let result = try await account.emailSignIn(cleanEmail, password: password,
+                                                               create: creating, displayName: newAccountName)
                     password = ""
-                    if creating { notice = "Account created. Check your email for a verification link." }
+                    newAccountName = ""
+                    switch result {
+                    case .signedIn: break
+                    case .created:
+                        notice = "Account created. Check your email for a verification link."
+                    case .createdNeedsAttention:
+                        notice = "Account created. Check your display name and verification email in account settings."
+                    }
                 }
             } label: {
                 ActionLabel(title: creating ? "Create account" : "Sign in", icon: "arrow.forward", primary: true)
             }
             .buttonStyle(PressStyle())
-            .disabled(!account.configured || !validEmail || password.count < 6)
+            .disabled(!account.configured || !understandsSharedLog || !validEmail || password.count < 6 ||
+                      (creating && newAccountName.trimmingCharacters(in: .whitespacesAndNewlines).count > 80))
             if !creating {
                 Button("Reset password") {
                     run {
@@ -176,15 +225,59 @@ struct AccountSettingsView: View {
     private func signedInCard(_ user: FirebaseAuth.User) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             SectionTitle(title: "Signed in", icon: "person.crop.circle.fill")
+            if let name = account.displayName {
+                Text(verbatim: name)
+                    .font(.title2.weight(.bold))
+                    .foregroundStyle(TrackerTheme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .textSelection(.enabled)
+            }
             (user.email.map { Text(verbatim: $0) } ?? Text("App account"))
-                .font(.headline).foregroundStyle(TrackerTheme.ink)
+                .font(.subheadline).foregroundStyle(TrackerTheme.muted)
                 .textSelection(.enabled)
+                .fixedSize(horizontal: false, vertical: true)
+            if editingName {
+                TextField("Display name", text: $profileName)
+                    .textContentType(.name)
+                    .textInputAutocapitalization(.words)
+                    .inputSurface()
+                if !(1...80).contains(profileName.trimmingCharacters(in: .whitespacesAndNewlines).count) {
+                    Note(text: "Use a name with 1–80 characters.")
+                }
+                Button("Save") {
+                    run {
+                        try await account.updateDisplayName(profileName)
+                        profileName = ""
+                        editingName = false
+                    }
+                }
+                .disabled(!(1...80).contains(profileName.trimmingCharacters(in: .whitespacesAndNewlines).count))
+                Button("Cancel") {
+                    profileName = ""
+                    editingName = false
+                }
+            } else {
+                Button("Edit name") {
+                    profileName = account.displayName ?? ""
+                    editingName = true
+                }
+                .font(.subheadline.weight(.semibold))
+            }
             if user.providerData.contains(where: { $0.providerID == "password" }) && !user.isEmailVerified {
                 Button("Send verification email") {
                     run { try await account.sendVerification(); notice = "Verification email sent." }
                 }
             }
-            Button("Sign out") { confirmSignOut = true }
+            Button(role: .destructive) {
+                confirmSignOut = true
+            } label: {
+                Label("Sign out", systemImage: "rectangle.portrait.and.arrow.right")
+                    .font(.headline)
+                    .foregroundStyle(.red)
+                    .frame(maxWidth: .infinity, minHeight: 48)
+                    .background(Color.red.opacity(0.10), in: RoundedRectangle(cornerRadius: 14))
+            }
+            .buttonStyle(PressStyle())
             Divider()
             let providers = Set(user.providerData.map(\.providerID))
             SectionTitle(title: "Link sign-in options", icon: "link")

@@ -141,3 +141,25 @@ The app includes English and translations for Spanish, French, Brazilian Portugu
 The string catalog is at `ShiftHoursTracker/Localizable.xcstrings`. Account, dashboard, shift entry, pay, reminders and purchase screens have translated core labels and guidance. Some dynamic text, third-party error messages, CSV headers and system sign-in dialogs may still appear in English or use the provider’s language. The translations are drafts and should be reviewed by native speakers before release. Currency calculations remain in USD.
 
 Open the person button on the overview to view Account & iCloud. The email form is expandable and Apple and Google sign-in are shown below it. The iCloud switch is independent. Firebase sign-in buttons require the configuration described above. Xcode previews for light and dark appearance are included in `AccountSettingsView.swift`.
+
+
+## Shift Assistant (on-device, experimental)
+
+Open **Shift Assistant** on Overview. The assistant answers simple app questions, shows exact recorded paid hours, shift counts and estimated earnings for this week, this month, or the selected pay period. These summaries use the existing shift calculator and never rely on AI arithmetic.
+
+On a supported device with Apple Intelligence enabled, iOS 26 or later, and a build using an SDK that includes Foundation Models, other app-help questions may use Apple's on-device model. Older or unavailable devices retain built-in answers. No external AI API, API key, paid AI service, or AI conversation persistence is required; app help sends only the typed question and static app instructions to the local model, never saved shifts or account information. AI help may be inaccurate. The initial assistant interface and deterministic answers are English; all existing app language resources are unchanged. It does not change records, accounts, subscriptions or the minimum OS version.
+
+### Assistant validation
+
+Static configuration:
+```sh
+python3 Checks/check_assistant_configuration.py
+```
+
+On a Mac, build and run the deterministic Swift checks:
+```sh
+swiftc ShiftHoursTracker/ShiftCalculator.swift ShiftHoursTracker/Assistant/ShiftAssistant.swift Checks/Assistant/main.swift -o /tmp/shift-assistant-checks
+/tmp/shift-assistant-checks
+```
+
+In Xcode, test a supported iPhone with Apple Intelligence enabled and an unsupported device/simulator with the model unavailable. Use sample records, verify the three supported date ranges against Overview, verify absent-rate messaging and unsupported dates, test VoiceOver and large text, and confirm no shifts are edited or deleted. Try asking an app-help question while offline; the built-in fallback must work if the model is unavailable. Review the privacy policy before release, and verify in the actual signed build.

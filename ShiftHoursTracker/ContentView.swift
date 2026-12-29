@@ -15,6 +15,7 @@ struct ContentView: View {
     @AppStorage(ShiftReminderDefaults.minuteOfDay) private var shiftReminderTime = ShiftReminderDefaults.eightPM
     @State private var showShiftReminderSettings = false
     @State private var showAccount = false
+    @State private var showAssistant = false
 
     private var shiftReminderSnapshot: ShiftReminderSnapshot {
         ShiftReminderSnapshot(
@@ -107,6 +108,7 @@ struct ContentView: View {
                     .buttonStyle(PressStyle())
                     .dashboardRow()
                 }
+                assistantLink.dashboardRow()
                 purchasesLink.dashboardRow()
             }
             .listStyle(.plain)
@@ -147,6 +149,13 @@ struct ContentView: View {
                 await LocalShiftReminder.sync(snapshot)
             }
             .sheet(isPresented: $showAccount) { AccountSettingsView() }
+            .sheet(isPresented: $showAssistant) {
+                ShiftAssistantView(
+                    selected: assistantSnapshot(label: "Selected period", range: selectedPeriod),
+                    week: assistantSnapshot(label: "This week", range: PayPeriod.currentWeek(containing: .now, calendar: calendar)),
+                    month: assistantSnapshot(label: "This month", range: calendar.dateInterval(of: .month, for: .now).map { $0.start..<$0.end })
+                )
+            }
             .sheet(isPresented: $showQuickPay) {
                 QuickPayView(defaultRate: rateText)
             }
@@ -252,6 +261,30 @@ struct ContentView: View {
         let last = period.upperBound.addingTimeInterval(-1)
         let title = mode == .recurring ? (recurringDays == 7 ? "Weekly" : "Two weeks") : mode.rawValue
         return NSLocalizedString(title, comment: "Pay period label") + " · " + (period.lowerBound..<last).formatted(.interval.month(.abbreviated).day().year())
+    }
+
+    private func assistantSnapshot(label: String, range: Range<Date>?) -> ShiftAssistantSnapshot? {
+        guard let range else { return nil }
+        let records = shifts.filter { range.contains($0.start) }
+        return ShiftAssistantSnapshot(
+            label: label,
+            minutes: records.reduce(0) { $0 + $1.paidMinutes },
+            shiftCount: records.count,
+            estimatedPay: ShiftRateRules.total(
+                records.map { (minutes: $0.paidMinutes, cents: $0.hourlyRateCents) },
+                fallback: ShiftRateRules.cents(from: rateText)
+            )
+        )
+    }
+
+    private var assistantLink: some View {
+        Button { showAssistant = true } label: {
+            Label("Shift Assistant", systemImage: "bubble.left.and.bubble.right")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(TrackerTheme.accent)
+                .frame(minHeight: 44)
+        }
+        .buttonStyle(PressStyle())
     }
 
     private var purchasesLink: some View {

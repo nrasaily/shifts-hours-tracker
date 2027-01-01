@@ -74,3 +74,7 @@ Implemented opt-in synchronization by Firebase UID, server-only reads, durable l
 The local Firestore emulator passed 24 actual rule scenarios: unauthorized read/write, malformed values, stale revisions, owner access, hard deletion denial, tombstones, retirement, owner purge, retired-account write denial and unrelated collection denial. These are rules tests, not native client tests. Live sync, background/foreground behavior, account switch interruptions and archive recovery need Mac/iPhone verification.
 
 Final source configuration run: 8 checks passed; 307 catalog entries validated across 12 languages; all plist settings parsed. Original model SHA verified unchanged. No Swift compile or signed iPhone build was possible in this cloud environment.
+
+## January 1 — Step 3: Release handoff
+
+Prepared the [22-category checklist](MASTER_RELEASE_CHECKLIST.md), [two-iPhone QA walkthrough](TWO_IPHONE_QA.md), and [App Store listing and screenshot plan](APP_STORE_METADATA_DRAFT.md). Existing subscription IDs and $10.99/year intended price preserved. Privacy publication, app support contact, native code signing/compilation, Firebase production configuration, StoreKit sandbox, real screenshots, archive and actual device tests remain release gates. Account deletion intentionally fails closed if the cloud-purge service is unavailable. No app or rules were submitted or deployed.

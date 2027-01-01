@@ -33,8 +33,8 @@ enum ShiftAssistantRules {
     Tap a saved shift to edit it and Save. Swipe left to request deletion; confirmation is required.
     Tap the date on Overview to select a week or custom date range. Recurring pay periods, Quick Pay and CSV export require Pro.
     Earnings shown are estimates before taxes and deductions. Quick Pay supports optional weekly overtime after 40 hours.
-    Tap the bell to set local reminders. Account sign-in is optional and independent of iCloud sync.
-    Account sign-out does not delete local shifts. Account deletion and shift deletion are separate.
+    Tap the bell to set local reminders. Account sign-in is optional. Signed-in accounts have separate shifts and settings; account sync is optional and uses the same account on both devices. Legacy guest iCloud is separate.
+    Signing out hides the account's local shifts without deleting them. Explicit account deletion also removes synced shifts.
     Pro & purchases offers an annual subscription; StoreKit supplies the price. Restore Purchases restores eligible access.
     """
 
@@ -64,8 +64,8 @@ enum ShiftAssistantRules {
         if q.contains("delete shift") { return "Swipe left on the shift and confirm deletion. Account deletion is separate." }
         if q.contains("restore") { return "Open Pro & purchases and tap Restore Purchases using the Apple Account that made the purchase." }
         if q.contains("subscription") || q.split(whereSeparator: { !$0.isLetter }).contains("pro") { return "Pro provides recurring pay periods, Quick Pay and CSV export. Open Pro & purchases for the current annual price and subscription controls." }
-        if q.contains("icloud") { return "Open Account & iCloud. Cloud sync uses your Apple Account and requires developer configuration. App sign-in is separate." }
-        if q.contains("sign out") || q.contains("logout") { return "Open Account & iCloud, then Sign out. Local shift records remain on the device." }
+        if q.contains("icloud") { return "Open Account & iCloud. Account sync uses your signed-in app account; older guest iCloud sync is separate." }
+        if q.contains("sign out") || q.contains("logout") { return "Open Account & iCloud, then Sign out. Your account shifts stay on the device but are hidden from the guest log." }
         if wantsTotals || otherPeriod || q.contains("salary") || q.contains("wage") || q.contains("pay") || q.contains("my shift") {
             return "For an exact total, ask about this week, this month, or the selected period. For other dates, choose a custom period first."
         }

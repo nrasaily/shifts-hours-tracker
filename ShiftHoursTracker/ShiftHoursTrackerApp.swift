@@ -19,6 +19,7 @@ struct ShiftHoursTrackerApp: App {
                         .defaultAppStorage(session.defaults)
                         .environment(\.ledgerSession, session)
                         .id(session.key)
+                        .task(id: session.key) { session.queueSync() }
                 } else if router.failed {
                     VStack(spacing: 16) {
                         ContentUnavailableView(
@@ -48,7 +49,10 @@ struct ShiftHoursTrackerApp: App {
             .task(id: account.user?.uid) { router.select(uid: account.user?.uid) }
             .task { await proStore.observeTransactions() }
             .onChange(of: scenePhase) { _, phase in
-                if phase == .active { Task { await proStore.refreshEntitlements(); await account.refreshUser() } }
+                if phase == .active {
+                    Task { await proStore.refreshEntitlements(); await account.refreshUser() }
+                    router.session?.queueSync()
+                }
             }
             .confirmationDialog("Sign out of your account?", isPresented: $confirmRecoverySignOut) {
                 Button("Sign out", role: .destructive) {

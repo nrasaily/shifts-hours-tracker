@@ -9,13 +9,13 @@ This branch is a **review candidate**, not a production release. The original Sh
 |---|---|---|
 | Local Mac audit and backup | GitHub baseline identified | Locate actual local project; capture version, branch and diff; make timestamped source backup; back up important device data separately. |
 | Account screen | Profile name, optional name capture, editable name, welcome greeting, red Sign Out and session draft clearing implemented | Compile, run, inspect light/dark and large type, check Google/Apple/email/name persistence. |
-| Authentication | Firebase provider integration present; current identity publication hardened | Live email creation/verification/reset, Google/Apple login, linking, cancellation, relaunch and test-account switching; validate production configuration. |
+| Authentication | Firebase provider integration; reauthentication and cloud cleanup path added for deletion | Live providers, email, linking, deletion and signed build verification pending. |
 | Data scope | Per-project/UID local stores, scoped settings and copy-only legacy import implemented | Native migration, account switching and two-device verification pending; do not install without backup. |
-| iCloud | Existing opt-in private CloudKit code preserved | Configure signing/container; verify separate Apple/Firebase identities, production schema and two-device sync with test data. |
+| Personal synchronization | Owner-scoped Firestore, durable offline changes, version checks, tombstones, conflict review and retirement implemented; legacy guest iCloud preserved | 24 emulator rules scenarios passed; SDK compile, target Firebase deployment, live two-iPhone sync and legacy CloudKit testing pending. |
 | Pro access | Annual StoreKit 2 and prior lifetime entitlement preserved; intended US annual price $10.99 | Confirm product type, ID, price, availability and agreement in App Store Connect; use sandbox tests only. |
 | Shift Assistant | Existing read-only assistant and offline fallback preserved | Test supported and unsupported iPhones/SDKs; compare all three period totals to Overview; initial assistant responses remain English. |
 | Localization | New account and privacy strings added in all 12 supported languages | On Mac compile all language resources; native-speaker review, RTL, VoiceOver, light/dark, dynamic type. |
-| Privacy | Draft policy and configurable in-app HTTPS link included | Confirm data practices, operator and contact; publish approved policy; set URL in both build configurations and App Store Connect. |
+| Privacy | Draft updated for account sync; manifest includes user content and financial information | Owner approval, public URL, final provider privacy report and App Store disclosures pending. |
 | App Store release | Not submitted | Verify app identity, metadata, privacy questionnaire, review information, screenshots, archive validation and TestFlight. |
 
 ## Cloud source verification — 2026-12-29
@@ -66,3 +66,11 @@ Official references:
 Implemented per-project/UID local stores and scoped settings. Original Shift model and legacy store remain unchanged; import uses a read-only store, reservation and transactional receipt. After confirmed copy, the legacy database is retained and new signed-out shifts use a distinct guest store. Xcode compile and migration verification remain outstanding.
 
 Cloud checks: seven Python checks passed, including original model identity and account-scope wiring; 286 catalog entries in 12 languages. Native migration tests are still pending.
+
+## January 1 — Step 2: Account sync and cloud security
+
+Implemented opt-in synchronization by Firebase UID, server-only reads, durable local pending metadata, transaction-based revision checks, tombstones, conflict review and local conflict archives. Explicit account deletion uses a retirement marker and purges cloud documents before deleting the Firebase identity. **No production Firebase rules or account changes were performed.**
+
+The local Firestore emulator passed 24 actual rule scenarios: unauthorized read/write, malformed values, stale revisions, owner access, hard deletion denial, tombstones, retirement, owner purge, retired-account write denial and unrelated collection denial. These are rules tests, not native client tests. Live sync, background/foreground behavior, account switch interruptions and archive recovery need Mac/iPhone verification.
+
+Final source configuration run: 8 checks passed; 307 catalog entries validated across 12 languages; all plist settings parsed. Original model SHA verified unchanged. No Swift compile or signed iPhone build was possible in this cloud environment.

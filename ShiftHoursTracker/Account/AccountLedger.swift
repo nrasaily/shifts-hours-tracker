@@ -14,6 +14,7 @@ import SwiftUI
     var dirty: Bool = true
     var deleted: Bool = false
     var conflict: Bool = false
+    var remoteConflict: Data? = nil
     var shift: Shift?
 
     init(recordID: String = UUID().uuidString.lowercased(), shift: Shift?) {
@@ -33,6 +34,18 @@ import SwiftUI
     var copiedCount: Int = 0
     var completedAt: Date = Date.now
     init(copiedCount: Int) { self.copiedCount = copiedCount }
+}
+
+@Model final class LedgerConflictArchive {
+    var recordID: String = ""
+    var local: Data = Data()
+    var remote: Data = Data()
+    var keptLocal: Bool = false
+    var resolvedAt: Date = Date.now
+    init(recordID: String, local: Data, remote: Data, keptLocal: Bool) {
+        self.recordID = recordID; self.local = local; self.remote = remote
+        self.keptLocal = keptLocal
+    }
 }
 
 enum LedgerFailure: LocalizedError {
@@ -87,6 +100,12 @@ struct LegacyImportClaim: Codable {
     @Published private(set) var importMessage: String?
     @Published private(set) var canImportLegacy = false
     @Published var isSyncing = false
+    @Published var syncEnabled = false
+    @Published var syncMessage = "Cloud sync is off."
+    @Published var lastSync: Date?
+    @Published var conflicts: [LedgerConflict] = []
+    @Published var pendingCount = 0
+    var syncTask: Task<Void, Never>?
     private(set) var active = true
 
     init(uid: String?, key: String, legacyGuest: Bool, container: ModelContainer,
@@ -98,15 +117,27 @@ struct LegacyImportClaim: Codable {
         self.defaults = defaults
         self.directory = directory
         refreshImportAvailability()
+        syncEnabled = uid != nil && defaults.bool(forKey: "accountSyncEnabled")
+        lastSync = defaults.object(forKey: "accountLastSync") as? Date
+        syncMessage = syncEnabled ? "Ready to sync." : "Cloud sync is off."
+        if uid != nil { refreshSyncCounts() }
     }
 
     var isCurrent: Bool {
         guard active else { return false }
         let actual = FirebaseApp.app() == nil ? nil : Auth.auth().currentUser?.uid
-        return actual == uid
+        guard actual == uid else { return false }
+        if let uid {
+            guard let project = FirebaseApp.app()?.options.projectID else { return false }
+            return key == LedgerRouter.scopeKey(project: project, uid: uid)
+        }
+        return true
     }
 
-    func deactivate() { active = false }
+    func deactivate() {
+        active = false
+        syncTask?.cancel()
+    }
 
     func requireCurrent(_ context: ModelContext? = nil) throws {
         guard isCurrent else { throw LedgerFailure.identityChanged }
@@ -184,6 +215,7 @@ struct LegacyImportClaim: Codable {
                 var counts: [String: Int] = [:]
                 var ids = Set(try target.fetch(FetchDescriptor<AccountShiftMetadata>()).map(\.recordID))
                 var copied = 0
+                let originalDefault = ShiftRateRules.cents(from: UserDefaults.standard.string(forKey: "hourlyRateUSD") ?? "")
                 for row in rows {
                     let digest = try row.digest()
                     let occurrence = counts[digest, default: 0]
@@ -194,7 +226,8 @@ struct LegacyImportClaim: Codable {
                     guard ids.insert(id).inserted else { continue }
                     let copy = Shift(start: row.start, end: row.end, unpaidBreak: row.unpaidBreak)
                     copy.shiftName = row.shiftName
-                    copy.hourlyRateCents = row.hourlyRateCents
+                    // Preserve the prior effective estimate for older records without a saved rate.
+                    copy.hourlyRateCents = row.hourlyRateCents ?? originalDefault
                     copy.rateUpdatedAt = row.rateUpdatedAt
                     target.insert(copy)
                     target.insert(AccountShiftMetadata(recordID: id, shift: copy))
@@ -215,6 +248,8 @@ struct LegacyImportClaim: Codable {
             try writeClaim(LegacyImportClaim(owner: key, completed: true))
             importMessage = "Original shifts copied. The original log is retained."
             refreshImportAvailability()
+            refreshSyncCounts()
+            queueSync()
         } catch {
             target.rollback()
             refreshImportAvailability()
@@ -270,7 +305,7 @@ extension EnvironmentValues {
     }
 
     func select(uid: String?) {
-        if session?.uid == uid, session != nil { return }
+        if let session, session.uid == uid, session.isCurrent { return }
         session?.deactivate()
         session = nil
         failed = false
@@ -288,7 +323,7 @@ extension EnvironmentValues {
                 guard let defaults = UserDefaults(suiteName: "com.shiftandhours.ledger." + key) else {
                     throw LedgerFailure.unableToOpen
                 }
-                let schema = Schema([Shift.self, AccountShiftMetadata.self, LegacyImportReceipt.self])
+                let schema = Schema([Shift.self, AccountShiftMetadata.self, LegacyImportReceipt.self, LedgerConflictArchive.self])
                 let config = ModelConfiguration(schema: schema, url: folder.appendingPathComponent("shifts.store"),
                                                 cloudKitDatabase: .none)
                 let container = try ModelContainer(for: schema, configurations: [config])

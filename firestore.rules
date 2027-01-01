@@ -1,0 +1,55 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function retiring(uid) {
+      return exists(/databases/$(database)/documents/shiftTrackerRetirements/$(uid));
+    }
+    function valid(d) {
+      return d.keys().hasAll(['revision','operationID','deleted','startMS','endMS','breakMinutes','name','rateCents','rateUpdatedMS'])
+        && d.keys().hasOnly(['revision','operationID','deleted','startMS','endMS','breakMinutes','name','rateCents','rateUpdatedMS'])
+        && d.revision is int && d.revision >= 1 && d.revision <= 1000000000
+        && d.operationID is string && d.operationID.matches('^[0-9a-fA-F-]{36}$')
+        && d.deleted is bool
+        && (d.deleted
+          ? (d.startMS == null && d.endMS == null && d.breakMinutes == null
+             && d.name == null && d.rateCents == null && d.rateUpdatedMS == null)
+          : (d.startMS is int && d.endMS is int
+             && d.startMS >= -253402300799999 && d.endMS <= 253402300799999
+             && d.endMS - d.startMS >= 60000
+             && d.breakMinutes is int && d.breakMinutes >= 0
+             && d.breakMinutes * 60000 <= d.endMS - d.startMS
+             && (d.name == null || (d.name is string && d.name.size() <= 4096))
+             && (d.rateCents == null || (d.rateCents is int && d.rateCents >= 0 && d.rateCents <= 999999999))
+             && (d.rateUpdatedMS == null || (d.rateUpdatedMS is int
+                 && d.rateUpdatedMS >= -253402300799999 && d.rateUpdatedMS <= 253402300799999))));
+    }
+    function recordID(id) {
+      return id.matches('^[0-9a-fA-F-]{36}$') || id.matches('^legacy-[0-9a-f]{64}-[0-9]{1,10}$');
+    }
+    match /shiftTrackerUsers/{uid}/shifts/{record} {
+      allow read: if owner(uid);
+      allow create: if owner(uid) && !retiring(uid) && recordID(record)
+                    && valid(request.resource.data) && request.resource.data.revision == 1;
+      allow update: if owner(uid) && !retiring(uid) && recordID(record)
+                    && valid(request.resource.data)
+                    && request.resource.data.revision == resource.data.revision + 1
+                    && request.resource.data.operationID != resource.data.operationID;
+      // Normal shift deletion uses a tombstone. Hard delete is permitted only
+      // after explicit account retirement prevents any further writes.
+      allow delete: if owner(uid) && retiring(uid);
+    }
+    match /shiftTrackerRetirements/{uid} {
+      allow read: if owner(uid);
+      allow create, update: if owner(uid)
+         && request.resource.data.keys().hasOnly(['retiring'])
+         && request.resource.data.retiring == true;
+      allow delete: if false;
+    }
+    // Every path not explicitly listed is denied. Do not replace rules for an
+    // unrelated Firebase project with this file.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

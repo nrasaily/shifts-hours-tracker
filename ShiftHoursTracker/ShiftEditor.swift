@@ -490,6 +490,8 @@ struct ShiftEditor: View {
         do {
             try ledger?.markChanged(record, in: context)
             try context.save()
+            ledger?.refreshSyncCounts()
+            ledger?.queueSync()
             dismiss()
         } catch {
             context.rollback()

@@ -50,6 +50,8 @@ python3 Checks/check_subscription_configuration.py
 python3 Checks/check_arabic_layout.py
 python3 Checks/check_localizations.py
 python3 Checks/check_release_readiness.py
+python3 Checks/check_account_storage.py
+python3 Checks/check_account_sync.py
 ```
 
 Pass the path to a built `ShiftHoursTracker.app` as an optional argument to `Checks/check_localizations.py` to verify all 12 compiled language resources against the catalog. The Foundation checks also test localized digits and decimal separators. CSV rates and pay retain two decimal places with a period.
@@ -89,11 +91,20 @@ Previously purchased lifetime access under `com.shiftandhours.tracker.pro` is st
 
 ## Account and iCloud setup
 
-The person button on the overview opens **Account & iCloud**. Email/password, Apple and Google sign-in use Firebase Authentication. Users can link providers, reset a password, verify email, sign out and request account deletion in the app. Account deletion removes the Firebase identity and revokes Apple tokens when applicable. Shift records remain separate on the device and in the user's private iCloud database.
+The person button on the overview opens **Account & iCloud**. Email/password, Apple and Google sign-in use Firebase Authentication. Users can link providers, reset a password, verify email, sign out and request account deletion in the app. After reauthentication, account deletion requests retirement, clears synced shifts, removes the Firebase identity and revokes Apple tokens when applicable. Local copies are retained and hidden from other accounts. This requires the reviewed Firestore rules to be deployed to the intended Firebase project.
 
 Sign-in is optional. The account screen now shows the signed-in identity's name and email, permits editing the display name, and offers an optional name when creating an email account. A greeting appears on Overview when a name is available. If post-creation profile setup or verification email delivery fails, the app reports that the account was created and directs the user to account settings.
 
 **Separate local account stores:** each Firebase project and UID has its own SHA-256-namespaced SwiftData store and settings suite. The original device-local schema and default store path are unchanged. When signed out, account records are inaccessible from the guest log. If the account store cannot be opened, the app fails closed rather than showing another account's records. Existing guest shifts may be copied only by explicit confirmation from the account screen; an atomic ownership claim and transactional receipt prevent repeated local imports. The legacy store remains intact; after a successful claim, signed-out users open a fresh guest store. Import from the primary device only, after verifying the original shifts and backup. Legacy iCloud sync remains available for the unclaimed original guest store. StoreKit entitlements continue to follow the purchasing Apple Account.
+
+### Account cloud synchronization
+
+Account & iCloud includes optional **Account sync**. It syncs shift records between devices using the same Firebase account. Local SwiftData is the durable offline store. Firestore is contacted only after opting in (except explicit account deletion); server-only reads and compare-and-set transactions prevent stale or empty local stores from overwriting remote data. Deletions are versioned tombstones; conflicting edits are held for review, and both versions are archived locally when resolved. Pending records remain on the device, including after a failed network request. Settings are scoped locally; this first sync version syncs shifts, not settings or StoreKit entitlements.
+
+Existing users must verify and back up the primary phone, then explicitly copy original shifts from that phone before syncing. The legacy default hourly rate is saved into copied records with no per-shift rate so their prior estimates remain consistent. Do not import independently from the second phone; sign in and sync first.
+
+In a disposable Firebase project, create Cloud Firestore and deploy the reviewed `firestore.rules` after checking project scope. Never replace unrelated production rules. The included `firebase.json` does not specify a project. Use the emulator first: start Firestore with that rules file and run `python3 Checks/check_firestore_emulator.py` against localhost. Verify app SDK behavior on Xcode before any production deployment. Explicit account deletion uses a retirement marker to block writes from other devices while deleting the owner's cloud documents. If purging fails, auth deletion stops so it can be retried.
+
 
 ### Configure Firebase and providers
 
@@ -104,12 +115,12 @@ Sign-in is optional. The account screen now shows the signed-in identity's name 
 5. In target **Build Settings**, set `GOOGLE_REVERSED_CLIENT_ID` to the `REVERSED_CLIENT_ID` value from the downloaded plist for each configuration. The app's Info.plist uses this setting for the Google callback URL scheme. Confirm the plist also contains `CLIENT_ID`.
 6. Rebuild. Without a matching Firebase plist, sign-in remains unavailable and local tracking continues to work. Review Firebase's data disclosures and your privacy policy before release.
 
-### Configure private iCloud sync
+### Configure legacy guest private iCloud sync
 
 1. In **Signing & Capabilities**, add **iCloud**, enable **CloudKit**, and create or select a container belonging to your Apple developer team. Add **Background Modes > Remote notifications** for CloudKit updates.
 2. Set the target build setting `SHIFT_CLOUDKIT_CONTAINER` to the exact container identifier, such as `iCloud.com.example.shifts`, in each configuration. Leave it empty to keep the app local-only. Verify the signed app has the matching iCloud entitlements.
 3. Build on a device signed into iCloud. Open **Account & iCloud**, enable sync, then close and reopen the app. SwiftData uses the existing local store with the private CloudKit database. Sync is asynchronous.
-4. Test with two devices using the same Apple Account. Test existing records, edits, deletions, offline changes and relaunch. Check the CloudKit development schema and deploy it to production before submitting a release.
+4. For legacy guest sync before import, test with two devices using the same Apple Account. Test existing records, edits, deletions, offline changes and relaunch. Check the CloudKit development schema and deploy it to production before submitting a release.
 5. If opening the store fails with sync enabled, choose **Use local storage on next launch** on the recovery screen, then reopen the app. Keep a backup of important records before testing migrations or cloud sync.
 
 ### Account verification checklist

@@ -384,6 +384,8 @@ struct ContentView: View {
             try ledger?.markDeleted(shift, in: context)
             context.delete(shift)
             try context.save()
+            ledger?.refreshSyncCounts()
+            ledger?.queueSync()
         } catch {
             context.rollback()
             showDeleteError = true

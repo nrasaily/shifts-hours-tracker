@@ -212,6 +212,7 @@ final class AccountService: ObservableObject {
             throw AccountFailure.invalidCredential
         }
         _ = try await user.reauthenticate(with: EmailAuthProvider.credential(withEmail: email, password: password))
+        try await AccountCloud.purgeForDeletion(uid: user.uid)
         try await user.delete()
     }
 
@@ -219,6 +220,7 @@ final class AccountService: ObservableObject {
         guard let user = try requireAuth().currentUser else { throw AccountFailure.invalidCredential }
         let credential = try await googleCredential()
         _ = try await user.reauthenticate(with: credential)
+        try await AccountCloud.purgeForDeletion(uid: user.uid)
         try await user.delete()
         GIDSignIn.sharedInstance.signOut()
     }
@@ -228,6 +230,7 @@ final class AccountService: ObservableObject {
         guard let user = auth.currentUser, let code = credential.authorizationCode,
               let codeString = String(data: code, encoding: .utf8) else { throw AccountFailure.invalidCredential }
         _ = try await user.reauthenticate(with: appleCredential(credential, nonce: nonce))
+        try await AccountCloud.purgeForDeletion(uid: user.uid)
         try await auth.revokeToken(withAuthorizationCode: codeString)
         try await user.delete()
     }

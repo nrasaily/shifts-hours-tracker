@@ -36,6 +36,9 @@
 		5A1700000000000000000502 /* ShiftAssistant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1700000000000000000501 /* ShiftAssistant.swift */; };
 		5A1700000000000000000504 /* ShiftAssistantView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1700000000000000000503 /* ShiftAssistantView.swift */; };
 		5A1700000000000000000602 /* AccountLedger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1700000000000000000601 /* AccountLedger.swift */; };
+		5A1700000000000000000604 /* AccountSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1700000000000000000603 /* AccountSync.swift */; };
+		5A1700000000000000000606 /* AccountSyncView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1700000000000000000605 /* AccountSyncView.swift */; };
+		5A1700000000000000000608 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 5A1700000000000000000607 /* FirebaseFirestore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -66,6 +69,8 @@
 		5A1700000000000000000501 /* ShiftAssistant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftAssistant.swift; sourceTree = "<group>"; };
 		5A1700000000000000000503 /* ShiftAssistantView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftAssistantView.swift; sourceTree = "<group>"; };
 		5A1700000000000000000601 /* AccountLedger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountLedger.swift; sourceTree = "<group>"; };
+		5A1700000000000000000603 /* AccountSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountSync.swift; sourceTree = "<group>"; };
+		5A1700000000000000000605 /* AccountSyncView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountSyncView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -75,6 +80,7 @@
 			files = (
 				5A1700000000000000000331 /* FirebaseCore in Frameworks */,
 				5A1700000000000000000333 /* FirebaseAuth in Frameworks */,
+				5A1700000000000000000608 /* FirebaseFirestore in Frameworks */,
 				5A1700000000000000000339 /* GoogleSignIn in Frameworks */,
 				5A170000000000000000033B /* GoogleSignInSwift in Frameworks */,
 			);
@@ -182,6 +188,8 @@
 				5A1700000000000000000303 /* AccountSettingsView.swift */,
 				5A1700000000000000000305 /* CloudSyncSettings.swift */,
 				5A1700000000000000000601 /* AccountLedger.swift */,
+				5A1700000000000000000605 /* AccountSyncView.swift */,
+				5A1700000000000000000603 /* AccountSync.swift */,
 				5A1700000000000000000311 /* AccountInfo.plist */,
 			);
 			path = Account;
@@ -215,6 +223,7 @@
 			packageProductDependencies = (
 				5A1700000000000000000330 /* FirebaseCore */,
 				5A1700000000000000000332 /* FirebaseAuth */,
+				5A1700000000000000000607 /* FirebaseFirestore */,
 				5A1700000000000000000338 /* GoogleSignIn */,
 				5A170000000000000000033A /* GoogleSignInSwift */,
 			);
@@ -285,6 +294,8 @@
 				5A1700000000000000000304 /* AccountSettingsView.swift in Sources */,
 				5A1700000000000000000306 /* CloudSyncSettings.swift in Sources */,
 				5A1700000000000000000602 /* AccountLedger.swift in Sources */,
+				5A1700000000000000000606 /* AccountSyncView.swift in Sources */,
+				5A1700000000000000000604 /* AccountSync.swift in Sources */,
 				5A1700000000000000000502 /* ShiftAssistant.swift in Sources */,
 				5A1700000000000000000504 /* ShiftAssistantView.swift in Sources */,
 				5A1700000000000000000002 /* ContentView.swift in Sources */,
@@ -421,6 +432,7 @@
 		5A1700000000000000000332 /* FirebaseAuth */ = {isa = XCSwiftPackageProductDependency; package = 5A1700000000000000000320 /* Firebase */; productName = FirebaseAuth; };
 		5A1700000000000000000338 /* GoogleSignIn */ = {isa = XCSwiftPackageProductDependency; package = 5A1700000000000000000321 /* GoogleSignIn */; productName = GoogleSignIn; };
 		5A170000000000000000033A /* GoogleSignInSwift */ = {isa = XCSwiftPackageProductDependency; package = 5A1700000000000000000321 /* GoogleSignIn */; productName = GoogleSignInSwift; };
+		5A1700000000000000000607 /* FirebaseFirestore */ = {isa = XCSwiftPackageProductDependency; package = 5A1700000000000000000320 /* Firebase */; productName = FirebaseFirestore; };
 /* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 5A1700000000000000000019 /* Project object */;

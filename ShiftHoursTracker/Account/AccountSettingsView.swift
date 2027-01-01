@@ -62,6 +62,7 @@ struct AccountSettingsView: View {
                 }
                 if let ledger {
                     if ledger.uid != nil {
+                        AccountSyncView(ledger: ledger)
                         LedgerMigrationView(ledger: ledger)
                     } else if ledger.legacyGuest {
                         CloudSyncSettingsView()
@@ -424,7 +425,7 @@ private struct DeleteAccountView: View {
         NavigationStack {
             Form {
                 Section {
-                    Text("This permanently deletes your sign-in account. Existing local copies are retained and will not be visible to other accounts.")
+                    Text("This permanently deletes your sign-in account and its synced shifts. Existing local copies are retained and will not be visible to other accounts.")
                     Toggle("I understand this cannot be undone", isOn: $confirmed)
                 }
                 if providers.contains("apple.com") {

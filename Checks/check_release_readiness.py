@@ -23,10 +23,9 @@ assert "account.displayName" in account and "account.displayName" in overview
 assert 'Text("Welcome, \\(name)")' in overview
 assert ".foregroundStyle(.red)" in account
 assert "PhoneAuthProvider" not in service
-assert "understandsSharedLog" in account and account.count("!understandsSharedLog") >= 3
-assert "Signing out does not hide or delete the shift log on this device." in account
-assert "Shift records are shared by app sign-ins on this device." in account
-assert "shift-data isolation or access-control boundary" in readme
+assert "Each signed-in account has its own shift log and settings." in account
+assert "Your account shifts are kept and will not appear in the signed-out guest log." in account
+assert "Separate local account stores" in readme
 assert "$10.99" in readme and "$6.99" not in readme
 assert "product.displayPrice" in paywall
 assert info["ShiftPrivacyPolicyURL"] == "$(SHIFT_PRIVACY_POLICY_URL)"
@@ -35,9 +34,9 @@ assert "ReleaseLinks.privacyPolicy" in account and "ReleaseLinks.privacyPolicy" 
 assert 'url.scheme?.lowercased() == "https"' in paywall
 for key in ("Display name", "Display name (optional)", "Edit name", "Use a name with 1–80 characters.",
             "Welcome, %@", "Privacy Policy",
-            "I understand that signing in does not switch shift logs.",
-            "Signing out does not hide or delete the shift log on this device."):
+            "Each signed-in account has its own shift log and settings. Guest shifts stay separate.",
+            "Your account shifts are kept and will not appear in the signed-out guest log."):
     assert key in catalog, key
 assert (root / "PRIVACY_POLICY.md").is_file()
 assert (root / "RELEASE_READINESS.md").is_file()
-print("Profile, shared-log warning, release configuration and privacy link source checks passed.")
+print("Profile, account storage messaging, release configuration and privacy link source checks passed.")

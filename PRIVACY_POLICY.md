@@ -19,7 +19,7 @@ The reviewed source does not include ads or analytics integrations. Confirm the 
 
 ## Storage and account scope
 
-App sign-in is optional. The shift log is **not partitioned by Firebase account** and app sign-in is not a lock for local records. Signing out of or changing an app account does not hide or erase the shift log on this device. iCloud sync, if enabled, uses the device's Apple Account independently. Do not use different app accounts to separate private shift histories on a shared device.
+App sign-in is optional. Each signed-in Firebase account has its own local shift log and settings. Signing out or switching accounts hides the previous account's records without erasing them. Original guest shifts remain separate; if you explicitly copy them to your account, the original store is kept as a backup. Legacy guest iCloud sync uses the device's Apple Account independently.
 
 ## Choices and deletion
 

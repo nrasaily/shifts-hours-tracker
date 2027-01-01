@@ -19241,6 +19241,1071 @@
           }
         }
       }
+    },
+    "Your account changed. Reopen the shift log.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu cuenta cambió. Vuelve a abrir el registro."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre compte a changé. Rouvrez le journal."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua conta mudou. Reabra o registro."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Konto hat sich geändert. Öffne das Schichtprotokoll erneut."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Аккаунт изменился. Откройте журнал снова."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تغير حسابك. أعد فتح سجل الورديات."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका खाता बदल गया। शिफ्ट लॉग फिर खोलें।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "账户已更改。请重新打开班次日志。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アカウントが変わりました。シフト記録を開き直してください。"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "অ্যাকাউন্ট বদলেছে। শিফট লগ আবার খুলুন।"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तपाईंको खाता बदलियो। सिफ्ट लग फेरि खोल्नुहोस्।"
+          }
+        }
+      }
+    },
+    "Couldn’t open this shift log. No records were erased.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo abrir este registro. No se borró ningún turno."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d’ouvrir ce journal. Aucun enregistrement n’a été effacé."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível abrir este registro. Nenhum dado foi apagado."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Schichtprotokoll konnte nicht geöffnet werden. Keine Einträge wurden gelöscht."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось открыть журнал. Записи не удалены."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر فتح سجل الورديات. لم تُمحَ أي سجلات."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शिफ्ट लॉग नहीं खुला। कोई रिकॉर्ड नहीं मिटाया गया।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法打开班次日志。未删除任何记录。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シフト記録を開けませんでした。記録は消去されていません。"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শিফট লগ খোলা যায়নি। কোনো রেকর্ড মুছে যায়নি।"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिफ्ट लग खोल्न सकिएन। कुनै रेकर्ड मेटिएको छैन।"
+          }
+        }
+      }
+    },
+    "The original log is reserved for another account.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El registro original está reservado para otra cuenta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le journal d’origine est réservé à un autre compte."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O registro original está reservado para outra conta."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das ursprüngliche Protokoll ist für ein anderes Konto reserviert."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Исходный журнал зарезервирован для другого аккаунта."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السجل الأصلي محجوز لحساب آخر."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मूल लॉग किसी दूसरे खाते के लिए आरक्षित है।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原始日志已为另一个账户保留。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "元の記録は別のアカウント用に確保されています。"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মূল লগ অন্য অ্যাকাউন্টের জন্য সংরক্ষিত।"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मूल लग अर्को खाताका लागि सुरक्षित गरिएको छ।"
+          }
+        }
+      }
+    },
+    "Shift metadata needs attention. No records were erased.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los datos del registro requieren atención. No se borró nada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les métadonnées nécessitent une vérification. Aucune donnée effacée."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os metadados precisam de atenção. Nenhum registro foi apagado."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schichtmetadaten müssen geprüft werden. Keine Einträge wurden gelöscht."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте метаданные смен. Записи не удалены."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحتاج بيانات الورديات إلى مراجعة. لم تُمحَ أي سجلات."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शिफ्ट मेटाडेटा की जाँच चाहिए। कोई रिकॉर्ड नहीं मिटाया गया।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "班次元数据需要检查。未删除任何记录。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シフトのメタデータを確認してください。記録は消去されていません。"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শিফট মেটাডেটা পরীক্ষা করা দরকার। কোনো রেকর্ড মুছে যায়নি।"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिफ्ट मेटाडाटा जाँच गर्नुपर्छ। कुनै रेकर्ड मेटिएको छैन।"
+          }
+        }
+      }
+    },
+    "Sync is in progress. Try again shortly.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hay una sincronización en curso. Inténtalo pronto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronisation en cours. Réessayez bientôt."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronização em andamento. Tente novamente em instantes."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronisierung läuft. Versuche es gleich erneut."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Идёт синхронизация. Повторите попытку позже."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المزامنة جارية. حاول مجدداً بعد قليل."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिंक चल रहा है। थोड़ी देर में फिर कोशिश करें।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在同步。请稍后重试。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同期中です。しばらくして再試行してください。"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সিঙ্ক চলছে। একটু পরে চেষ্টা করুন।"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिङ्क भइरहेको छ। केही बेरपछि पुनः प्रयास गर्नुहोस्।"
+          }
+        }
+      }
+    },
+    "Original shifts copied. The original log is retained.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turnos originales copiados. Se conserva el registro original."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Horaires copiés. Le journal d’origine est conservé."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turnos originais copiados. O registro original foi mantido."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ursprüngliche Schichten kopiert. Das Originalprotokoll bleibt erhalten."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Исходные смены скопированы. Журнал сохранён."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم نسخ الورديات الأصلية. تم الاحتفاظ بالسجل الأصلي."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मूल शिफ्ट कॉपी हो गईं। मूल लॉग सुरक्षित है।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原始班次已复制。原始日志已保留。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "元のシフトをコピーしました。元の記録は保持されています。"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মূল শিফট কপি হয়েছে। মূল লগ সংরক্ষিত আছে।"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मूल सिफ्टहरू प्रतिलिपि भए। मूल लग सुरक्षित छ।"
+          }
+        }
+      }
+    },
+    "Opening your shift log…": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abriendo tu registro…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouverture de votre journal…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrindo seu registro…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schichtprotokoll wird geöffnet…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открываем журнал смен…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ فتح سجل الورديات…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शिफ्ट लॉग खुल रहा है…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在打开班次日志…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シフト記録を開いています…"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শিফট লগ খোলা হচ্ছে…"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिफ्ट लग खुल्दैछ…"
+          }
+        }
+      }
+    },
+    "Each signed-in account has its own shift log and settings. Guest shifts stay separate.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada cuenta tiene su registro y ajustes. Los turnos de invitado quedan separados."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque compte a son journal et ses réglages. Les horaires invités restent séparés."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada conta tem seu registro e configurações. Turnos de convidado ficam separados."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedes Konto hat eigene Schichten und Einstellungen. Gastdaten bleiben getrennt."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У каждого аккаунта свои записи и настройки. Гостевые смены отделены."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لكل حساب سجل ورديات وإعدادات خاصة. تبقى ورديات الضيف منفصلة."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हर खाते का अलग शिफ्ट लॉग और सेटिंग है। अतिथि शिफ्ट अलग रहती हैं।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每个登录账户都有独立的班次日志和设置。访客班次保持独立。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "各アカウントには専用のシフト記録と設定があります。ゲスト記録は別です。"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "প্রতিটি অ্যাকাউন্টের আলাদা শিফট লগ ও সেটিংস আছে। অতিথির শিফট আলাদা থাকে।"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हरेक खाताको आफ्नै सिफ्ट लग र सेटिङ हुन्छ। अतिथि सिफ्ट अलग रहन्छ।"
+          }
+        }
+      }
+    },
+    "Guest shifts are stored only on this device.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los turnos de invitado solo se guardan en este dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les horaires invités sont conservés uniquement sur cet appareil."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turnos de convidado são armazenados somente neste dispositivo."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gastschichten werden nur auf diesem Gerät gespeichert."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Гостевые смены хранятся только на этом устройстве."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُخزن ورديات الضيف على هذا الجهاز فقط."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अतिथि शिफ्ट केवल इस डिवाइस पर रहती हैं।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "访客班次仅存储在此设备上。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゲストのシフトはこの端末にのみ保存されます。"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "অতিথির শিফট শুধু এই ডিভাইসে থাকে।"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अतिथि सिफ्ट यस उपकरणमा मात्र भण्डारण हुन्छ।"
+          }
+        }
+      }
+    },
+    "Your account shifts are kept and will not appear in the signed-out guest log.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus turnos se conservan y no aparecerán en el registro de invitado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos horaires sont conservés et n’apparaîtront pas dans le journal invité."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus turnos são mantidos e não aparecerão no registro de convidado."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Schichten bleiben erhalten und erscheinen nicht im Gastprotokoll."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваши смены сохранены и не появятся в гостевом журнале."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُحفظ ورديات حسابك ولن تظهر في سجل الضيف بعد الخروج."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी शिफ्ट सुरक्षित रहेंगी और अतिथि लॉग में नहीं दिखेंगी।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "账户班次将保留，不会出现在退出登录后的访客日志中。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アカウントのシフトは保持され、ログアウト後のゲスト記録には表示されません。"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার শিফট সংরক্ষিত থাকবে, অতিথি লগে দেখাবে না।"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खाताका सिफ्ट सुरक्षित रहन्छन् र साइन आउटपछि अतिथि लगमा देखिँदैनन्।"
+          }
+        }
+      }
+    },
+    "Original shift log": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registro de turnos original"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journal d’origine"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registro original"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ursprüngliches Schichtprotokoll"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Исходный журнал смен"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجل الورديات الأصلي"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मूल शिफ्ट लॉग"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原始班次日志"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "元のシフト記録"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মূল শিফট লগ"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मूल सिफ्ट लग"
+          }
+        }
+      }
+    },
+    "Copy original shifts": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar turnos originales"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier les horaires d’origine"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar turnos originais"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ursprüngliche Schichten kopieren"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопировать исходные смены"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخ الورديات الأصلية"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मूल शिफ्ट कॉपी करें"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制原始班次"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "元のシフトをコピー"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মূল শিফট কপি করুন"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मूल सिफ्ट प्रतिलिपि गर्नुहोस्"
+          }
+        }
+      }
+    },
+    "Copy original shifts to this account?": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Copiar los turnos originales a esta cuenta?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier les horaires d’origine vers ce compte ?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar turnos originais para esta conta?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ursprüngliche Schichten in dieses Konto kopieren?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопировать исходные смены в этот аккаунт?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد نسخ الورديات الأصلية إلى هذا الحساب؟"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मूल शिफ्ट इस खाते में कॉपी करें?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将原始班次复制到此账户吗？"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "元のシフトをこのアカウントにコピーしますか？"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মূল শিফট এই অ্যাকাউন্টে কপি করবেন?"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मूल सिफ्ट यस खातामा प्रतिलिपि गर्ने?"
+          }
+        }
+      }
+    },
+    "Copy original guest shifts into this account only if they belong to you. The original is retained; nothing is deleted.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia los turnos originales solo si son tuyos. El original se conserva; no se borra nada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiez les horaires invités seulement s’ils sont à vous. L’original est conservé ; rien n’est supprimé."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie os turnos originais apenas se forem seus. O original é mantido; nada é excluído."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiere ursprüngliche Gastschichten nur, wenn sie dir gehören. Das Original bleibt erhalten; nichts wird gelöscht."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копируйте гостевые смены только если они ваши. Оригинал сохраняется, ничего не удаляется."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انسخ ورديات الضيف الأصلية فقط إذا كانت تخصك. سيبقى الأصل ولن يُحذف شيء."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मूल अतिथि शिफ्ट केवल तभी कॉपी करें जब वे आपकी हों। मूल सुरक्षित रहेगा; कुछ नहीं मिटेगा।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅在原始访客班次属于您时复制。原始记录将保留，不会删除任何内容。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自分のゲスト記録のみコピーしてください。元の記録は保持され、何も削除されません。"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মূল অতিথি শিফট আপনার হলে কপি করুন। মূলটি থাকবে; কিছু মুছে যাবে না।"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मूल अतिथि सिफ्ट तपाईंकै भए मात्र प्रतिलिपि गर्नुहोस्। मूल सुरक्षित रहन्छ, केही मेटिँदैन।"
+          }
+        }
+      }
+    },
+    "Use your primary iPhone. Existing account shifts will be kept, and the original log will remain as a backup.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa tu iPhone principal. Se conservarán ambos registros."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisez votre iPhone principal. Les horaires du compte et le journal d’origine seront conservés."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use seu iPhone principal. Os turnos da conta e o registro original serão mantidos."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwende dein Haupt-iPhone. Kontoschichten und Originalprotokoll bleiben erhalten."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Используйте основной iPhone. Смены аккаунта и исходный журнал сохранятся."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدم iPhone الأساسي. ستُحفظ ورديات الحساب والسجل الأصلي كنسخة احتياطية."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मुख्य iPhone का उपयोग करें। खाते की शिफ्ट और मूल लॉग सुरक्षित रहेंगे।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用主力 iPhone。现有账户班次和原始日志备份都会保留。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メインのiPhoneを使ってください。既存の記録と元のバックアップは保持されます。"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "প্রধান iPhone ব্যবহার করুন। অ্যাকাউন্ট শিফট ও মূল লগ থাকবে।"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मुख्य iPhone प्रयोग गर्नुहोस्। खाताका सिफ्ट र मूल लग ब्याकअपका रूपमा सुरक्षित रहन्छन्।"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

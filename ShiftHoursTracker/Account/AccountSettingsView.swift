@@ -5,6 +5,7 @@ import SwiftUI
 
 struct AccountSettingsView: View {
     @EnvironmentObject private var account: AccountService
+    @Environment(\.ledgerSession) private var ledger
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.colorScheme) private var colorScheme
@@ -14,7 +15,6 @@ struct AccountSettingsView: View {
     @State private var newAccountName = ""
     @State private var profileName = ""
     @State private var editingName = false
-    @State private var understandsSharedLog = false
     @State private var creating = false
     @State private var showEmail = true
     @State private var busy = false
@@ -49,7 +49,7 @@ struct AccountSettingsView: View {
                         .padding(.horizontal, 10).padding(.vertical, 6)
                         .background(.white.opacity(0.16), in: Capsule())
                 }
-                Label("Shift records are shared by app sign-ins on this device. Sign-in does not provide a separate or locked shift log.",
+                Label("Each signed-in account has its own shift log and settings. Guest shifts stay separate.",
                       systemImage: "lock.shield")
                     .font(.footnote)
                     .foregroundStyle(TrackerTheme.ink)
@@ -60,12 +60,15 @@ struct AccountSettingsView: View {
                 } else {
                     signInCard
                 }
-                CloudSyncSettingsView()
-                Label("You can track shifts without an account. App sign-in and iCloud use separate accounts.",
-                      systemImage: "lock.shield")
-                    .font(.footnote)
-                    .foregroundStyle(TrackerTheme.muted)
-                    .padding(.horizontal, 4)
+                if let ledger {
+                    if ledger.uid != nil {
+                        LedgerMigrationView(ledger: ledger)
+                    } else if ledger.legacyGuest {
+                        CloudSyncSettingsView()
+                    } else {
+                        Note(text: "Guest shifts are stored only on this device.")
+                    }
+                }
                 if let url = ReleaseLinks.privacyPolicy {
                     Link("Privacy Policy", destination: url)
                         .font(.footnote)
@@ -87,7 +90,6 @@ struct AccountSettingsView: View {
                 creating = false
                 linkingPassword = false
                 appleLinkConsent = false
-                understandsSharedLog = false
                 nonce = nil
             }
             .toolbar {
@@ -100,7 +102,7 @@ struct AccountSettingsView: View {
                 Button("Sign out", role: .destructive) { do { try account.signOut() } catch { notice = error.localizedDescription } }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("Signing out does not hide or delete the shift log on this device.")
+                Text("Your account shifts are kept and will not appear in the signed-out guest log.")
             }
             .sheet(isPresented: $deleting) {
                 DeleteAccountView().environmentObject(account)
@@ -112,9 +114,6 @@ struct AccountSettingsView: View {
         VStack(alignment: .leading, spacing: 14) {
             SectionTitle(title: "Sign in", icon: "person.crop.circle")
             Note(text: "Optional. Choose a sign-in method to create or access your app account.")
-            Toggle("I understand that signing in does not switch shift logs.", isOn: $understandsSharedLog)
-                .font(.subheadline)
-                .tint(TrackerTheme.cobalt)
             if !account.configured {
                 Label("Sign-in is not configured in this build. You can still track shifts locally.",
                       systemImage: "info.circle")
@@ -146,12 +145,12 @@ struct AccountSettingsView: View {
             }
             Divider()
             appleButton()
-                .disabled(!account.configured || !understandsSharedLog)
+                .disabled(!account.configured)
             GoogleSignInButton(scheme: colorScheme == .dark ? .dark : .light) {
                 run { try await account.googleSignIn() }
             }
             .frame(height: 46)
-            .disabled(!account.configured || !understandsSharedLog)
+            .disabled(!account.configured)
         }
         .panel()
     }
@@ -206,7 +205,7 @@ struct AccountSettingsView: View {
                 ActionLabel(title: creating ? "Create account" : "Sign in", icon: "arrow.forward", primary: true)
             }
             .buttonStyle(PressStyle())
-            .disabled(!account.configured || !understandsSharedLog || !validEmail || password.count < 6 ||
+            .disabled(!account.configured || !validEmail || password.count < 6 ||
                       (creating && newAccountName.trimmingCharacters(in: .whitespacesAndNewlines).count > 80))
             if !creating {
                 Button("Reset password") {
@@ -357,6 +356,40 @@ struct AccountSettingsView: View {
     }
 }
 
+private struct LedgerMigrationView: View {
+    @ObservedObject var ledger: LedgerSession
+    @State private var confirmImport = false
+    @State private var failed = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionTitle(title: "Original shift log", icon: "tray.and.arrow.down")
+            Note(text: "Copy original guest shifts into this account only if they belong to you. The original is retained; nothing is deleted.")
+            if ledger.canImportLegacy {
+                Button("Copy original shifts") { confirmImport = true }
+                    .buttonStyle(.borderedProminent)
+                    .tint(TrackerTheme.cobalt)
+            }
+            if let message = ledger.importMessage {
+                Label { Text(LocalizedStringKey(message)) } icon: { Image(systemName: "checkmark.circle") }
+                    .font(.footnote)
+            }
+        }
+        .panel()
+        .confirmationDialog("Copy original shifts to this account?", isPresented: $confirmImport, titleVisibility: .visible) {
+            Button("Copy original shifts") {
+                do { try ledger.importLegacy() } catch { failed = true }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Use your primary iPhone. Existing account shifts will be kept, and the original log will remain as a backup.")
+        }
+        .alert("Couldn’t open this shift log. No records were erased.", isPresented: $failed) {
+            Button("OK", role: .cancel) {}
+        }
+    }
+}
+
 struct AccountSettingsView_Previews: PreviewProvider {
     static var previews: some View {
         Group {
@@ -391,7 +424,7 @@ private struct DeleteAccountView: View {
         NavigationStack {
             Form {
                 Section {
-                    Text("This permanently deletes your sign-in account. Shift records stored on this device or in iCloud are kept separately.")
+                    Text("This permanently deletes your sign-in account. Existing local copies are retained and will not be visible to other accounts.")
                     Toggle("I understand this cannot be undone", isOn: $confirmed)
                 }
                 if providers.contains("apple.com") {

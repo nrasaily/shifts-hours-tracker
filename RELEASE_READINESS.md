@@ -3,14 +3,14 @@
 Branch: development/release-readiness-2026-12-29  
 Baseline: feature/on-device-shift-assistant at 853e6de4116cc52d30a3cb22699ae7ec7bd83188
 
-This branch is a **review candidate**, not a production release. It does not change the Shift model, SwiftData configuration, CloudKit settings, app bundle ID, StoreKit product IDs, or existing preference keys.
+This branch is a **review candidate**, not a production release. The original Shift model, legacy SwiftData store configuration, CloudKit settings, app bundle ID, StoreKit product IDs and original preference keys are preserved. Separate account stores have new sync metadata and scoped preferences.
 
 | Area | Source status | Remaining verification |
 |---|---|---|
 | Local Mac audit and backup | GitHub baseline identified | Locate actual local project; capture version, branch and diff; make timestamped source backup; back up important device data separately. |
 | Account screen | Profile name, optional name capture, editable name, welcome greeting, red Sign Out and session draft clearing implemented | Compile, run, inspect light/dark and large type, check Google/Apple/email/name persistence. |
 | Authentication | Firebase provider integration present; current identity publication hardened | Live email creation/verification/reset, Google/Apple login, linking, cancellation, relaunch and test-account switching; validate production configuration. |
-| Data scope | Existing device-local architecture preserved and explicit shared-log acknowledgment added | Not per-account isolation. Make an explicit storage-ownership and migration decision if account-separated logs are required. Do not migrate existing records silently. |
+| Data scope | Per-project/UID local stores, scoped settings and copy-only legacy import implemented | Native migration, account switching and two-device verification pending; do not install without backup. |
 | iCloud | Existing opt-in private CloudKit code preserved | Configure signing/container; verify separate Apple/Firebase identities, production schema and two-device sync with test data. |
 | Pro access | Annual StoreKit 2 and prior lifetime entitlement preserved; intended US annual price $10.99 | Confirm product type, ID, price, availability and agreement in App Store Connect; use sandbox tests only. |
 | Shift Assistant | Existing read-only assistant and offline fallback preserved | Test supported and unsupported iPhones/SDKs; compare all three period totals to Overview; initial assistant responses remain English. |
@@ -38,7 +38,7 @@ These are source/configuration checks only. No Swift compilation, Xcode archive,
    If the path exists, select another path. This does not replace the current project. Do not install on the primary iPhone until the difference, target signing, migrations and backup strategy are reviewed. Do not copy credentials into GitHub.
 4. Build the separate candidate in Xcode. Run the Foundation, SwiftData, reminder and Assistant checks documented in README.md, then the Python configuration checks. Check that the app opens with the expected bundle ID and that no migrations are silently required. Use an isolated simulator and disposable records first.
 5. When reviewing real authentication, use distinct test accounts with a matching Firebase configuration. Check name and email after each sign-in, edit profile name, sign out, relaunch, switch accounts and ensure no stale name persists. Verify the acknowledgment is visible and correct. Do not use your main account for deletion testing. Test verification failures and profile failures after account creation; a partial setup failure must not be mistaken for an account that was never created.
-6. Verify the current local shift history before and after a non-destructive upgrade only after all earlier checks pass. **The Firebase account is not the owner of a separate local shift log.** If identity-scoped data is desired, require an explicit plan for existing data ownership, cloud container separation, local record migration, backups and rollback; stop until the plan is agreed.
+6. Verify the current local shift history before and after a non-destructive upgrade. Use the explicit Copy original shifts action on the primary device only after verifying account identity and backup. Test failed import recovery and sign-out without deleting the original database.
 
 ## StoreKit and App Store Connect checklist
 
@@ -60,3 +60,9 @@ Official references:
 - Firebase Apple sign-in: https://firebase.google.com/docs/auth/ios/apple
 - Apple sandbox testing: https://developer.apple.com/documentation/storekit/testing-in-app-purchases-with-sandbox
 - App privacy information: https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy/
+
+## January 1 — Step 1: Account isolation and safe migration
+
+Implemented per-project/UID local stores and scoped settings. Original Shift model and legacy store remain unchanged; import uses a read-only store, reservation and transactional receipt. After confirmed copy, the legacy database is retained and new signed-out shifts use a distinct guest store. Xcode compile and migration verification remain outstanding.
+
+Cloud checks: seven Python checks passed, including original model identity and account-scope wiring; 286 catalog entries in 12 languages. Native migration tests are still pending.

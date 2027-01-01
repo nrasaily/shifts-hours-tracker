@@ -31,6 +31,7 @@ struct ContentView: View {
     }
 
     @Environment(\.modelContext) private var context
+    @Environment(\.ledgerSession) private var ledger
     @Environment(\.calendar) private var calendar
     @Query(sort: \Shift.start, order: .reverse) private var shifts: [Shift]
     @AppStorage("hourlyRateUSD") private var rateText = ""
@@ -378,8 +379,10 @@ struct ContentView: View {
     private func deleteShift() {
         guard let shift = pendingDeletion else { return }
         pendingDeletion = nil
-        context.delete(shift)
         do {
+            try ledger?.requireWritable(context)
+            try ledger?.markDeleted(shift, in: context)
+            context.delete(shift)
             try context.save()
         } catch {
             context.rollback()

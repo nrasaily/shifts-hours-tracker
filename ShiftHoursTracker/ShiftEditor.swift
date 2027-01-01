@@ -14,6 +14,7 @@ struct ShiftEditor: View {
     private var savedShiftName: String? { ShiftRateRules.cleanName(name) }
 
     @Environment(\.modelContext) private var context
+    @Environment(\.ledgerSession) private var ledger
     @Environment(\.dismiss) private var dismiss
     @Environment(\.calendar) private var calendar
     @FocusState private var enteringBreak: Bool
@@ -472,6 +473,8 @@ struct ShiftEditor: View {
 
     private func save() {
         guard canSave, let unpaidBreak else { return }
+        do { try ledger?.requireWritable(context) }
+        catch { showSaveError = true; return }
         let record = shift ?? Shift(start: start, end: end, unpaidBreak: unpaidBreak)
         if record.hourlyRateCents != effectiveRate ||
             ShiftRateRules.normalizedName(record.shiftName) != ShiftRateRules.normalizedName(savedShiftName) {
@@ -485,6 +488,7 @@ struct ShiftEditor: View {
         if shift == nil { context.insert(record) }
 
         do {
+            try ledger?.markChanged(record, in: context)
             try context.save()
             dismiss()
         } catch {
